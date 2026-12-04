@@ -21,7 +21,7 @@ const tones = {
 export const Section = ({ id, label, title, intro, tone = "light", align = "left", className, children }: SectionProps) => (
   <section id={id} className={cn("py-16 md:py-24", tones[tone], className)}>
     <div className="container">
-      <div className={cn("mb-10 max-w-3xl md:mb-14", align === "center" && "mx-auto text-center")}>
+      <div data-reveal className={cn("mb-10 max-w-3xl md:mb-14", align === "center" && "mx-auto text-center")}>
         {label && (
           <p className={cn("ds-label mb-3", tone === "dark" ? "text-white/70" : "text-ds-slate")}>{label}</p>
         )}
@@ -38,7 +38,7 @@ export const Section = ({ id, label, title, intro, tone = "light", align = "left
 );
 
 export const Card = ({ title, body, className }: { title: string; body: string; className?: string }) => (
-  <div className={cn("rounded-card border border-border bg-white p-4 md:p-6", className)}>
+  <div className={cn("ds-lift h-full rounded-card border border-border bg-white p-4 md:p-6", className)}>
     <h3 className="text-xl font-bold leading-7 text-ds-ink">{title}</h3>
     <p className="mt-2 text-base leading-[26px] text-ds-slate">{body}</p>
   </div>

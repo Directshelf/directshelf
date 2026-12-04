@@ -1,4 +1,5 @@
 import { company, cities } from "@/content/site";
+import SocialLinks from "./SocialLinks";
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -16,6 +17,7 @@ const Footer = () => {
           />
           <p className="max-w-sm text-sm leading-6">{company.tagline}</p>
           <p className="ds-label text-white/60">Live in {cities.join(" · ")}</p>
+          <SocialLinks className="pt-2" />
         </div>
 
         <div className="space-y-3 text-sm">
@@ -55,11 +57,6 @@ const Footer = () => {
             <li>
               <a href={company.zippstorUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 ZippStor: retail as a service
-              </a>
-            </li>
-            <li>
-              <a href={company.trackOrderUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                Track an order
               </a>
             </li>
             <li>

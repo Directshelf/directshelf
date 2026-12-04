@@ -83,9 +83,95 @@
   }
 }
 
+/* Scroll reveal (see src/hooks/useScrollReveal.ts). Only active once JS adds .ds-motion. */
+.ds-motion .ds-reveal:not(.is-in) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.ds-motion .ds-reveal {
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: calc(var(--ds-i, 0) * 70ms);
+}
+
+/* Hero entrance on first paint: text rises in, the photo settles from a slight zoom.
+   The photo never fades (it is the LCP element). */
+@keyframes ds-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes ds-settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+.ds-rise {
+  animation: ds-rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--ds-i, 0) * 90ms);
+}
+.ds-settle {
+  animation: ds-settle 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Header menu and mobile panel */
+@keyframes ds-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+@keyframes ds-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ds-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+.ds-pop {
+  animation: ds-pop 0.18s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  transform-origin: top left;
+}
+.ds-fade {
+  animation: ds-fade 0.25s ease both;
+}
+.ds-slide-in {
+  animation: ds-slide-in 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Cards lift on hover */
+.ds-lift {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+@media (hover: hover) {
+  .ds-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -24px rgba(11, 24, 48, 0.45);
+    border-color: hsl(218 58% 19% / 0.35);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .ds-rise,
+  .ds-settle,
+  .ds-pop,
+  .ds-fade,
+  .ds-slide-in {
+    animation: none;
+  }
+  .ds-lift:hover {
+    transform: none;
   }
   .ds-marquee {
     overflow-x: auto;

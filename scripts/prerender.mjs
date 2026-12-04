@@ -31,6 +31,8 @@ const organization = {
   description: `${company.positioning}. ${company.summary}`,
   telephone: company.phone.replace(/\s/g, ""),
   email: company.email,
+  // Social profiles, only those filled in src/content/site.ts
+  ...(Object.values(company.social).some(Boolean) && { sameAs: Object.values(company.social).filter(Boolean) }),
   address: {
     "@type": "PostalAddress",
     streetAddress: company.address.street,
@@ -72,6 +74,9 @@ for (const meta of routeMeta) {
   const isNotFound = meta.path === "/404";
   const url = isNotFound ? SITE_URL + "/404" : SITE_URL + (meta.path === "/" ? "/" : meta.path);
   const head = [
+    // Home LCP is the hero photo: start fetching it from <head>, not when the parser reaches <img>
+    meta.path === "/" &&
+      `<link rel="preload" as="image" href="/images/warehouse-aisle.webp" type="image/webp" fetchpriority="high" />`,
     `<meta name="description" content="${esc(meta.description)}" />`,
     meta.noindex
       ? `<meta name="robots" content="noindex" />`

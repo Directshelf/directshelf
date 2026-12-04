@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { company } from "@/content/site";
 import { WhatsAppIcon } from "@/components/layout/WhatsAppButton";
+import SocialLinks from "@/components/layout/SocialLinks";
 
 // Leads still go to the existing Google Form (same entry IDs as before).
 const FORM_URL =
@@ -81,7 +82,7 @@ const Contact = () => {
 
   return (
     <section id="contact" className="bg-ds-navy py-16 text-white md:py-24">
-      <div className="container grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+      <div data-reveal="stagger" className="container grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-start">
         <div>
           <p className="ds-label text-white/70">Contact</p>
           <h2 className="mt-3 text-[28px] font-bold leading-[34px] md:text-[40px] md:leading-[46px]">
@@ -117,6 +118,7 @@ const Contact = () => {
               </span>
             </li>
           </ul>
+          <SocialLinks className="mt-8" />
         </div>
 
         <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-card bg-white p-5 text-ds-ink md:p-8">

@@ -1,3 +1,4 @@
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/home/Hero";
@@ -16,7 +17,9 @@ import {
 } from "@/components/home/Sections";
 
 // Section order follows the audit (Phase 1, item 2) and the company deck.
-const Index = () => (
+const Index = () => {
+  useScrollReveal();
+  return (
   <div className="min-h-screen">
     <Header />
     <main className="pt-[72px]">
@@ -35,6 +38,7 @@ const Index = () => (
     </main>
     <Footer />
   </div>
-);
+  );
+};
 
 export default Index;

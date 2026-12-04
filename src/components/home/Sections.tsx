@@ -13,6 +13,7 @@ import {
   testimonials,
   values,
 } from "@/content/site";
+import IndiaMap from "./IndiaMap";
 import { Card, Section } from "./Section";
 
 const ClientTile = ({ name, logo }: { name: string; logo: string }) => (
@@ -35,7 +36,7 @@ const ClientTile = ({ name, logo }: { name: string; logo: string }) => (
 export const Clients = () => (
   <section aria-labelledby="clients-title" className="border-b border-border bg-ds-grey py-12 md:py-16">
     <div className="container">
-      <h2 id="clients-title" className="ds-label text-center text-ds-slate">
+      <h2 id="clients-title" data-reveal className="ds-label text-center text-ds-slate">
         Brands we fulfil for
       </h2>
     </div>
@@ -58,7 +59,7 @@ export const Clients = () => (
 
 export const Channels = () => (
   <Section id="channels" label={channels.label} title={channels.title} tone="light">
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div data-reveal="stagger" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {channels.items.map((i) => (
         <Card key={i.title} title={i.title} body={i.body} />
       ))}
@@ -71,6 +72,7 @@ export const Services = () => (
     <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
       {/* Image from the company deck (slide 4) */}
       <img
+        data-reveal
         src="/images/packing-station.webp"
         alt="Packing station with cartons, bubble wrap, tape and barcode labels"
         width={519}
@@ -78,7 +80,7 @@ export const Services = () => (
         loading="lazy"
         className="hidden h-full w-full rounded-card object-cover lg:block"
       />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div data-reveal="stagger" className="grid gap-4 md:grid-cols-2">
         {services.items.map((i) => (
           <Card key={i.title} title={i.title} body={i.body} className="bg-ds-grey" />
         ))}
@@ -92,6 +94,7 @@ export const Monitored = () => (
     <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
       {/* Image from the company deck (slide 6) */}
       <img
+        data-reveal
         src="/images/control-centre.webp"
         alt="Control centre: operators watching live warehouse camera feeds and dashboards"
         width={731}
@@ -99,7 +102,7 @@ export const Monitored = () => (
         loading="lazy"
         className="w-full rounded-card object-cover"
       />
-      <ul className="grid gap-3">
+      <ul data-reveal="stagger" className="grid gap-3">
         {monitored.items.map((m) => (
           <li key={m} className="flex gap-3 rounded-lg border border-white/10 bg-ds-deep px-4 py-3">
             <Check className="mt-0.5 h-5 w-5 shrink-0 text-white" strokeWidth={1.75} aria-hidden="true" />
@@ -108,15 +111,31 @@ export const Monitored = () => (
         ))}
       </ul>
     </div>
-    <p className="mt-10 text-xl font-bold leading-7 text-white">{monitored.closing}</p>
+    <p data-reveal className="mt-10 text-xl font-bold leading-7 text-white">{monitored.closing}</p>
   </Section>
 );
 
 export const HowItWorks = () => (
   <Section id="how-it-works" label={steps.label} title={steps.title} tone="light">
-    <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    {/* Explainer video. Not autoplayed (it has a voice-over) and not preloaded: only the poster loads with the page. */}
+    <figure data-reveal className="mx-auto mb-10 max-w-4xl md:mb-14">
+      <video
+        controls
+        playsInline
+        preload="none"
+        poster={steps.video.poster}
+        width={1440}
+        height={1080}
+        aria-label={steps.video.label}
+        className="aspect-[4/3] h-auto w-full rounded-card border border-border bg-ds-grey"
+      >
+        <source src={steps.video.src} type="video/mp4" />
+      </video>
+      <figcaption className="mt-3 text-center text-sm leading-5 text-ds-slate">{steps.video.caption}</figcaption>
+    </figure>
+    <ol data-reveal="stagger" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {steps.items.map((s) => (
-        <li key={s.n} className="rounded-card border border-border bg-white p-4 md:p-6">
+        <li key={s.n} className="ds-lift rounded-card border border-border bg-white p-4 md:p-6">
           <span className="font-mono text-sm font-medium text-ds-slate">{s.n}</span>
           <h3 className="mt-3 text-xl font-bold leading-7">{s.title}</h3>
           <p className="mt-2 text-base leading-[26px] text-ds-slate">{s.body}</p>
@@ -128,7 +147,7 @@ export const HowItWorks = () => (
 
 export const Models = () => (
   <Section id="warehousing-models" label={models.label} title={models.title} tone="white">
-    <div className="grid gap-4 md:grid-cols-3">
+    <div data-reveal="stagger" className="grid gap-4 md:grid-cols-3">
       {models.items.map((i) => (
         <Card key={i.title} title={i.title} body={i.body} className="bg-ds-grey" />
       ))}
@@ -138,11 +157,13 @@ export const Models = () => (
 
 export const Reach = () => (
   <Section id="cities" label="Our reach and expertise" title="Pan-India operations. Deep category expertise." tone="light">
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div data-reveal="stagger" className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-start">
+      <IndiaMap />
+      <div className="grid gap-6">
       <div className="rounded-card border border-border bg-white p-4 md:p-6">
         <div className="flex gap-10">
           <p>
-            <span className="block font-mono text-4xl font-medium text-ds-navy">7</span>
+            <span className="block font-mono text-4xl font-medium text-ds-navy">{cities.length}</span>
             <span className="text-sm text-ds-slate">Cities live</span>
           </p>
           <p>
@@ -150,14 +171,6 @@ export const Reach = () => (
             <span className="text-sm text-ds-slate">sq ft space</span>
           </p>
         </div>
-        <h3 className="ds-label mt-6 text-ds-slate">Cities</h3>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {cities.map((c) => (
-            <li key={c} className="rounded-tag bg-ds-grey px-3 py-1.5 text-sm font-medium text-ds-ink">
-              {c}
-            </li>
-          ))}
-        </ul>
       </div>
       <div className="rounded-card border border-border bg-white p-4 md:p-6">
         <h3 className="ds-label text-ds-slate">Industry focus</h3>
@@ -169,6 +182,7 @@ export const Reach = () => (
           ))}
         </ul>
       </div>
+      </div>
     </div>
   </Section>
 );
@@ -176,7 +190,7 @@ export const Reach = () => (
 export const Team = () => (
   <Section id="team" label="Our team expertise" title="100+ years of combined operations experience." tone="white">
     <p className="text-base text-ds-slate">Our operations team has worked with</p>
-    <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
+    <ul data-reveal="stagger" className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
       {teamWorkedWith.map((t) => (
         <li key={t} className="text-2xl font-bold text-ds-navy">
           {t}
@@ -184,7 +198,7 @@ export const Team = () => (
       ))}
     </ul>
     <h3 className="ds-label mt-12 text-ds-slate">How we work</h3>
-    <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <div data-reveal="stagger" className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {values.map((v) => (
         <Card key={v.title} title={v.title} body={v.body} className="bg-ds-grey" />
       ))}
@@ -194,9 +208,9 @@ export const Team = () => (
 
 export const Testimonials = () => (
   <Section id="clients" label="Client success" title="Proven results for the brands we serve." tone="light">
-    <div className="grid gap-4 md:grid-cols-3">
+    <div data-reveal="stagger" className="grid gap-4 md:grid-cols-3">
       {testimonials.map((t) => (
-        <figure key={t.brand} className="flex flex-col rounded-card border border-border bg-white p-4 md:p-6">
+        <figure key={t.brand} className="ds-lift flex flex-col rounded-card border border-border bg-white p-4 md:p-6">
           <p className="font-mono text-sm font-medium uppercase text-ds-navy">{t.metric}</p>
           <blockquote className="mt-4 flex-1 text-lg leading-7 text-ds-ink">&ldquo;{t.quote}&rdquo;</blockquote>
           <figcaption className="mt-6 flex items-center gap-3">
@@ -224,7 +238,7 @@ export const Testimonials = () => (
 
 export const Faq = () => (
   <Section id="faq" label="FAQ" title="Questions brands ask before they switch." tone="white" align="center">
-    <div className="mx-auto max-w-3xl divide-y divide-border border-y border-border">
+    <div data-reveal className="mx-auto max-w-3xl divide-y divide-border border-y border-border">
       {faqs.map((f) => (
         <details key={f.q} className="group py-5">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-bold leading-7 text-ds-ink">

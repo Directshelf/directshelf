@@ -27,9 +27,16 @@ export const company = {
     region: "Karnataka",
     country: "IN",
   },
-  trackOrderUrl: "https://app.directshelf.in/track",
   zippstorUrl: "https://zippstor.com/",
   insightsUrl: "https://medium.com/@directshelf",
+  /*
+   * Official social pages. Paste the full URL; an empty string hides that icon everywhere
+   * (footer, contact section, structured data). Never fill in a guessed URL.
+   */
+  social: {
+    linkedin: "https://www.linkedin.com/company/directshelfin/",
+    instagram: "https://www.instagram.com/directshelf_official/",
+  },
 };
 
 // Slide 8 and 10
@@ -110,6 +117,14 @@ export const steps = {
     { n: "03", title: "Process orders", body: "Our team picks, packs and quality-checks every order with accuracy and to your brand guidelines." },
     { n: "04", title: "Manage shipping", body: "We dispatch via our courier network and track every shipment to your customer." },
   ],
+  // 60 s explainer (repo/directshelf-explainer, built 2026-12-04). Voice-over with burned-in subtitles; the four steps
+  // above are its text equivalent. Its end card says "Go live in 72 hours. Zero setup cost." (open question Q2).
+  video: {
+    src: "/videos/directshelf-explainer.mp4",
+    poster: "/videos/directshelf-explainer-poster.webp",
+    label: "DirectShelf explainer video: one order's journey from your stock to your customer, 1 minute, with subtitles",
+    caption: "Watch one order go from your stock to your customer. 1 min, with sound and subtitles.",
+  },
 };
 
 // Slide 7

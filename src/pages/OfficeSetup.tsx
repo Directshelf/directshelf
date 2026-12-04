@@ -1,3 +1,4 @@
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import OfficeHero from "@/components/office-setup/OfficeHero";
@@ -8,6 +9,7 @@ import ClientsSection from "@/components/office-setup/ClientsSection";
 import OfficeCTA from "@/components/office-setup/OfficeCTA";
 
 const OfficeSetup = () => {
+  useScrollReveal();
   return (
     <div className="min-h-screen">
       <Header />
