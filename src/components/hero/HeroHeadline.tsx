@@ -18,7 +18,7 @@ const HeroHeadline = () => {
             sequence={[
               'without',
             ]}
-            speed={150}
+            speed={99}
             wrapper="span"
             cursor={true}
             repeat={0}
