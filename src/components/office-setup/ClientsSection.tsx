@@ -18,7 +18,7 @@ const ClientsSection = () => {
           viewport={{ once: true }}
           className="text-center mb-10 md:mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-ds-ink mb-4">
             Trusted By Leading Organizations
           </h2>
         </motion.div>
@@ -32,8 +32,8 @@ const ClientsSection = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
               className="px-5 py-3 md:px-6 md:py-3.5 rounded-full bg-slate-50 border border-slate-200
-                       text-slate-700 font-medium text-sm md:text-base
-                       hover:border-blue-300 hover:bg-blue-50/50 hover:shadow-md
+                       text-ds-slate font-medium text-sm md:text-base
+                       hover:border-ds-navy/30 hover:shadow-md
                        transition-all duration-300 cursor-default"
             >
               {client}

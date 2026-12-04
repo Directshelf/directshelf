@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+/* Brand Guidelines v1.0 (Oct 2026): Plus Jakarta Sans, IBM Plex Mono for figures and labels. Self-hosted. */
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
 
 @tailwind base;
 @tailwind components;
@@ -6,64 +8,29 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Brand palette as HSL for shadcn tokens.
+       Dock Navy #14284B, Safety Orange #E8621A, Navy Deep #0B1830,
+       Light Grey #F5F6F8, Ink #111A2E, Slate #4A5568, Orange Deep #A9400F */
+    --background: 220 17% 96%;
+    --foreground: 221 46% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 221 46% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 188 96% 33%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --popover-foreground: 221 46% 12%;
+    --primary: 218 58% 19%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 17% 96%;
+    --secondary-foreground: 218 58% 19%;
+    --muted: 220 17% 93%;
+    --muted-foreground: 218 17% 35%;
+    --accent: 220 17% 93%;
+    --accent-foreground: 218 58% 19%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 88%;
+    --input: 220 14% 82%;
+    --ring: 218 58% 19%;
     --radius: 0.5rem;
-
-    /* Brand color system aligned with new logo */
-    --brand-pink: 188 96% 33%;
-    /* #0891B2 - Primary Teal */
-    --brand-purple: 210 95% 18%;
-    /* #0F2940 - Dark Navy */
-    --brand-magenta: 188 96% 33%;
-    /* #0891B2 - Teal (same as primary) */
-    --brand-violet: 210 95% 18%;
-    /* #0F2940 - Navy (same as secondary) */
-    --brand-deep-purple: 210 95% 18%;
-    /* #0F2940 - Dark Navy */
-    --brand-light-purple: 188 100% 90%;
-    /* Light teal for backgrounds */
-    --brand-success: 142 76% 36%;
-    /* #059669 - Complementary green */
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
   }
 }
 
@@ -72,68 +39,31 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: 'Poppins', sans-serif;
+    @apply bg-background text-foreground antialiased font-sans;
   }
 
   h1,
   h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: 'Poppins', sans-serif;
+  h3 {
+    @apply tracking-tight text-balance;
   }
 }
 
-@layer utilities {
-  .animate-fade-in {
-    opacity: 0;
-    animation: fadeIn 0.5s ease-out forwards;
-  }
-
-  .delay-100 {
-    animation-delay: 100ms;
-  }
-
-  .delay-200 {
-    animation-delay: 200ms;
-  }
-
-  .delay-300 {
-    animation-delay: 300ms;
-  }
-
-  .delay-1000 {
-    animation-delay: 1000ms;
-  }
-
-  /* Logo-inspired gradient utilities */
-  .bg-logo-gradient {
-    background: linear-gradient(135deg, hsl(var(--brand-deep-purple)), hsl(var(--brand-purple)));
-  }
-
-  .text-logo-gradient {
-    background: linear-gradient(135deg, hsl(var(--brand-deep-purple)), hsl(var(--brand-purple)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .border-logo-gradient {
-    border-image: linear-gradient(135deg, hsl(var(--brand-deep-purple)), hsl(var(--brand-purple))) 1;
+@layer components {
+  /* LABEL: Plex Mono Medium 12/16, uppercase */
+  .ds-label {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.08em];
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

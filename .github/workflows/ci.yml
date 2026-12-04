@@ -37,7 +37,7 @@ jobs:
           retention-days: 7
 
   # Site gate: SEO, AI-crawler and brand-claim checks on the built HTML.
-  # Becomes a required check once the Phase 1 rebuild is merged.
+  # Required check: passes since the Phase 1 rebuild.
   site-gate:
     name: Site gate (SEO, GEO, brand claims)
     needs: build

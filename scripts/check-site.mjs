@@ -37,6 +37,14 @@ for (const file of pages) {
   const html = readFileSync(file, "utf8");
   const tag = (name) => `${page}: ${name}`;
 
+  // The 404 page must not be indexed; it skips the content checks below.
+  if (page === "/404") {
+    if (!/<meta\s+name="robots"\s+content="noindex/i.test(html)) error(tag("404 page is missing noindex"));
+    else pass(tag("404 page is noindex"));
+    if (/<link\s+rel="canonical"/i.test(html)) error(tag("404 page must not have a canonical"));
+    continue;
+  }
+
   const title = attr(html, /<title>([^<]*)<\/title>/i);
   if (!title) error(tag("missing <title>"));
   else if (title.length > 65) warn(tag(`title is ${title.length} chars (keep under 65)`));
@@ -77,7 +85,8 @@ for (const file of pages) {
   if (!/application\/ld\+json/.test(html)) warn(tag("no JSON-LD structured data"));
 
   for (const m of body.matchAll(/<img\b[^>]*>/gi)) {
-    if (!/\balt="[^"]+"/i.test(m[0])) warn(tag(`image without alt text: ${m[0].slice(0, 80)}`));
+    // alt="" is allowed: it marks a decorative image on purpose.
+    if (!/\balt="/i.test(m[0])) warn(tag(`image without alt attribute: ${m[0].slice(0, 80)}`));
   }
 }
 
@@ -101,7 +110,7 @@ const BANNED = [
   [/last[\s-]mile/i, "last-mile delivery"],
   [/doorstep/i, "doorstep delivery"],
   [/full-fillment/i, "typo 'Full-fillment'"],
-  [/game[\s-]changer|revolutioni[sz]e|seamless/i, "banned filler word"],
+  [/game[\s-]changer|revolutioni[sz]e|seamless|\bunlock|\bleverag/i, "banned filler word"],
 ];
 const sources = [...walk("src", [".tsx", ".ts"]), "index.html", ...walk("public", [".txt", ".xml", ".html"])];
 for (const file of sources) {

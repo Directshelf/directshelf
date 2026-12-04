@@ -10,9 +10,7 @@ const OfficeHero = () => {
   };
 
   return (
-    <section className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-teal-800
-                        before:absolute before:inset-0 before:bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')]
-                        before:opacity-10">
+    <section className="relative overflow-hidden bg-ds-deep">
       <div className="container mx-auto px-4 h-full flex flex-col md:flex-row items-center relative z-10 py-8 md:py-12 lg:py-20">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -24,7 +22,7 @@ const OfficeHero = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-teal-300 text-sm md:text-base font-medium tracking-wider uppercase"
+            className="ds-label text-white/70"
           >
             Enterprise Workspace Solutions
           </motion.p>
@@ -36,7 +34,7 @@ const OfficeHero = () => {
             className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight"
           >
             Office Setup &<br />
-            <span className="text-teal-400">Workspace Infrastructure</span><br />
+            <span>Workspace Infrastructure</span><br />
             Solutions
           </motion.h1>
 
@@ -47,7 +45,7 @@ const OfficeHero = () => {
             className="text-white/80 text-base md:text-lg lg:text-xl max-w-2xl leading-relaxed"
           >
             DirectShelf supports startups, enterprises, and Global Capability Centers (GCCs)
-            with seamless office setup, workspace infrastructure planning, employee relocation
+            with office setup, workspace infrastructure planning, employee relocation
             coordination, and operational execution across multiple cities.
           </motion.p>
 
@@ -59,8 +57,8 @@ const OfficeHero = () => {
           >
             <button
               onClick={() => scrollToSection("#office-cta")}
-              className="px-8 py-4 bg-teal-500 hover:bg-teal-400 text-white font-semibold rounded-lg
-                         transition-all duration-300 shadow-lg hover:shadow-teal-500/25 hover:-translate-y-0.5"
+              className="px-8 py-4 bg-ds-orange hover:bg-[#F07A3A] text-ds-deep font-semibold rounded-lg
+                         transition-all duration-300 hover:-translate-y-0.5"
             >
               Get in Touch
             </button>
@@ -86,9 +84,9 @@ const OfficeHero = () => {
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
             >
-              <div className="w-32 h-32 md:w-40 md:h-40 rounded-2xl bg-gradient-to-br from-teal-400/20 to-blue-500/20
+              <div className="w-32 h-32 md:w-40 md:h-40 rounded-card bg-white/5
                             backdrop-blur-sm border border-white/10 flex items-center justify-center">
-                <Building2 className="w-16 h-16 md:w-20 md:h-20 text-teal-400" />
+                <Building2 className="w-16 h-16 md:w-20 md:h-20 text-white/80" />
               </div>
             </motion.div>
 
@@ -97,9 +95,9 @@ const OfficeHero = () => {
               transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
               className="absolute top-4 right-4 md:top-8 md:right-8"
             >
-              <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl bg-gradient-to-br from-blue-400/20 to-slate-500/20
+              <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl bg-white/5
                             backdrop-blur-sm border border-white/10 flex items-center justify-center">
-                <Users className="w-10 h-10 md:w-12 md:h-12 text-blue-400" />
+                <Users className="w-10 h-10 md:w-12 md:h-12 text-white/70" />
               </div>
             </motion.div>
 
@@ -108,7 +106,7 @@ const OfficeHero = () => {
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               className="absolute bottom-4 left-4 md:bottom-8 md:left-8"
             >
-              <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl bg-gradient-to-br from-slate-400/20 to-teal-500/20
+              <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl bg-white/5
                             backdrop-blur-sm border border-white/10 flex items-center justify-center">
                 <MapPin className="w-10 h-10 md:w-12 md:h-12 text-slate-300" />
               </div>

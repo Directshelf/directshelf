@@ -1,35 +1,40 @@
 import Header from "@/components/layout/Header";
-import MobileBottomBar from "@/components/layout/MobileBottomBar";
-import HeroSection from "@/components/sections/HeroSection";
-import BarriersSection from "@/components/sections/BarriersSection";
-import SolutionSection from "@/components/sections/SolutionSection";
-import StatsBar from "@/components/sections/StatsBar";
-import ROICalculator from "@/components/sections/ROICalculator";
-import HowItWorks from "@/components/sections/HowItWorks";
-import ActionSection from "@/components/sections/ActionSection";
-import ClientsSection from "@/components/sections/ClientsSection";
-import LocationsSection from "@/components/sections/LocationsSection";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
+import Footer from "@/components/layout/Footer";
+import Hero from "@/components/home/Hero";
+import Contact from "@/components/home/Contact";
+import {
+  Channels,
+  Clients,
+  Faq,
+  HowItWorks,
+  Models,
+  Monitored,
+  Reach,
+  Services,
+  Team,
+  Testimonials,
+} from "@/components/home/Sections";
 
-const Index = () => {
-  return (
-    <div className="min-h-screen">
-      <Header />
-      <main className="pt-20">
-        <HeroSection />
-        <BarriersSection />
-        <SolutionSection />
-        <StatsBar />
-        <ClientsSection />
-        <LocationsSection />
-        <TestimonialsSection />
-        <ROICalculator />
-        <HowItWorks />
-        <ActionSection />
-      </main>
-      <MobileBottomBar />
-    </div>
-  );
-};
+// Section order follows the audit (Phase 1, item 2) and the company deck.
+const Index = () => (
+  <div className="min-h-screen">
+    <Header />
+    <main className="pt-[72px]">
+      <Hero />
+      <Clients />
+      <Channels />
+      <Services />
+      <Monitored />
+      <HowItWorks />
+      <Models />
+      <Reach />
+      <Team />
+      <Testimonials />
+      <Faq />
+      <Contact />
+    </main>
+    <Footer />
+  </div>
+);
 
 export default Index;

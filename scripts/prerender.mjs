@@ -1,0 +1,116 @@
+// Prerender: turns the built SPA into one static HTML file per route, with the full
+// page text, per-route head tags and JSON-LD. Runs after both Vite builds:
+//   vite build                     -> dist/ (client)
+//   vite build --ssr ...           -> dist-ssr/entry-server.js
+//   node scripts/prerender.mjs     -> dist/index.html, dist/office-setup/index.html, dist/404.html
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const DIST = resolve("dist");
+const SSR = resolve("dist-ssr/entry-server.js");
+const { render, routeMeta, faqs, company, cities, SITE_URL } = await import(pathToFileURL(SSR).href);
+
+const template = readFileSync(join(DIST, "index.html"), "utf8");
+if (!template.includes("<!--app-head-->") || !template.includes('<div id="root"></div>')) {
+  throw new Error("dist/index.html is missing the <!--app-head--> or root markers");
+}
+
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const OG_IMAGE = `${SITE_URL}/og-image.png`;
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: company.name,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/icon-512.png`,
+  image: OG_IMAGE,
+  slogan: company.tagline,
+  description: `${company.positioning}. ${company.summary}`,
+  telephone: company.phone.replace(/\s/g, ""),
+  email: company.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: company.address.street,
+    addressLocality: company.address.city,
+    addressRegion: company.address.region,
+    addressCountry: company.address.country,
+  },
+  areaServed: cities.map((c) => ({ "@type": "City", name: c })),
+  knowsAbout: ["3PL warehousing", "Order fulfilment", "Omni-channel fulfilment", "B2B distribution", "Quick-commerce replenishment"],
+};
+
+const faqPage = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const ldFor = (path) => {
+  if (path === "/") return [organization, faqPage];
+  if (path === "/office-setup")
+    return [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "Office setup and workspace infrastructure",
+        provider: { "@id": `${SITE_URL}/#organization` },
+        url: `${SITE_URL}/office-setup`,
+        areaServed: "IN",
+      },
+    ];
+  return [];
+};
+
+for (const meta of routeMeta) {
+  const isNotFound = meta.path === "/404";
+  const url = isNotFound ? SITE_URL + "/404" : SITE_URL + (meta.path === "/" ? "/" : meta.path);
+  const head = [
+    `<meta name="description" content="${esc(meta.description)}" />`,
+    meta.noindex
+      ? `<meta name="robots" content="noindex" />`
+      : `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="DirectShelf" />`,
+    `<meta property="og:locale" content="en_IN" />`,
+    !isNotFound && `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:title" content="${esc(meta.title)}" />`,
+    `<meta property="og:description" content="${esc(meta.description)}" />`,
+    `<meta property="og:image" content="${OG_IMAGE}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="DirectShelf: ${esc(company.tagline)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(meta.title)}" />`,
+    `<meta name="twitter:description" content="${esc(meta.description)}" />`,
+    `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+    ...ldFor(meta.path).map(
+      (ld) => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
+    ),
+  ]
+    .filter(Boolean)
+    .join("\n    ");
+
+  const body = render(isNotFound ? "/__not-found__" : meta.path);
+  const html = template
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`)
+    .replace("<!--app-head-->", head)
+    .replace('<div id="root"></div>', `<div id="root" data-route="${isNotFound ? "404" : meta.path}">${body}</div>`);
+
+  const out = isNotFound
+    ? join(DIST, "404.html")
+    : meta.path === "/"
+      ? join(DIST, "index.html")
+      : join(DIST, meta.path.slice(1), "index.html");
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, html);
+  console.log(`prerendered ${meta.path.padEnd(16)} -> ${out.replace(DIST, "dist")} (${body.length} chars)`);
+}
+
+rmSync(resolve("dist-ssr"), { recursive: true, force: true });

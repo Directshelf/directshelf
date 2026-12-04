@@ -44,10 +44,10 @@ const ExpertiseSection = () => {
           viewport={{ once: true }}
           className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-ds-ink mb-4">
             Our Expertise
           </h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+          <p className="text-lg text-ds-slate max-w-2xl mx-auto">
             End-to-end solutions for your workspace needs
           </p>
         </motion.div>
@@ -62,21 +62,21 @@ const ExpertiseSection = () => {
               transition={{ delay: index * 0.1 }}
               className="group"
             >
-              <div className="h-full p-6 md:p-8 rounded-2xl bg-white border border-slate-100
+              <div className="h-full p-6 md:p-8 rounded-card bg-white border border-slate-100
                            transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2
-                           hover:border-blue-100 hover:bg-gradient-to-b hover:from-blue-50/50 hover:to-teal-50/50">
-                <div className="mb-5 w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/10 to-teal-500/10
-                             flex items-center justify-center group-hover:from-blue-500/20 group-hover:to-teal-500/20
+                           hover:border-ds-navy/20">
+                <div className="mb-5 w-14 h-14 rounded-xl bg-ds-grey
+                             flex items-center justify-center
                              transition-all duration-300">
-                  <item.icon className="w-7 h-7 text-teal-600 transform transition-transform
+                  <item.icon className="w-7 h-7 text-ds-navy transform transition-transform
                                        group-hover:scale-110 duration-300" />
                 </div>
 
-                <h3 className="text-xl font-semibold text-slate-900 mb-3">
+                <h3 className="text-xl font-semibold text-ds-ink mb-3">
                   {item.title}
                 </h3>
 
-                <p className="text-slate-600 leading-relaxed">
+                <p className="text-ds-slate leading-relaxed">
                   {item.description}
                 </p>
               </div>

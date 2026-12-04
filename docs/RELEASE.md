@@ -32,7 +32,7 @@ Netlify > Deploys > pick the last good production deploy > "Publish deploy". Liv
 | Check | What it does | Blocks merge |
 |---|---|---|
 | Build | `npm ci`, lint, type check, production build | Yes |
-| Site gate | `scripts/check-site.mjs`: real text in the HTML, one H1, title, description, canonical on directshelf.in, robots.txt, sitemap.xml, no banned claims (2-4 hour, same-day, last-mile, doorstep) | Yes, after the Phase 1 rebuild |
+| Site gate | `scripts/check-site.mjs`: real text in the HTML, one H1, title, description, canonical on directshelf.in, robots.txt, sitemap.xml, no banned claims (2-4 hour, same-day, last-mile, doorstep) | Yes (passes since the Phase 1 rebuild) |
 | Lighthouse | Performance, accessibility, best practices, SEO scores on the built pages; report saved as a CI artifact | Warnings only |
 
 Run them locally before pushing:
@@ -55,7 +55,7 @@ npm ci && npm run ci && npm run check:site
 
 **GitHub** (Settings > Branches > rulesets for `main` and `develop`)
 - Require a pull request before merging (`main`: 1 approval)
-- Require status checks: `Build` (and `Site gate` after Phase 1)
+- Require status checks: `Build` and `Site gate (SEO, GEO, brand claims)`
 - Block force pushes and deletions
 - Do not allow bypass
 

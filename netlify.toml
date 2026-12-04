@@ -31,7 +31,7 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     # Report-only first: lists what a strict policy would block without breaking anything.
     # Switch to Content-Security-Policy once the reports are clean.
-    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://docs.google.com; form-action 'self' https://docs.google.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://docs.google.com; form-action 'self' https://docs.google.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 
 # Vite puts content-hashed files in /assets, so they can be cached for a year.
 [[headers]]

@@ -1,5 +1,5 @@
 import Header from "@/components/layout/Header";
-import MobileBottomBar from "@/components/layout/MobileBottomBar";
+import Footer from "@/components/layout/Footer";
 import OfficeHero from "@/components/office-setup/OfficeHero";
 import AboutSection from "@/components/office-setup/AboutSection";
 import ExpertiseSection from "@/components/office-setup/ExpertiseSection";
@@ -11,7 +11,7 @@ const OfficeSetup = () => {
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="pt-20">
+      <main className="pt-[72px]">
         <OfficeHero />
         <AboutSection />
         <ExpertiseSection />
@@ -19,7 +19,7 @@ const OfficeSetup = () => {
         <ClientsSection />
         <OfficeCTA />
       </main>
-      <MobileBottomBar />
+      <Footer />
     </div>
   );
 };

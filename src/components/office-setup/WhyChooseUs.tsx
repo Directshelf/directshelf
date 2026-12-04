@@ -12,7 +12,7 @@ const benefits = [
 
 const WhyChooseUs = () => {
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-white to-slate-50">
+    <section className="py-16 md:py-24 bg-ds-grey">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -20,7 +20,7 @@ const WhyChooseUs = () => {
           viewport={{ once: true }}
           className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-ds-ink mb-4">
             Why Businesses Choose DirectShelf
           </h2>
         </motion.div>
@@ -35,12 +35,12 @@ const WhyChooseUs = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 className="flex items-start gap-4 p-4 md:p-5 rounded-xl bg-white border border-slate-100
-                         hover:border-teal-200 hover:shadow-md transition-all duration-300"
+                         hover:border-ds-navy/20 hover:shadow-md transition-all duration-300"
               >
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center">
-                  <Check className="w-5 h-5 text-teal-600" />
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-ds-grey flex items-center justify-center">
+                  <Check className="w-5 h-5 text-ds-navy" />
                 </div>
-                <p className="text-slate-700 leading-relaxed">{benefit}</p>
+                <p className="text-ds-slate leading-relaxed">{benefit}</p>
               </motion.div>
             ))}
           </div>
