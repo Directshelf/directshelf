@@ -13,8 +13,12 @@ export const company = {
   summary:
     "Warehousing. Logistics. Technology. Unified on one platform, built for brands going online to offline, and offline to online.",
   mission: "Building new age transformative supply chain solutions for omni-channel brands.",
-  phone: "+91 99027 53404",
-  phoneHref: "tel:+919902753404",
+  phone: "+91 94038 93480",
+  phoneHref: "tel:+919403893480",
+  // Same number on WhatsApp (Venky, 2026-12-04)
+  whatsappHref:
+    "https://wa.me/919403893480?text=" +
+    encodeURIComponent("Hi DirectShelf, I'd like to talk to your ops team about warehousing for my brand."),
   email: "sales@directshelf.in",
   // Source: LinkedIn company page. PIN code not yet confirmed (audit Q4).
   address: {

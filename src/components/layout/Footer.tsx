@@ -32,6 +32,11 @@ const Footer = () => {
               </a>
             </p>
             <p>
+              <a href={company.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                WhatsApp
+              </a>
+            </p>
+            <p>
               <a href={`mailto:${company.email}`} className="hover:text-white">
                 {company.email}
               </a>

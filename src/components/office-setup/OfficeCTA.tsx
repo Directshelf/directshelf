@@ -37,13 +37,13 @@ const OfficeCTA = () => {
           </div>
 
           <motion.a
-            href="tel:+91 99027 53404"
+            href="tel:+919403893480"
             whileHover={{ scale: 1.02 }}
             className="inline-flex items-center gap-2 mt-6 text-white/80 hover:text-white
                      transition-colors duration-300"
           >
             <Phone className="w-5 h-5" />
-            <span className="text-lg font-medium">+91 99027 53404</span>
+            <span className="text-lg font-medium">+91 94038 93480</span>
           </motion.a>
         </motion.div>
       </div>

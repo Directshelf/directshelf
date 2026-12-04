@@ -15,27 +15,43 @@ import {
 } from "@/content/site";
 import { Card, Section } from "./Section";
 
+const ClientTile = ({ name, logo }: { name: string; logo: string }) => (
+  <li className="flex w-36 shrink-0 flex-col items-center gap-3 md:w-44">
+    <span className="flex h-24 w-full items-center justify-center rounded-card border border-border bg-white p-3 md:h-28">
+      <img
+        src={logo}
+        alt=""
+        loading="lazy"
+        width={140}
+        height={80}
+        className="max-h-full w-auto max-w-full object-contain"
+      />
+    </span>
+    <span className="text-center text-sm font-semibold leading-5 text-ds-ink">{name}</span>
+  </li>
+);
+
+/** Logo strip that scrolls sideways on a loop. Pauses on hover; static and swipeable with reduced motion. */
 export const Clients = () => (
-  <section aria-labelledby="clients-title" className="border-b border-border bg-white py-12">
+  <section aria-labelledby="clients-title" className="border-b border-border bg-ds-grey py-12 md:py-16">
     <div className="container">
       <h2 id="clients-title" className="ds-label text-center text-ds-slate">
         Brands we fulfil for
       </h2>
-      <ul className="mt-8 grid grid-cols-3 items-center gap-4 sm:grid-cols-5 lg:grid-cols-7">
-        {clients.map((c) => (
-          <li key={c.name} className="flex h-20 items-center justify-center rounded-lg bg-ds-grey p-3">
-            <img
-              src={c.logo}
-              alt={c.name}
-              title={c.name}
-              loading="lazy"
-              width={120}
-              height={56}
-              className="max-h-14 w-auto max-w-full object-contain mix-blend-multiply"
-            />
-          </li>
-        ))}
-      </ul>
+    </div>
+    <div className="ds-marquee mt-8" role="region" aria-label="Client brands" tabIndex={0}>
+      <div className="ds-marquee-track">
+        <ul className="flex gap-6 pr-6 md:gap-8 md:pr-8">
+          {clients.map((c) => (
+            <ClientTile key={c.name} {...c} />
+          ))}
+        </ul>
+        <ul className="flex gap-6 pr-6 md:gap-8 md:pr-8" aria-hidden="true">
+          {clients.map((c) => (
+            <ClientTile key={c.name} {...c} />
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 );
@@ -52,24 +68,46 @@ export const Channels = () => (
 
 export const Services = () => (
   <Section id="services" label={services.label} title={services.title} tone="white">
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {services.items.map((i) => (
-        <Card key={i.title} title={i.title} body={i.body} className="bg-ds-grey" />
-      ))}
+    <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
+      {/* Image from the company deck (slide 4) */}
+      <img
+        src="/images/packing-station.webp"
+        alt="Packing station with cartons, bubble wrap, tape and barcode labels"
+        width={519}
+        height={681}
+        loading="lazy"
+        className="hidden h-full w-full rounded-card object-cover lg:block"
+      />
+      <div className="grid gap-4 md:grid-cols-2">
+        {services.items.map((i) => (
+          <Card key={i.title} title={i.title} body={i.body} className="bg-ds-grey" />
+        ))}
+      </div>
     </div>
   </Section>
 );
 
 export const Monitored = () => (
   <Section id="monitored-operations" label={monitored.label} title={monitored.title} tone="dark">
-    <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {monitored.items.map((m) => (
-        <li key={m} className="flex gap-3 rounded-card border border-white/10 bg-ds-deep p-4 md:p-6">
-          <Check className="mt-0.5 h-5 w-5 shrink-0 text-white" strokeWidth={1.75} aria-hidden="true" />
-          <span className="text-base leading-[26px] text-white/90">{m}</span>
-        </li>
-      ))}
-    </ul>
+    <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+      {/* Image from the company deck (slide 6) */}
+      <img
+        src="/images/control-centre.webp"
+        alt="Control centre: operators watching live warehouse camera feeds and dashboards"
+        width={731}
+        height={470}
+        loading="lazy"
+        className="w-full rounded-card object-cover"
+      />
+      <ul className="grid gap-3">
+        {monitored.items.map((m) => (
+          <li key={m} className="flex gap-3 rounded-lg border border-white/10 bg-ds-deep px-4 py-3">
+            <Check className="mt-0.5 h-5 w-5 shrink-0 text-white" strokeWidth={1.75} aria-hidden="true" />
+            <span className="text-base leading-[26px] text-white/90">{m}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
     <p className="mt-10 text-xl font-bold leading-7 text-white">{monitored.closing}</p>
   </Section>
 );
@@ -185,8 +223,8 @@ export const Testimonials = () => (
 );
 
 export const Faq = () => (
-  <Section id="faq" label="FAQ" title="Questions brands ask before they switch." tone="white">
-    <div className="max-w-3xl divide-y divide-border border-y border-border">
+  <Section id="faq" label="FAQ" title="Questions brands ask before they switch." tone="white" align="center">
+    <div className="mx-auto max-w-3xl divide-y divide-border border-y border-border">
       {faqs.map((f) => (
         <details key={f.q} className="group py-5">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-bold leading-7 text-ds-ink">

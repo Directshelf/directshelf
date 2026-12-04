@@ -62,8 +62,41 @@
   }
 }
 
+/* Client logo strip: two identical lists slide left by one list width, so the loop is invisible. */
+.ds-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.ds-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ds-marquee 45s linear infinite;
+}
+.ds-marquee:hover .ds-marquee-track,
+.ds-marquee:focus-within .ds-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes ds-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .ds-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ds-marquee-track {
+    animation: none;
+    padding-inline: 1rem;
+  }
+  .ds-marquee-track > ul[aria-hidden="true"] {
+    display: none;
   }
 }

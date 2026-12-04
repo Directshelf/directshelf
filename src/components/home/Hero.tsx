@@ -1,9 +1,9 @@
 import { Phone } from "lucide-react";
-import { cities, company, monitored, proof } from "@/content/site";
+import { company, proof } from "@/content/site";
 
 const Hero = () => (
   <section className="bg-ds-deep text-white">
-    <div className="container grid gap-12 py-16 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+    <div className="container grid gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
       <div>
         <p className="ds-label text-white/70">3PL warehousing and fulfilment for omni-channel brands</p>
         <h1 className="mt-4 text-[40px] font-extrabold leading-[46px] md:text-[56px] md:leading-[60px]">
@@ -31,28 +31,28 @@ const Hero = () => (
         </a>
       </div>
 
-      <div className="rounded-card border border-white/10 bg-ds-navy p-6 md:p-8">
-        <dl className="grid grid-cols-3 gap-4 border-b border-white/10 pb-6">
-          {proof.map((p) => (
-            <div key={p.label}>
-              <dt className="sr-only">{p.label}</dt>
-              <dd className="font-mono text-3xl font-medium text-white md:text-4xl">{p.value}</dd>
-              <dd className="mt-1 text-sm leading-5 text-white/70">{p.label}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="ds-label mt-6 text-white/60">Cities live</p>
-        <p className="mt-2 text-base text-white">{cities.join(" · ")}</p>
-        <p className="ds-label mt-6 text-white/60">On every order</p>
-        <ul className="mt-2 space-y-2 text-base text-white/90">
-          {monitored.items.slice(0, 3).map((m) => (
-            <li key={m} className="flex gap-3">
-              <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/60" />
-              {m}
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Image from the company deck (slide 1). Text over a photo sits on a solid Navy Deep band (Guidelines p10). */}
+      <figure className="relative overflow-hidden rounded-card">
+        <img
+          src="/images/warehouse-aisle.webp"
+          alt="Racked warehouse aisle with palletised cartons on both sides"
+          width={936}
+          height={955}
+          fetchPriority="high"
+          className="aspect-[4/3] w-full object-cover lg:aspect-[1/1]"
+        />
+        <figcaption className="absolute inset-x-0 bottom-0 bg-ds-deep px-5 py-4 md:px-6">
+          <dl className="grid grid-cols-3 gap-4">
+            {proof.map((p) => (
+              <div key={p.label}>
+                <dt className="sr-only">{p.label}</dt>
+                <dd className="font-mono text-2xl font-medium text-white md:text-3xl">{p.value}</dd>
+                <dd className="mt-0.5 text-xs leading-4 text-white/70 md:text-sm md:leading-5">{p.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </figcaption>
+      </figure>
     </div>
   </section>
 );

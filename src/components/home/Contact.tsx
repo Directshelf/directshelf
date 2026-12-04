@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { company } from "@/content/site";
+import { WhatsAppIcon } from "@/components/layout/WhatsAppButton";
 
 // Leads still go to the existing Google Form (same entry IDs as before).
 const FORM_URL =
@@ -95,6 +96,12 @@ const Contact = () => {
               <Phone className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <a href={company.phoneHref} className="font-mono hover:underline">
                 {company.phone}
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <WhatsAppIcon className="mt-0.5 h-5 w-5 shrink-0" />
+              <a href={company.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                WhatsApp us on <span className="font-mono">{company.phone}</span>
               </a>
             </li>
             <li className="flex gap-3">

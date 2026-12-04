@@ -6,6 +6,7 @@ type SectionProps = {
   title: string;
   intro?: string;
   tone?: "light" | "white" | "dark";
+  align?: "left" | "center";
   className?: string;
   children: React.ReactNode;
 };
@@ -17,10 +18,10 @@ const tones = {
 };
 
 /** Section shell: Plex Mono label, H2 (Bold 28/34 mobile, 40/46 desktop), optional intro. */
-export const Section = ({ id, label, title, intro, tone = "light", className, children }: SectionProps) => (
+export const Section = ({ id, label, title, intro, tone = "light", align = "left", className, children }: SectionProps) => (
   <section id={id} className={cn("py-16 md:py-24", tones[tone], className)}>
     <div className="container">
-      <div className="mb-10 max-w-3xl md:mb-14">
+      <div className={cn("mb-10 max-w-3xl md:mb-14", align === "center" && "mx-auto text-center")}>
         {label && (
           <p className={cn("ds-label mb-3", tone === "dark" ? "text-white/70" : "text-ds-slate")}>{label}</p>
         )}
