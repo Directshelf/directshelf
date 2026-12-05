@@ -144,6 +144,42 @@
   animation: ds-slide-in 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
+/* How it works: steps light up as the dotted line reaches them (StepsJourney.tsx) */
+.ds-step-draw {
+  /* Long ease so the line glides behind the scroll instead of snapping to it */
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.ds-step-node,
+.ds-step-num,
+.ds-step-card {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* The line eases in behind the scroll, so a step lights a beat later, as the line arrives */
+.ds-step[data-active] .ds-step-node,
+.ds-step[data-active] .ds-step-num,
+.ds-step[data-active] .ds-step-card {
+  transition-delay: 0.45s;
+}
+.ds-step[data-active] .ds-step-node {
+  background-color: #14284b;
+  border-color: #14284b;
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 6px hsl(218 58% 19% / 0.1);
+}
+.ds-step[data-active] .ds-step-num {
+  color: hsl(218 17% 35% / 0.75);
+}
+.ds-step[data-active] .ds-step-card {
+  border-color: hsl(218 58% 19% / 0.3);
+  box-shadow: 0 18px 36px -26px rgba(11, 24, 48, 0.45);
+}
+
 /* Cards lift on hover */
 .ds-lift {
   transition:
@@ -172,6 +208,10 @@
   }
   .ds-lift:hover {
     transform: none;
+  }
+  .ds-step-draw,
+  .ds-step-node {
+    transition: none;
   }
   .ds-marquee {
     overflow-x: auto;

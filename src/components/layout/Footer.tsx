@@ -50,18 +50,8 @@ const Footer = () => {
           <h2 className="ds-label text-white">More from DirectShelf</h2>
           <ul className="space-y-2">
             <li>
-              <a href="/office-setup" className="hover:text-white">
-                Office setup and workspace infrastructure
-              </a>
-            </li>
-            <li>
               <a href={company.zippstorUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 ZippStor: retail as a service
-              </a>
-            </li>
-            <li>
-              <a href={company.insightsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                Insights
               </a>
             </li>
           </ul>

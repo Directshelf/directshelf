@@ -17,7 +17,6 @@ DirectShelf dispatches orders through its courier partners for surface, air and 
 ## Pages
 
 - [Homepage](https://directshelf.in/): services, channels, monitored operations, cities, FAQ and contact form
-- [Office setup and workspace infrastructure](https://directshelf.in/office-setup): office sourcing, managed offices, enterprise setup, lease negotiations and relocation support for startups, enterprises and GCCs
 
 ## Contact
 

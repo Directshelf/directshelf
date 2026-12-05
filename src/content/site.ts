@@ -28,10 +28,9 @@ export const company = {
     country: "IN",
   },
   zippstorUrl: "https://zippstor.com/",
-  insightsUrl: "https://medium.com/@directshelf",
   /*
    * Official social pages. Paste the full URL; an empty string hides that icon everywhere
-   * (footer, contact section, structured data). Never fill in a guessed URL.
+   * (footer and structured data). Never fill in a guessed URL.
    */
   social: {
     linkedin: "https://www.linkedin.com/company/directshelfin/",
@@ -233,12 +232,6 @@ export const routeMeta: RouteMeta[] = [
     title: "DirectShelf | 3PL Warehousing and Fulfilment for D2C Brands",
     description:
       "Warehousing, fulfilment and B2B dispatch for omni-channel brands in 7 Indian cities. 5L+ sq ft, video-recorded packing, WMS and OMS with open APIs.",
-  },
-  {
-    path: "/office-setup",
-    title: "Office Setup and Workspace Infrastructure | DirectShelf",
-    description:
-      "Office setup, workspace strategy, lease negotiations and employee relocation support for startups, enterprises and GCCs, from DirectShelf.",
   },
   {
     path: "/404",

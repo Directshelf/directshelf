@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type SectionProps = {
@@ -37,8 +38,25 @@ export const Section = ({ id, label, title, intro, tone = "light", align = "left
   </section>
 );
 
-export const Card = ({ title, body, className }: { title: string; body: string; className?: string }) => (
-  <div className={cn("ds-lift h-full rounded-card border border-border bg-white p-4 md:p-6", className)}>
+type IconType = LucideIcon;
+
+export const Card = ({
+  title,
+  body,
+  className,
+  icon: Icon,
+}: {
+  title: string;
+  body: string;
+  className?: string;
+  icon?: IconType;
+}) => (
+  <div className={cn("ds-lift group h-full rounded-card border border-border bg-white p-4 md:p-6", className)}>
+    {Icon && (
+      <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-ds-navy ring-1 ring-border transition-colors duration-200 group-hover:bg-ds-navy group-hover:text-white group-hover:ring-ds-navy">
+        <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+      </span>
+    )}
     <h3 className="text-xl font-bold leading-7 text-ds-ink">{title}</h3>
     <p className="mt-2 text-base leading-[26px] text-ds-slate">{body}</p>
   </div>

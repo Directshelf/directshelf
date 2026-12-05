@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Boxes,
-  Building2,
   ChevronDown,
   Menu,
   MonitorPlay,
@@ -24,7 +23,6 @@ const solutions = [
   { href: "/#channels", label: "Omni-channel", desc: "Webstore, marketplaces and quick commerce", icon: Store },
   { href: "/#monitored-operations", label: "Monitored operations", desc: "VMS packing video and a live control centre", icon: MonitorPlay },
   { href: "/#warehousing-models", label: "Warehousing models", desc: "Shared, dedicated or hybrid space", icon: Warehouse },
-  { href: "/office-setup", label: "Office setup", desc: "Workspace design and fit-out", icon: Building2 },
 ];
 
 const links = [

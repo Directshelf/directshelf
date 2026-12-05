@@ -2,7 +2,7 @@
 // page text, per-route head tags and JSON-LD. Runs after both Vite builds:
 //   vite build                     -> dist/ (client)
 //   vite build --ssr ...           -> dist-ssr/entry-server.js
-//   node scripts/prerender.mjs     -> dist/index.html, dist/office-setup/index.html, dist/404.html
+//   node scripts/prerender.mjs     -> dist/index.html, dist/404.html
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -56,17 +56,6 @@ const faqPage = {
 
 const ldFor = (path) => {
   if (path === "/") return [organization, faqPage];
-  if (path === "/office-setup")
-    return [
-      {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        name: "Office setup and workspace infrastructure",
-        provider: { "@id": `${SITE_URL}/#organization` },
-        url: `${SITE_URL}/office-setup`,
-        areaServed: "IN",
-      },
-    ];
   return [];
 };
 

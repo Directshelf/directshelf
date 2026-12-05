@@ -1,4 +1,24 @@
-import { Check, Plus } from "lucide-react";
+import {
+  ArrowUpDown,
+  Check,
+  ClipboardList,
+  Cpu,
+  Droplet,
+  Footprints,
+  HeartPulse,
+  KeyRound,
+  PackageCheck,
+  Plus,
+  Shirt,
+  ShoppingBasket,
+  Smartphone,
+  Sofa,
+  Sparkles,
+  Tags,
+  Truck,
+  Users,
+  Warehouse,
+} from "lucide-react";
 import {
   channels,
   cities,
@@ -14,6 +34,7 @@ import {
   values,
 } from "@/content/site";
 import IndiaMap from "./IndiaMap";
+import StepsJourney from "./StepsJourney";
 import { Card, Section } from "./Section";
 
 const ClientTile = ({ name, logo }: { name: string; logo: string }) => (
@@ -67,6 +88,33 @@ export const Channels = () => (
   </Section>
 );
 
+/* Icons keyed by card title (content stays in site.ts) */
+const serviceIcons = {
+  "Warehousing models": Warehouse,
+  "Pick, pack and ship": PackageCheck,
+  "Inventory management": ClipboardList,
+  "Value-added services": Tags,
+  "Logistics network": Truck,
+  Technology: Cpu,
+} as const;
+
+const industryIcons = {
+  Cosmetics: Sparkles,
+  Fashion: Shirt,
+  Footwear: Footprints,
+  FMCG: ShoppingBasket,
+  "Home & Living": Sofa,
+  "Beauty & Care": Droplet,
+  Electronics: Smartphone,
+  "Health & Wellness": HeartPulse,
+} as const;
+
+const modelIcons = {
+  "Shared warehousing": Users,
+  "Dedicated space": KeyRound,
+  "Managed & on-demand": ArrowUpDown,
+} as const;
+
 export const Services = () => (
   <Section id="services" label={services.label} title={services.title} tone="white">
     <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
@@ -82,7 +130,13 @@ export const Services = () => (
       />
       <div data-reveal="stagger" className="grid gap-4 md:grid-cols-2">
         {services.items.map((i) => (
-          <Card key={i.title} title={i.title} body={i.body} className="bg-ds-grey" />
+          <Card
+            key={i.title}
+            title={i.title}
+            body={i.body}
+            icon={serviceIcons[i.title as keyof typeof serviceIcons]}
+            className="bg-ds-grey"
+          />
         ))}
       </div>
     </div>
@@ -133,15 +187,7 @@ export const HowItWorks = () => (
       </video>
       <figcaption className="mt-3 text-center text-sm leading-5 text-ds-slate">{steps.video.caption}</figcaption>
     </figure>
-    <ol data-reveal="stagger" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      {steps.items.map((s) => (
-        <li key={s.n} className="ds-lift rounded-card border border-border bg-white p-4 md:p-6">
-          <span className="font-mono text-sm font-medium text-ds-slate">{s.n}</span>
-          <h3 className="mt-3 text-xl font-bold leading-7">{s.title}</h3>
-          <p className="mt-2 text-base leading-[26px] text-ds-slate">{s.body}</p>
-        </li>
-      ))}
-    </ol>
+    <StepsJourney />
   </Section>
 );
 
@@ -149,7 +195,13 @@ export const Models = () => (
   <Section id="warehousing-models" label={models.label} title={models.title} tone="white">
     <div data-reveal="stagger" className="grid gap-4 md:grid-cols-3">
       {models.items.map((i) => (
-        <Card key={i.title} title={i.title} body={i.body} className="bg-ds-grey" />
+        <Card
+          key={i.title}
+          title={i.title}
+          body={i.body}
+          icon={modelIcons[i.title as keyof typeof modelIcons]}
+          className="bg-ds-grey"
+        />
       ))}
     </div>
   </Section>
@@ -175,11 +227,22 @@ export const Reach = () => (
       <div className="rounded-card border border-border bg-white p-4 md:p-6">
         <h3 className="ds-label text-ds-slate">Industry focus</h3>
         <ul className="mt-3 grid grid-cols-2 gap-2">
-          {industries.map((i) => (
-            <li key={i} className="rounded-tag bg-ds-grey px-3 py-2 text-sm font-medium text-ds-ink">
-              {i}
-            </li>
-          ))}
+          {industries.map((i) => {
+            const Icon = industryIcons[i as keyof typeof industryIcons];
+            return (
+              <li
+                key={i}
+                className="group flex items-center gap-2.5 rounded-tag bg-ds-grey px-2.5 py-2 text-sm font-medium text-ds-ink transition-colors hover:bg-ds-navy/5"
+              >
+                {Icon && (
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white text-ds-navy ring-1 ring-border transition-colors group-hover:bg-ds-navy group-hover:text-white group-hover:ring-ds-navy">
+                    <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                )}
+                {i}
+              </li>
+            );
+          })}
         </ul>
       </div>
       </div>

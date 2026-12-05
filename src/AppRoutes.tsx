@@ -1,6 +1,5 @@
 import { Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import OfficeSetup from "./pages/OfficeSetup";
 import NotFound from "./pages/NotFound";
 import WhatsAppButton from "./components/layout/WhatsAppButton";
 
@@ -10,7 +9,6 @@ const AppRoutes = () => (
   <>
     <Routes>
       <Route path="/" element={<Index />} />
-      <Route path="/office-setup" element={<OfficeSetup />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
     <WhatsAppButton />

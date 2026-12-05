@@ -2,9 +2,19 @@ import { useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { company } from "@/content/site";
 import { WhatsAppIcon } from "@/components/layout/WhatsAppButton";
-import SocialLinks from "@/components/layout/SocialLinks";
 
-// Leads still go to the existing Google Form (same entry IDs as before).
+/*
+ * Where an enquiry goes (2026-12-05):
+ * 1. LEAD_RELAY: our Apps Script web app ("Direct Shelf outreach", support@). It creates the lead in Superfone
+ *    (source "Website") and copies it to the Google Form below. The Superfone webhook URL never reaches the browser.
+ *    It replies with JSON, so the visitor only sees "sent" when the lead really landed.
+ * 2. If the relay cannot be reached at all, the browser posts straight to the Google Form as a last resort.
+ * Source: repo/d2c-radar/apps-script/website-lead.gs
+ */
+const LEAD_RELAY =
+  "https://script.google.com/macros/s/AKfycby-6820sNpqNDzwz0OM-7DUx-jGD0P6I8pWTGo3oKNY_UClUr_cKoSkncelqWbT5NiV/exec?form=website";
+// The Google Form requires Message; a blank one would be rejected, so send this instead.
+const NO_MESSAGE = "No message added (website form)";
 const FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSf9afhu1l1Z91Nil-3TEDQFDQhG63Rh_vUIv1H-rsrD1WpEpw/formResponse";
 const ENTRY = {
@@ -17,6 +27,13 @@ const ENTRY = {
 
 type Field = keyof typeof ENTRY;
 const empty: Record<Field, string> = { name: "", company: "", email: "", mobile: "", message: "" };
+
+/** Last resort when the relay is unreachable: post to the Google Form directly (no-cors, result unknown). */
+const postToGoogleForm = async (v: Record<Field, string>) => {
+  const body = new URLSearchParams();
+  (Object.keys(ENTRY) as Field[]).forEach((k) => body.append(ENTRY[k], v[k].trim() || (k === "message" ? NO_MESSAGE : "")));
+  await fetch(FORM_URL, { method: "POST", mode: "no-cors", body });
+};
 
 const validate = (v: Record<Field, string>) => {
   const e: Partial<Record<Field, string>> = {};
@@ -34,6 +51,7 @@ const Contact = () => {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [hp, setHp] = useState(""); // honeypot: hidden from people, bots fill it
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
@@ -45,13 +63,27 @@ const Contact = () => {
     if (Object.keys(found).length) return;
     setStatus("sending");
     const body = new URLSearchParams();
-    (Object.keys(ENTRY) as Field[]).forEach((k) => body.append(ENTRY[k], values[k].trim()));
+    (Object.keys(empty) as Field[]).forEach((k) => body.append(k, values[k].trim()));
+    body.append("hp", hp);
+    let ok = false;
     try {
-      // Google Forms has no CORS; no-cors posts the entry but hides the response.
-      await fetch(FORM_URL, { method: "POST", mode: "no-cors", body });
+      // A form-encoded POST is a "simple" request: no preflight, and Apps Script's JSON reply is readable.
+      const res = await fetch(LEAD_RELAY, { method: "POST", body });
+      const data = await res.json();
+      ok = data.ok === true;
+    } catch {
+      // Relay unreachable (network, blocked script.google.com): keep the lead via the Google Form.
+      try {
+        await postToGoogleForm(values);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
       setValues(empty);
       setStatus("sent");
-    } catch {
+    } else {
       setStatus("error");
     }
   };
@@ -118,10 +150,9 @@ const Contact = () => {
               </span>
             </li>
           </ul>
-          <SocialLinks className="mt-8" />
         </div>
 
-        <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-card bg-white p-5 text-ds-ink md:p-8">
+        <form onSubmit={onSubmit} noValidate className="relative space-y-5 rounded-card bg-white p-5 text-ds-ink md:p-8">
           <div className="grid gap-5 sm:grid-cols-2">
             {field("name", "Name", "text", "name")}
             {field("company", "Company", "text", "organization")}
@@ -141,6 +172,11 @@ const Contact = () => {
               className={inputClass}
             />
           </div>
+          {/* Honeypot: off-screen and skipped by keyboard and screen readers */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label htmlFor="f-hp">Leave this empty</label>
+            <input id="f-hp" name="hp" type="text" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} />
+          </div>
           <button
             type="submit"
             disabled={status === "sending"}
@@ -152,7 +188,7 @@ const Contact = () => {
             {status === "sent" && "Thanks. Our ops team will call you on the number you shared."}
             {status === "error" && (
               <span className="text-destructive">
-                That did not go through. Call us on {company.phone} or email {company.email}.
+                That did not go through. Call or WhatsApp us on {company.phone}, or email {company.email}.
               </span>
             )}
           </p>

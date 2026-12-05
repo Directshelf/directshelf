@@ -20,6 +20,20 @@
 # (Netlify UI: Site configuration > Build & deploy > Branches and deploy contexts
 #  -> Production branch: main; Branch deploys: develop; Deploy previews: any pull request.)
 
+# Retired pages. /office-setup was live from May 2026 and removed on 2026-12-05 (not in the
+# company deck). 301 keeps old links and Google results landing on the homepage.
+[[redirects]]
+  from = "/office-setup"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/office-setup/*"
+  to = "/"
+  status = 301
+  force = true
+
 # Security headers on every response.
 [[headers]]
   for = "/*"
@@ -31,7 +45,7 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     # Report-only first: lists what a strict policy would block without breaking anything.
     # Switch to Content-Security-Policy once the reports are clean.
-    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://docs.google.com; form-action 'self' https://docs.google.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com; form-action 'self' https://docs.google.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 
 # Vite puts content-hashed files in /assets, so they can be cached for a year.
 [[headers]]
