@@ -197,6 +197,61 @@
   animation: ds-ping 1.8s ease-out infinite;
 }
 
+/* Control centre screen (OpsFlow.tsx): camera sweep, REC blink, log entry, inventory sync */
+@keyframes ds-scan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(300%);
+  }
+}
+.ds-scan {
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.08), transparent);
+  animation: ds-scan 3.6s linear infinite;
+}
+@keyframes ds-rec {
+  50% {
+    opacity: 0.25;
+  }
+}
+.ds-rec {
+  animation: ds-rec 1.2s steps(1) infinite;
+}
+@keyframes ds-log-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.ds-log-in {
+  animation: ds-log-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes ds-sync {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.ds-sync {
+  animation: ds-sync 2.4s ease-in-out infinite;
+}
+@keyframes ds-step-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.ds-step-ping {
+  animation: ds-step-ping 1.4s ease-out infinite;
+}
+
 /* Cards lift on hover */
 .ds-lift {
   transition:
@@ -219,6 +274,11 @@
   .ds-rise,
   .ds-settle,
   .ds-live-ring,
+  .ds-scan,
+  .ds-rec,
+  .ds-log-in,
+  .ds-sync,
+  .ds-step-ping,
   .ds-pop,
   .ds-fade,
   .ds-slide-in {
