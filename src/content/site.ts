@@ -19,7 +19,7 @@ export const company = {
   whatsappHref:
     "https://wa.me/919403893480?text=" +
     encodeURIComponent("Hi DirectShelf, I'd like to talk to your ops team about warehousing for my brand."),
-  email: "sales@directshelf.in",
+  email: "support@directshelf.in", // Venky, 2026-12-05: public contact email is support@, not sales@
   // Source (2026-12-05, Venky approved): GST certificate (No.71, Eagle Street, Hosur Road, 560025) and the
   // offer letters (No.71, 1st Floor, Ebony Building, Eagle Street, Langford Town, 560025). The old
   // "7/1 Ebony, Richmond Road" from LinkedIn was a misreading of No.71.
