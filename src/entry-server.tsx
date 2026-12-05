@@ -7,6 +7,7 @@ import { StaticRouter } from "react-router-dom/server";
 import AppRoutes from "./AppRoutes";
 
 export { routeMeta, faqs, company, cities, SITE_URL } from "./content/site";
+export { openRoles } from "./content/careers";
 
 export function render(url: string): string {
   return renderToString(

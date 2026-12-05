@@ -47,8 +47,21 @@ const Footer = () => {
         </div>
 
         <div className="space-y-3 text-sm">
-          <h2 className="ds-label text-white">More from DirectShelf</h2>
+          <h2 className="ds-label text-white">Company</h2>
           <ul className="space-y-2">
+            <li>
+              <a href="/careers" className="hover:text-white">
+                Careers
+              </a>
+            </li>
+            <li>
+              <a href="/blog" className="inline-flex items-center gap-2 hover:text-white">
+                Blog
+                <span className="rounded-tag bg-white/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/70">
+                  Soon
+                </span>
+              </a>
+            </li>
             <li>
               <a href={company.zippstorUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 ZippStor: retail as a service
@@ -58,7 +71,18 @@ const Footer = () => {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container py-5 text-xs text-white/60">© {year} DirectShelf. All rights reserved.</div>
+        {/* Bottom padding (phones) and right padding (desktop) keep the links clear of the floating WhatsApp button */}
+        <div className="container flex flex-col gap-3 pb-24 pt-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:pb-5 md:pr-60">
+          <p>© {year} DirectShelf. All rights reserved.</p>
+          <nav aria-label="Legal" className="flex gap-5">
+            <a href="/privacy" className="hover:text-white">
+              Privacy Policy
+            </a>
+            <a href="/terms" className="hover:text-white">
+              Terms of Use
+            </a>
+          </nav>
+        </div>
       </div>
     </footer>
   );

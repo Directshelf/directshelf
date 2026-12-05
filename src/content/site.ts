@@ -1,3 +1,4 @@
+import { openRoles } from "./careers";
 // Single source for every fact the site states.
 // Rule (Brand Guidelines v1.0): claims come only from the current company deck
 // ("DirectShelf Company Profile", 10 slides). Slide numbers are noted on each block.
@@ -224,6 +225,8 @@ export type RouteMeta = {
   title: string;
   description: string;
   noindex?: boolean;
+  /** Sitemap lastmod (YYYY-MM-DD); defaults to the build date */
+  lastmod?: string;
 };
 
 export const routeMeta: RouteMeta[] = [
@@ -232,6 +235,36 @@ export const routeMeta: RouteMeta[] = [
     title: "DirectShelf | 3PL Warehousing and Fulfilment for D2C Brands",
     description:
       "Warehousing, fulfilment and B2B dispatch for omni-channel brands in 7 Indian cities. 5L+ sq ft, video-recorded packing, WMS and OMS with open APIs.",
+  },
+  {
+    path: "/careers",
+    title: "Careers | DirectShelf",
+    description:
+      "Open roles at DirectShelf, the warehousing and fulfilment partner for omni-channel brands across 7 Indian cities.",
+  },
+  // One page per open role (draft roles are left out)
+  ...openRoles.map((r) => ({
+    path: `/careers/${r.slug}`,
+    title: `${r.title} | Careers | DirectShelf`,
+    description: r.summary.slice(0, 155),
+  })),
+  {
+    // Coming-soon placeholder: kept out of Google and the sitemap until real posts exist
+    path: "/blog",
+    title: "Blog | DirectShelf",
+    description: "The DirectShelf blog on warehousing, fulfilment and omni-channel operations. Coming soon.",
+    noindex: true,
+  },
+  {
+    path: "/privacy",
+    title: "Privacy Policy | DirectShelf",
+    description:
+      "How DirectShelf collects, uses, shares and protects personal data from enquiries, calls and job applications, and how to exercise your rights.",
+  },
+  {
+    path: "/terms",
+    title: "Terms of Use | DirectShelf",
+    description: "The terms that apply to your use of the DirectShelf website, directshelf.in.",
   },
   {
     path: "/404",

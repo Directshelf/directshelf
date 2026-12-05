@@ -1,54 +1,103 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  Award,
   Boxes,
+  Briefcase,
   ChevronDown,
+  CircleHelp,
+  Mail,
+  MapPinned,
   Menu,
   MonitorPlay,
+  Newspaper,
   Phone,
   Store,
+  Users,
   Warehouse,
+  Workflow,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import { company } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "./WhatsAppButton";
 
 /*
- * Header pattern taken from competitor 3PL sites (WareIQ, Prozo, ShipBob): one grouped
- * "Solutions" menu with a line of context per item, a few direct links, phone and one CTA.
- * Menu and mobile panel are hand-rolled (no Radix) to keep about 120 KB of JS off the page.
+ * Header (2026-12-05): every link sits under a category, right-aligned next to the CTA, the way Delhivery's
+ * header works (Services / Company / Support, each a compact icon + label dropdown). Hand-rolled, no Radix,
+ * to keep about 120 KB of JS off the page.
  */
-const solutions = [
-  { href: "/#services", label: "3PL fulfilment", desc: "Storage, pick, pack, returns and B2B", icon: Boxes },
-  { href: "/#channels", label: "Omni-channel", desc: "Webstore, marketplaces and quick commerce", icon: Store },
-  { href: "/#monitored-operations", label: "Monitored operations", desc: "VMS packing video and a live control centre", icon: MonitorPlay },
-  { href: "/#warehousing-models", label: "Warehousing models", desc: "Shared, dedicated or hybrid space", icon: Warehouse },
+type Item = { href: string; label: string; icon: LucideIcon | typeof WhatsAppIcon; badge?: string; external?: boolean };
+type Group = { key: string; label: string; items: Item[] };
+
+const groups: Group[] = [
+  {
+    key: "services",
+    label: "Services",
+    items: [
+      { href: "/#services", label: "3PL fulfilment", icon: Boxes },
+      { href: "/#channels", label: "Omni-channel", icon: Store },
+      { href: "/#monitored-operations", label: "Monitored operations", icon: MonitorPlay },
+      { href: "/#warehousing-models", label: "Warehousing models", icon: Warehouse },
+      { href: "/#how-it-works", label: "How it works", icon: Workflow },
+    ],
+  },
+  {
+    key: "company",
+    label: "Company",
+    items: [
+      { href: "/#cities", label: "Our reach", icon: MapPinned },
+      { href: "/#clients", label: "Clients", icon: Award },
+      { href: "/#team", label: "Our team", icon: Users },
+      { href: "/careers", label: "Careers", icon: Briefcase },
+      { href: "/blog", label: "Blog", icon: Newspaper, badge: "Soon" },
+    ],
+  },
+  {
+    key: "support",
+    label: "Support",
+    items: [
+      { href: "/#faq", label: "FAQs", icon: CircleHelp },
+      { href: "/#contact", label: "Contact us", icon: Mail },
+      { href: company.whatsappHref, label: "WhatsApp us", icon: WhatsAppIcon, external: true },
+    ],
+  },
 ];
 
-const links = [
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/#cities", label: "Cities" },
-  { href: "/#clients", label: "Clients" },
-  { href: "/#faq", label: "FAQ" },
-];
+const triggerClass =
+  "inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[15px] font-medium text-ds-ink/80 transition-colors hover:bg-ds-grey hover:text-ds-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-navy";
 
-const linkClass =
-  "rounded-lg px-3 py-2 text-[15px] font-medium text-ds-ink/80 transition-colors hover:bg-ds-grey hover:text-ds-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-navy";
+const ItemIcon = ({ icon: Icon, className }: { icon: Item["icon"]; className: string }) =>
+  Icon === WhatsAppIcon ? <WhatsAppIcon className={className} /> : <Icon className={className} strokeWidth={1.75} aria-hidden="true" />;
 
-const SolutionsMenu = () => {
-  const [open, setOpen] = useState(false);
+const Badge = ({ text }: { text: string }) => (
+  <span className="ml-auto rounded-tag bg-ds-grey px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-ds-slate ring-1 ring-border">
+    {text}
+  </span>
+);
+
+/** Desktop: one category dropdown. Opens on hover (mouse) or click; Escape and outside click close it. */
+const NavGroup = ({
+  group,
+  open,
+  setOpen,
+}: {
+  group: Group;
+  open: boolean;
+  setOpen: React.Dispatch<React.SetStateAction<string | null>>;
+}) => {
   const wrap = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
-  const hoverTimer = useRef<number>();
+  const timer = useRef<number>();
 
   useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
-      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+      if (!wrap.current?.contains(e.target as Node)) setOpen(null);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setOpen(false);
+        setOpen(null);
         btn.current?.focus();
       }
     };
@@ -58,18 +107,19 @@ const SolutionsMenu = () => {
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, setOpen]);
 
-  // Hover opens on mouse devices, with a short grace period so the pointer can travel to the panel
   const enter = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
-    window.clearTimeout(hoverTimer.current);
-    setOpen(true);
+    window.clearTimeout(timer.current);
+    setOpen(group.key);
   };
   const leave = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
-    hoverTimer.current = window.setTimeout(() => setOpen(false), 160);
+    // Close only if this menu is still the open one (the pointer may have moved to another category)
+    timer.current = window.setTimeout(() => setOpen((k) => (k === group.key ? null : k)), 160);
   };
+  const id = `nav-${group.key}`;
 
   return (
     <div ref={wrap} className="relative" onPointerEnter={enter} onPointerLeave={leave}>
@@ -77,11 +127,11 @@ const SolutionsMenu = () => {
         ref={btn}
         type="button"
         aria-expanded={open}
-        aria-controls="solutions-menu"
-        onClick={() => setOpen((v) => !v)}
-        className={cn(linkClass, "inline-flex items-center gap-1", open && "bg-ds-grey text-ds-navy")}
+        aria-controls={id}
+        onClick={() => setOpen(open ? null : group.key)}
+        className={cn(triggerClass, open && "bg-ds-grey text-ds-navy")}
       >
-        Solutions
+        {group.label}
         <ChevronDown
           className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")}
           strokeWidth={1.75}
@@ -89,25 +139,26 @@ const SolutionsMenu = () => {
         />
       </button>
       {open && (
-        <div className="absolute left-0 top-full pt-3">
+        <div className="absolute right-0 top-full pt-3">
           <ul
-            id="solutions-menu"
-            className="ds-pop w-[360px] rounded-xl border border-border bg-white p-2 shadow-xl"
+            id={id}
+            className="ds-pop w-64 rounded-xl border border-border bg-white p-1.5 shadow-xl"
+            style={{ transformOrigin: "top right" }}
           >
-            {solutions.map(({ href, label, desc, icon: Icon }) => (
-              <li key={href}>
+            {group.items.map((it) => (
+              <li key={it.label}>
                 <a
-                  href={href}
-                  onClick={() => setOpen(false)}
-                  className="group flex items-start gap-3 rounded-lg p-3 outline-none transition-colors hover:bg-ds-grey focus-visible:bg-ds-grey focus-visible:ring-2 focus-visible:ring-ds-navy"
+                  href={it.href}
+                  onClick={() => setOpen(null)}
+                  {...(it.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium text-ds-ink outline-none transition-colors hover:bg-ds-grey hover:text-ds-navy focus-visible:bg-ds-grey focus-visible:ring-2 focus-visible:ring-ds-navy"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ds-grey text-ds-navy transition-colors group-hover:bg-ds-navy group-hover:text-white group-focus-visible:bg-ds-navy group-focus-visible:text-white">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <span>
-                    <span className="block text-[15px] font-semibold leading-5 text-ds-ink">{label}</span>
-                    <span className="mt-0.5 block text-sm leading-5 text-ds-slate">{desc}</span>
-                  </span>
+                  <ItemIcon
+                    icon={it.icon}
+                    className="h-[18px] w-[18px] shrink-0 text-ds-slate transition-colors group-hover:text-ds-navy"
+                  />
+                  {it.label}
+                  {it.badge && <Badge text={it.badge} />}
                 </a>
               </li>
             ))}
@@ -118,6 +169,7 @@ const SolutionsMenu = () => {
   );
 };
 
+/** Phones and tablets: slide-in panel with the same categories. */
 const MobilePanel = () => {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -175,31 +227,24 @@ const MobilePanel = () => {
                 <X className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </div>
-            <nav aria-label="Mobile" className="flex-1 px-3 py-4">
-              <p className="ds-label px-2 pb-2 text-ds-slate">Solutions</p>
-              {solutions.map(({ href, label, icon: Icon }) => (
-                <a
-                  key={href}
-                  href={href}
-                  onClick={close}
-                  className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-base font-medium text-ds-ink hover:bg-ds-grey"
-                >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ds-grey text-ds-navy">
-                    <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  {label}
-                </a>
-              ))}
-              <div className="my-3 border-t border-border" />
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={close}
-                  className="block rounded-lg px-2 py-2.5 text-base font-medium text-ds-ink hover:bg-ds-grey"
-                >
-                  {l.label}
-                </a>
+            <nav aria-label="Mobile" className="flex-1 px-3 py-3">
+              {groups.map((g, gi) => (
+                <div key={g.key} className={cn(gi > 0 && "mt-3 border-t border-border pt-3")}>
+                  <p className="ds-label px-2 pb-1.5 text-ds-slate">{g.label}</p>
+                  {g.items.map((it) => (
+                    <a
+                      key={it.label}
+                      href={it.href}
+                      onClick={close}
+                      {...(it.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-base font-medium text-ds-ink hover:bg-ds-grey"
+                    >
+                      <ItemIcon icon={it.icon} className="h-[18px] w-[18px] shrink-0 text-ds-slate" />
+                      {it.label}
+                      {it.badge && <Badge text={it.badge} />}
+                    </a>
+                  ))}
+                </div>
               ))}
             </nav>
             <div className="grid gap-2 border-t border-border p-5">
@@ -213,15 +258,6 @@ const MobilePanel = () => {
                 <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 <span className="font-mono">{company.phone}</span>
               </a>
-              <a
-                href={company.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 font-semibold text-ds-navy"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                WhatsApp us
-              </a>
             </div>
           </div>
         </div>
@@ -232,6 +268,7 @@ const MobilePanel = () => {
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [openKey, setOpenKey] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -261,19 +298,16 @@ const Header = () => {
           />
         </a>
 
-        <nav aria-label="Main" className="ml-6 hidden items-center gap-1 lg:flex">
-          <SolutionsMenu />
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className={linkClass}>
-              {l.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="ml-auto flex items-center gap-3">
+        {/* Everything else sits on the right, like Delhivery: categories, phone, CTA */}
+        <div className="ml-auto flex items-center gap-2 lg:gap-3">
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            {groups.map((g) => (
+              <NavGroup key={g.key} group={g} open={openKey === g.key} setOpen={setOpenKey} />
+            ))}
+          </nav>
           <a
             href={company.phoneHref}
-            className="hidden items-center gap-2 text-sm font-semibold text-ds-navy xl:inline-flex"
+            className="ml-2 hidden items-center gap-2 text-sm font-semibold text-ds-navy xl:inline-flex"
           >
             <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span className="font-mono">{company.phone}</span>

@@ -45,6 +45,10 @@ for (const file of pages) {
     continue;
   }
 
+  // Facts we do not know yet (src/content/legal.ts TO_CONFIRM). Fine locally, must be filled before launch.
+  const unconfirmed = html.match(/\[To confirm: [^\]]+\]/g);
+  if (unconfirmed) warn(tag(`${unconfirmed.length} unconfirmed fact(s): ${[...new Set(unconfirmed)].join(", ")}`));
+
   const title = attr(html, /<title>([^<]*)<\/title>/i);
   if (!title) error(tag("missing <title>"));
   else if (title.length > 65) warn(tag(`title is ${title.length} chars (keep under 65)`));
@@ -56,7 +60,12 @@ for (const file of pages) {
   else pass(tag("meta description"));
 
   const canonical = attr(html, /<link\s+rel="canonical"\s+href="([^"]*)"/i);
-  if (!canonical) error(tag("missing canonical"));
+  const noindex = /<meta\s+name="robots"\s+content="noindex/i.test(html);
+  // Deliberately unindexed pages (e.g. the blog placeholder) carry noindex instead of a canonical
+  if (noindex) {
+    if (canonical) error(tag("noindex page must not have a canonical"));
+    else pass(tag("noindex page, no canonical"));
+  } else if (!canonical) error(tag("missing canonical"));
   else if (!canonical.startsWith(SITE)) error(tag(`canonical points to ${canonical}, not ${SITE}`));
   else pass(tag("canonical"));
 
