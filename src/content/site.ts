@@ -1,4 +1,3 @@
-import { openRoles } from "./careers";
 // Single source for every fact the site states.
 // Rule (Brand Guidelines v1.0): claims come only from the current company deck
 // ("DirectShelf Company Profile", 10 slides). Slide numbers are noted on each block.
@@ -243,14 +242,8 @@ export const routeMeta: RouteMeta[] = [
     path: "/careers",
     title: "Careers | DirectShelf",
     description:
-      "Open roles at DirectShelf, the warehousing and fulfilment partner for omni-channel brands across 7 Indian cities.",
+      "Open roles at DirectShelf: Senior Sales Manager, Sales Lead and HR Operations. Email your CV to hr@directshelf.in.",
   },
-  // One page per open role (draft roles are left out)
-  ...openRoles.map((r) => ({
-    path: `/careers/${r.slug}`,
-    title: `${r.title} | Careers | DirectShelf`,
-    description: r.summary.slice(0, 155),
-  })),
   {
     // Coming-soon placeholder: kept out of Google and the sitemap until real posts exist
     path: "/blog",

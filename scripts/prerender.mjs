@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 
 const DIST = resolve("dist");
 const SSR = resolve("dist-ssr/entry-server.js");
-const { render, routeMeta, faqs, company, cities, SITE_URL, openRoles } = await import(pathToFileURL(SSR).href);
+const { render, routeMeta, faqs, company, cities, SITE_URL } = await import(pathToFileURL(SSR).href);
 
 const template = readFileSync(join(DIST, "index.html"), "utf8");
 if (!template.includes("<!--app-head-->") || !template.includes('<div id="root"></div>')) {
@@ -58,41 +58,6 @@ const faqPage = {
 const ldFor = (path, meta) => {
   if (path === "/") return [organization, faqPage];
   if (path === "/404") return [];
-  // Google for Jobs: one JobPosting per open role page
-  const role = openRoles.find((r) => path === `/careers/${r.slug}`);
-  if (role) {
-    const description = [`<p>${esc(role.summary)}</p>`]
-      .concat(role.sections.map((s) => `<h3>${esc(s.heading)}</h3><ul>${s.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`))
-      .join("");
-    return [
-      {
-        "@context": "https://schema.org",
-        "@type": "JobPosting",
-        title: role.title,
-        description,
-        datePosted: role.datePosted,
-        validThrough: role.validThrough,
-        employmentType: role.employmentType,
-        hiringOrganization: {
-          "@type": "Organization",
-          name: company.name,
-          sameAs: `${SITE_URL}/`,
-          logo: `${SITE_URL}/icon-512.png`,
-        },
-        jobLocation: {
-          "@type": "Place",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: role.location.split(",")[0].trim(),
-            addressRegion: (role.location.split(",")[1] || "").trim(),
-            addressCountry: "IN",
-          },
-        },
-        url: `${SITE_URL}${path}`,
-        directApply: false,
-      },
-    ];
-  }
   // Any other page: a WebPage that belongs to the DirectShelf site and organisation
   return [
     {
@@ -155,7 +120,7 @@ for (const meta of routeMeta) {
   console.log(`prerendered ${meta.path.padEnd(16)} -> ${out.replace(DIST, "dist")} (${body.length} chars)`);
 }
 
-// Sitemap from the same route list, so careers roles and blog posts are added automatically
+// Sitemap from the same route list, so new pages are added automatically
 const today = new Date().toISOString().slice(0, 10);
 const urls = routeMeta
   .filter((m) => !m.noindex)

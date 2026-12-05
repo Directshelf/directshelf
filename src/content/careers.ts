@@ -1,49 +1,37 @@
 /*
- * Careers (2026-12-05). One entry per role. A role goes live on /careers, gets its own page at
- * /careers/<slug>, a sitemap entry and Google for Jobs data (JobPosting) only when `draft` is false.
+ * Careers (2026-12-05, Venky: "careers page should mention open roles: Senior Sales, Sales Lead, HR Ops ...
+ * it should be a card and for applying they should mail the CV to us").
  *
- * To open a role: fill every field from the approved JD, paste the Google Form link into applyUrl,
- * set datePosted / validThrough, then set draft: false.
- * To close a role: set draft: true (or delete the entry). Its page then 404s and drops out of the sitemap.
+ * One card per role on /careers. Applying = emailing a CV to careersEmail (the address the existing JDs use).
+ * A role shows its full JD only when `sections` is filled from an approved DirectShelf JD. Never write JD text
+ * from a guess (RULES.md, rule 1). To close a role, delete its entry.
  *
- * Never fill a field with a guess (RULES.md, rule 1). The two roles below are waiting for their JDs and form
- * links (Venky, 2026-12-05: "Senior Sales" and "BD Sales" are open; JDs and forms exist but were not found in
- * the project folder or Venky's connected Drive).
- *
- * Google Forms note: a "File upload" question forces applicants to sign in to a Google account. Ask for a
- * resume link or LinkedIn URL instead so nobody drops off.
+ * JDs on hand (Downloads/Directshelf/jds): only Senior Sales Manager is a DirectShelf JD. The other two files are
+ * ZippStor JDs and stay off this site (RULES.md, rule 2). Sales Lead and HR Operations: JD not yet provided.
  */
 
 export type Role = {
   slug: string;
   title: string;
   team: string;
+  /** Leave blank when not stated in a JD */
   location: string;
-  /** Google for Jobs values: FULL_TIME, PART_TIME, CONTRACTOR, INTERN */
-  employmentType: "FULL_TIME" | "PART_TIME" | "CONTRACTOR" | "INTERN";
   experience: string;
   summary: string;
   sections: { heading: string; points: string[] }[];
-  /** Google Form link (forms.gle/... or docs.google.com/forms/...) */
-  applyUrl: string;
-  /** ISO dates, e.g. "2026-12-05" */
-  datePosted: string;
-  validThrough: string;
-  draft: boolean;
 };
 
 export const careersEmail = "hr@directshelf.in";
 
 export const roles: Role[] = [
   {
-    // Source: DirectShelf_Sales_Team_Job_Description_Rapid_Commerce.pdf (Downloads/Directshelf/jds), edited 2026-12-05
-    // for the brand rules: "last-mile" and "dark stores" claims and "seamless" removed; the JD's "minimum 3-5 years"
-    // line dropped because its header says 4-8 years (Venky to confirm which is right).
+    // Source: DirectShelf_Sales_Team_Job_Description_Rapid_Commerce.pdf, edited 2026-12-05 for the brand rules:
+    // "last-mile" and "dark stores" claims and "seamless" removed; the JD's "minimum 3-5 years" line dropped because
+    // its header says 4-8 years (Venky to confirm which is right).
     slug: "senior-sales-manager",
     title: "Senior Sales Manager",
     team: "Sales and Business Development",
-    location: "Bengaluru, Karnataka",
-    employmentType: "FULL_TIME",
+    location: "Bengaluru",
     experience: "4 to 8 years",
     summary:
       "Win and grow warehousing and fulfilment clients for DirectShelf. You will find new brands, understand their storage and fulfilment needs, close commercial proposals and work with our operations team to onboard them smoothly. Reports to the Sales Head.",
@@ -88,25 +76,29 @@ export const roles: Role[] = [
         points: ["Competitive salary with performance-based incentives and room to grow in a fast-scaling team."],
       },
     ],
-    applyUrl: "", // UNKNOWN: Google Form link for this role
-    datePosted: "",
-    validThrough: "",
-    draft: true, // JD filled; waiting only for the Google Form link (then set datePosted, validThrough, draft: false)
   },
   {
-    slug: "business-development-sales",
-    title: "Business Development (Sales)",
+    slug: "sales-lead",
+    title: "Sales Lead",
     team: "Sales and Business Development",
-    location: "Bengaluru, Karnataka",
-    employmentType: "FULL_TIME",
+    location: "",
     experience: "",
     summary: "",
-    sections: [],
-    applyUrl: "",
-    datePosted: "",
-    validThrough: "",
-    draft: true, // waiting for the JD and the Google Form link
+    sections: [], // JD not yet provided
+  },
+  {
+    slug: "hr-operations",
+    title: "HR Operations",
+    team: "Human Resources",
+    location: "",
+    experience: "",
+    summary: "",
+    sections: [], // JD not yet provided
   },
 ];
 
-export const openRoles = roles.filter((r) => !r.draft);
+/** mailto link with the role in the subject, so applications are easy to sort in the inbox */
+export const applyHref = (title: string) =>
+  `mailto:${careersEmail}?subject=${encodeURIComponent(`Application: ${title}`)}&body=${encodeURIComponent(
+    `Hi DirectShelf team,\n\nI would like to apply for the ${title} role. My CV is attached.\n\nName:\nPhone:\nCurrent location:\nYears of experience:\n`,
+  )}`;
