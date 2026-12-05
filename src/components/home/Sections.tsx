@@ -8,6 +8,7 @@ import {
   HeartPulse,
   KeyRound,
   PackageCheck,
+  PackageOpen,
   Plus,
   Shirt,
   ShoppingBasket,
@@ -15,7 +16,6 @@ import {
   Sofa,
   Sparkles,
   Tags,
-  Truck,
   Users,
   Warehouse,
 } from "lucide-react";
@@ -94,7 +94,7 @@ const serviceIcons = {
   "Pick, pack and ship": PackageCheck,
   "Inventory management": ClipboardList,
   "Value-added services": Tags,
-  "Logistics network": Truck,
+  "Returns processing": PackageOpen,
   Technology: Cpu,
 } as const;
 

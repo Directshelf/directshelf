@@ -42,7 +42,7 @@ const organization = {
     addressCountry: company.address.country,
   },
   areaServed: cities.map((c) => ({ "@type": "City", name: c })),
-  knowsAbout: ["3PL warehousing", "Order fulfilment", "Omni-channel fulfilment", "B2B distribution", "Quick-commerce replenishment"],
+  knowsAbout: ["3PL warehousing", "Order fulfilment", "Omni-channel fulfilment", "B2B distribution", "Warehouse management (WMS)", "Control tower monitoring"],
 };
 
 const faqPage = {

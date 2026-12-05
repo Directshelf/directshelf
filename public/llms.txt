@@ -1,13 +1,13 @@
 # DirectShelf
 
-> DirectShelf is an end-to-end supply chain ecosystem for omni-channel brands in India: 3PL warehousing, order fulfilment and logistics technology on one platform. Live in 7 cities (Bangalore, Mumbai, Chennai, Ahmedabad, Hyderabad, Pune, Kolkata) with 5L+ sq ft of warehouse space. Tagline: Transforming Supply Chains into Engines of Growth.
+> DirectShelf is an end-to-end supply chain ecosystem for omni-channel brands in India: 3PL warehousing, order fulfilment and warehouse technology on one platform. Live in 7 cities (Bangalore, Mumbai, Chennai, Ahmedabad, Hyderabad, Pune, Kolkata) with 5L+ sq ft of warehouse space. Tagline: Transforming Supply Chains into Engines of Growth.
 
-DirectShelf dispatches orders through its courier partners for surface, air and city deliveries.
+DirectShelf dispatches orders through its courier partners. It does not run its own delivery or logistics network.
 
 ## What DirectShelf does
 
-- Channels: Shopify and webstores; marketplaces (Amazon, Flipkart, Myntra, Nykaa and more) from one shared stock pool; quick-commerce replenishment; B2B orders for retailers, distributors and modern trade, with bulk and appointment deliveries; one inventory view across D2C and B2B; returns tracking and extra capacity for festive peaks.
-- 3PL services: shared, dedicated, managed or on-demand warehousing; barcode-scanned pick, pack and ship; inventory management (inward, ageing and batch control, live stock levels); value-added services (kitting, labelling, barcoding, custom packaging); a courier logistics network; WMS and OMS with open APIs plus a control tower.
+- Channels: Shopify and webstores; marketplaces (Amazon, Flipkart, Myntra, Nykaa and more) from one shared stock pool; B2B orders for retailers, distributors and modern trade, with bulk and appointment deliveries; one inventory view across D2C and B2B; returns tracking and extra capacity for festive peaks.
+- 3PL services: shared, dedicated, managed or on-demand warehousing; barcode-scanned pick, pack and ship; inventory management (inward, ageing and batch control, live stock levels); value-added services (kitting, labelling, barcoding, custom packaging); returns processing; a WMS with open APIs plus a control tower.
 - Monitored operations: every order packing video-recorded through VMS; a central control centre monitors operations in real time; vehicle, gate pass and material movement tracked digitally; inward, outward and inventory moves recorded end to end; discrepancies or theft traced via records and CCTV; 24/7 security with keyless access control.
 - How it works: 1. Send inventory to a DirectShelf fulfilment centre. 2. Orders arrive automatically from every channel. 3. The team picks, packs and quality-checks each order. 4. DirectShelf dispatches through its courier network and tracks every shipment.
 - Industries: cosmetics, fashion, footwear, FMCG, home and living, beauty and care, electronics, health and wellness.

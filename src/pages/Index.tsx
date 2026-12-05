@@ -3,6 +3,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/home/Hero";
 import Contact from "@/components/home/Contact";
+import OpsFlow from "@/components/home/OpsFlow";
 import {
   Channels,
   Clients,
@@ -25,6 +26,7 @@ const Index = () => {
     <main className="pt-[72px]">
       <Hero />
       <Clients />
+      <OpsFlow />
       <Channels />
       <Services />
       <Monitored />

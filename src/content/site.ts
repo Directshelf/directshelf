@@ -11,7 +11,7 @@ export const company = {
   // Slide 1
   positioning: "End-to-end supply chain ecosystem for omni-channel brands",
   summary:
-    "Warehousing. Logistics. Technology. Unified on one platform, built for brands going online to offline, and offline to online.",
+    "Warehousing. Fulfilment. Technology. Unified on one platform, built for brands going online to offline, and offline to online.",
   mission: "Building new age transformative supply chain solutions for omni-channel brands.",
   phone: "+91 94038 93480",
   phoneHref: "tel:+919403893480",
@@ -73,7 +73,6 @@ export const channels = {
   items: [
     { title: "Shopify and webstores", body: "Orders sync from your store; we pick, pack and ship branded parcels." },
     { title: "Marketplaces", body: "Amazon, Flipkart, Myntra, Nykaa and more, from one shared stock pool." },
-    { title: "Quick commerce", body: "Replenish quick-commerce platforms with fast, accurate dispatch." },
     { title: "B2B orders", body: "Retailers, distributors and modern trade, with bulk and appointment deliveries." },
     { title: "One inventory view", body: "D2C and B2B stock and orders in a single dashboard, so you never oversell." },
     { title: "Returns and peaks", body: "Clear status on every return, plus extra capacity for festive sales." },
@@ -89,8 +88,8 @@ export const services = {
     { title: "Pick, pack and ship", body: "Barcode-scanned workflows for accurate dispatch." },
     { title: "Inventory management", body: "Inward, ageing and batch control, live stock levels." },
     { title: "Value-added services", body: "Kitting, labelling, barcoding, custom packaging." },
-    { title: "Logistics network", body: "Courier partners for surface, air and city deliveries." },
-    { title: "Technology", body: "WMS and OMS with open APIs, plus a control tower." },
+    { title: "Returns processing", body: "Every return received and logged with a clear status." },
+    { title: "Technology", body: "WMS with open APIs, plus a control tower." },
   ],
 };
 
@@ -184,7 +183,6 @@ export const clients = [
   { name: "HappyWrap", logo: "/logos/clients/Happywrap.jpeg" },
   { name: "Innovist", logo: "/logos/clients/Innovist.png" },
   { name: "Kimirica", logo: "/logos/clients/Kimirica.jpeg" },
-  { name: "NORI", logo: "/logos/clients/NORI.png" },
   { name: "Renée Cosmetics", logo: "/logos/clients/Renee Cosmetic.png" },
   { name: "SunScoop", logo: "/logos/clients/SunScoop.png" },
   { name: "Virgio Fashion", logo: "/logos/clients/Virgio Fashion.jpeg" },
@@ -198,11 +196,11 @@ export const faqs = [
   },
   {
     q: "Which sales channels can DirectShelf fulfil?",
-    a: "Shopify and webstores, marketplaces such as Amazon, Flipkart, Myntra and Nykaa, quick-commerce replenishment, and B2B orders for retailers, distributors and modern trade, all from one shared stock pool and one inventory view.",
+    a: "Shopify and webstores, marketplaces such as Amazon, Flipkart, Myntra and Nykaa, and B2B orders for retailers, distributors and modern trade, all from one shared stock pool and one inventory view.",
   },
   {
     q: "Does DirectShelf deliver orders to my customers?",
-    a: "We pick, pack and dispatch every order through our courier partners for surface, air and city deliveries, and track every shipment to your customer.",
+    a: "We pick, pack and dispatch every order through our courier partners and track every shipment to your customer.",
   },
   {
     q: "What warehousing models are available?",
@@ -214,7 +212,7 @@ export const faqs = [
   },
   {
     q: "Can DirectShelf connect to our systems?",
-    a: "Yes. DirectShelf runs a WMS and OMS with open APIs, plus a control tower. Orders sync automatically from Shopify, marketplaces and B2B channels.",
+    a: "Yes. DirectShelf runs a WMS with open APIs, plus a control tower. Orders sync automatically from Shopify, marketplaces and B2B channels.",
   },
   {
     q: "Which industries does DirectShelf work with?",
@@ -236,7 +234,7 @@ export const routeMeta: RouteMeta[] = [
     path: "/",
     title: "DirectShelf | 3PL Warehousing and Fulfilment for D2C Brands",
     description:
-      "Warehousing, fulfilment and B2B dispatch for omni-channel brands in 7 Indian cities. 5L+ sq ft, video-recorded packing, WMS and OMS with open APIs.",
+      "Warehousing, fulfilment and B2B dispatch for omni-channel brands in 7 Indian cities. 5L+ sq ft, video-recorded packing, WMS with open APIs and a control tower.",
   },
   {
     path: "/careers",

@@ -15,11 +15,8 @@ const Hero = () => (
 
     <div className="container grid gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
       <div>
-        <p className="ds-label ds-rise text-white/70" style={step(0)}>
-          3PL warehousing and fulfilment for omni-channel brands
-        </p>
         {/* Headline and summary are not animated: on phones the H1 is the LCP element */}
-        <h1 className="mt-4 text-[40px] font-extrabold leading-[46px] md:text-[56px] md:leading-[60px]">
+        <h1 className="text-[40px] font-extrabold leading-[46px] md:text-[56px] md:leading-[60px]">
           {company.tagline}
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-8 text-white/80">
