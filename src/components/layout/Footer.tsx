@@ -26,7 +26,7 @@ const Footer = () => {
             <p>
               {company.address.street}
               <br />
-              {company.address.city}, {company.address.region}
+              {company.address.city}, {company.address.region} {company.address.postalCode}
             </p>
             <p>
               <a href={company.phoneHref} className="font-mono hover:text-white">

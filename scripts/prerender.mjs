@@ -38,6 +38,7 @@ const organization = {
     streetAddress: company.address.street,
     addressLocality: company.address.city,
     addressRegion: company.address.region,
+    postalCode: company.address.postalCode,
     addressCountry: company.address.country,
   },
   areaServed: cities.map((c) => ({ "@type": "City", name: c })),

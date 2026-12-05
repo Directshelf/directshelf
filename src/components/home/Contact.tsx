@@ -146,7 +146,7 @@ const Contact = () => {
             <li className="flex gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <span>
-                {company.address.street}, {company.address.city}
+                {company.address.street}, {company.address.city} {company.address.postalCode}
               </span>
             </li>
           </ul>
