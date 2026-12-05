@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Check, Cpu, PackageCheck, ScanBarcode, Truck, Video } from "lucide-react";
-import { cities } from "@/content/site";
+import { cities, company } from "@/content/site";
 
 /*
  * "Every warehouse. One control centre." (2026-12-05, v7)
@@ -17,7 +17,8 @@ import { cities } from "@/content/site";
  *      each one, and a line runs from every Brand A to the control centre: one brand, many places, connected.
  *   4. The orange partitions lift out of their warehouses and come together as the shelves inside the logo's D
  *      (Venky: "the highlighted orange boxes can animate to logo ... shelves in D"). The D then settles into the
- *      wordmark on the first warehouse, which is exactly scene 0, so the loop has no seam.
+ *      wordmark on the first warehouse, which is exactly scene 0, so the loop has no seam. The company tagline
+ *      fades in under the logo (Venky, 2026-12-05) and stays until the warehouse opens again.
  *
  * How it is built: a single SVG. Everything lives in world coordinates inside one <g> whose transform is the
  * camera; each scene only changes which rectangle the camera frames. Detail that belongs to one zoom level
@@ -127,7 +128,7 @@ const FLY = 1500;
 const FLY_STAGGER = 45;
 const SETTLE_AT = 2400;
 const SETTLE = 1000;
-const DUR = [1900, 3200, ZOOM_IN + flow.length * STEP + 1300, 5600, SETTLE_AT + SETTLE + 1100];
+const DUR = [1900, 3200, ZOOM_IN + flow.length * STEP + 1300, 5600, SETTLE_AT + SETTLE + 2200]; // last hold: time to read the tagline
 
 const DEEP = "#0B1830";
 const BLOCK = "#13243F";
@@ -365,7 +366,16 @@ const OpsFlow = () => {
     // The logo on the closed warehouse, the D mark at rest inside it, and the same mark large and centred
     const logoW = L.w * (tall ? 0.62 : 0.5);
     const k = logoW / LOGO_VB.w;
-    const logo = { x: L.w / 2 - logoW / 2, y: L.h / 2 - (LOGO_VB.h * k) / 2, w: logoW, h: LOGO_VB.h * k };
+    // Tagline under the logo, sized in screen px; on tall stages it breaks into two lines before " into "
+    const cut = company.tagline.indexOf(" into ");
+    const tagLines = tall && cut > 0 ? [company.tagline.slice(0, cut), company.tagline.slice(cut + 1)] : [company.tagline];
+    const longest = Math.max(...tagLines.map((l) => l.length));
+    const tagSize = Math.min((tall ? 13 : 15) / camW.s, (L.w * (tall ? 0.9 : 0.8)) / (longest * 0.55));
+    const tagGap = tagSize * 1.1;
+    const tagBlock = tagGap + tagLines.length * tagSize * 1.35;
+    const logoH = LOGO_VB.h * k;
+    const logo = { x: L.w / 2 - logoW / 2, y: L.h / 2 - (logoH + tagBlock) / 2, w: logoW, h: logoH };
+    const tag = { lines: tagLines, size: tagSize, y: logo.y + logoH + tagGap };
     const wordX = logo.x + WORDMARK_FROM * k;
     const markRest: Place = { x: logo.x + MARK.x * k, y: logo.y + MARK.y * k, s: MARK.s * k };
     const bigS = Math.min(L.h * 0.5, (L.w * 0.5 * MARK.h) / MARK.w) / MARK.h;
@@ -378,7 +388,7 @@ const OpsFlow = () => {
       return [[x, y], [x + A.w, y], [x + A.w, y + A.h], [x, y + A.h]];
     });
 
-    return { tall, L, A, floor, camW, camP, camN, pos, frame, tagFont, links, logo, wordX, markRest, markBig, starts };
+    return { tall, L, A, floor, camW, camP, camN, pos, frame, tagFont, links, logo, wordX, markRest, markBig, starts, tag };
   }, [size]);
 
   // Scene 4: move each orange partition onto its shelf in the D, then carry the D into the wordmark
@@ -417,7 +427,7 @@ const OpsFlow = () => {
     return () => cancelAnimationFrame(raf);
   }, [scene, motion, geo]);
 
-  const { tall, L, A, floor, camW, camP, camN, pos, frame, tagFont, links, logo, wordX, markRest } = geo;
+  const { tall, L, A, floor, camW, camP, camN, pos, frame, tagFont, links, logo, wordX, markRest, tag } = geo;
   const closed = scene === 0;
   const finale = scene === 4;
   const shut = closed || finale; // the warehouse is one square again
@@ -480,7 +490,7 @@ const OpsFlow = () => {
         <div
           data-reveal
           role="img"
-          aria-label={`Animation: one DirectShelf warehouse opens into partitions of different sizes for several brands; the view moves into one brand's partition, where live camera views sit beside an order being received, picked, packed on camera, quality checked and dispatched; the view then pulls back to show warehouses in ${cities.join(", ")}, with the same brand in each one and every one linked to a single control centre; finally that brand's partitions come together as the shelves in the D of the DirectShelf logo.`}
+          aria-label={`Animation: one DirectShelf warehouse opens into partitions of different sizes for several brands; the view moves into one brand's partition, where live camera views sit beside an order being received, picked, packed on camera, quality checked and dispatched; the view then pulls back to show warehouses in ${cities.join(", ")}, with the same brand in each one and every one linked to a single control centre; finally that brand's partitions come together as the shelves in the D of the DirectShelf logo, above the line ${company.tagline}.`}
           className="relative overflow-hidden rounded-[20px] bg-ds-deep shadow-[0_40px_90px_-45px_rgba(11,24,48,0.9)] ring-1 ring-ds-navy/40"
         >
           <div ref={stage} className="relative aspect-[3/4] sm:aspect-[16/10] lg:aspect-[2/1]">
@@ -680,6 +690,26 @@ const OpsFlow = () => {
                     <path d={D_BOXES} fill={PALE} />
                   </g>
                 </g>
+                {/* Tagline under the logo: arrives after the wordmark, leaves when the warehouse opens */}
+                <text
+                  x={L.w / 2}
+                  y={tag.y}
+                  textAnchor="middle"
+                  fontSize={tag.size}
+                  fontWeight={500}
+                  fill="rgba(255,255,255,0.72)"
+                  style={{
+                    opacity: shut ? 1 : 0,
+                    transition: t(`opacity 0.7s ease ${finale ? (SETTLE_AT + SETTLE) / 1000 : closed ? 0.8 : 0}s`),
+                  }}
+                >
+                  {tag.lines.map((line, i) => (
+                    <tspan key={line} x={L.w / 2} dy={i === 0 ? tag.size * 0.8 : tag.size * 1.35}>
+                      {line}
+                    </tspan>
+                  ))}
+                </text>
+
                 {/* Scene 4: every Brand A partition, on its way to a shelf. Shelves are drawn before the boxes. */}
                 <g opacity={finale ? 1 : 0}>
                   {cities
