@@ -180,36 +180,7 @@
   box-shadow: 0 18px 36px -26px rgba(11, 24, 48, 0.45);
 }
 
-/* Control tower diagram: the "live" dot breathes and its ring pings outward */
-@keyframes ds-ping {
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(3);
-    opacity: 0;
-  }
-}
-.ds-live-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ds-ping 1.8s ease-out infinite;
-}
-
-/* Control centre screen (OpsFlow.tsx): camera sweep, REC blink, log entry, inventory sync */
-@keyframes ds-scan {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(300%);
-  }
-}
-.ds-scan {
-  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.08), transparent);
-  animation: ds-scan 3.6s linear infinite;
-}
+/* Warehouse story (OpsFlow.tsx): blinking live dot, caption entry, current-step ping, control-centre sweep */
 @keyframes ds-rec {
   50% {
     opacity: 0.25;
@@ -227,17 +198,6 @@
 .ds-log-in {
   animation: ds-log-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
-@keyframes ds-sync {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-.ds-sync {
-  animation: ds-sync 2.4s ease-in-out infinite;
-}
 @keyframes ds-step-ping {
   from {
     transform: scale(1);
@@ -250,6 +210,17 @@
 }
 .ds-step-ping {
   animation: ds-step-ping 1.4s ease-out infinite;
+}
+@keyframes ds-sweep {
+  from {
+    transform: translateX(var(--sweep-from));
+  }
+  to {
+    transform: translateX(var(--sweep-to));
+  }
+}
+.ds-sweep {
+  animation: ds-sweep 3.6s linear infinite;
 }
 
 /* Cards lift on hover */
@@ -273,12 +244,10 @@
   }
   .ds-rise,
   .ds-settle,
-  .ds-live-ring,
-  .ds-scan,
   .ds-rec,
   .ds-log-in,
-  .ds-sync,
   .ds-step-ping,
+  .ds-sweep,
   .ds-pop,
   .ds-fade,
   .ds-slide-in {
