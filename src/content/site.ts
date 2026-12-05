@@ -49,7 +49,8 @@ export const proof = [
 ];
 
 // Slide 8
-export const cities = ["Bangalore", "Mumbai", "Chennai", "Ahmedabad", "Hyderabad", "Pune", "Kolkata"];
+// Pune replaced by Tirupati (Venky, 2026-12-05)
+export const cities = ["Bangalore", "Mumbai", "Chennai", "Ahmedabad", "Hyderabad", "Tirupati", "Kolkata"];
 
 // Slide 8
 export const industries = [

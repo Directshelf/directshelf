@@ -1,6 +1,6 @@
 # DirectShelf
 
-> DirectShelf is an end-to-end supply chain ecosystem for omni-channel brands in India: 3PL warehousing, order fulfilment and warehouse technology on one platform. Live in 7 cities (Bangalore, Mumbai, Chennai, Ahmedabad, Hyderabad, Pune, Kolkata) with 5L+ sq ft of warehouse space. Tagline: Transforming Supply Chains into Engines of Growth.
+> DirectShelf is an end-to-end supply chain ecosystem for omni-channel brands in India: 3PL warehousing, order fulfilment and warehouse technology on one platform. Live in 7 cities (Bangalore, Mumbai, Chennai, Ahmedabad, Hyderabad, Tirupati, Kolkata) with 5L+ sq ft of warehouse space. Tagline: Transforming Supply Chains into Engines of Growth.
 
 DirectShelf dispatches orders through its courier partners. It does not run its own delivery or logistics network.
 

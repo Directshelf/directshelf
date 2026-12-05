@@ -17,7 +17,7 @@ const pins: Record<string, { x: number; y: number }> = {
   Chennai: { x: 253.6, y: 561.2 },
   Ahmedabad: { x: 92.8, y: 341.9 },
   Hyderabad: { x: 216.4, y: 467.8 },
-  Pune: { x: 119.6, y: 442.8 },
+  Tirupati: { x: 235.8, y: 549.5 }, // 79.4192 E, 13.6288 N
   Kolkata: { x: 422.7, y: 352.2 },
 };
 
