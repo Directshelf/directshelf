@@ -22,7 +22,6 @@ import {
   PackageCheck,
   Phone,
   PlayCircle,
-  Plug,
   RotateCcw,
   ScanBarcode,
   ShieldCheck,
@@ -99,7 +98,6 @@ const groups: Group[] = [
           { href: "/#services", label: "Inventory and batch control", icon: ClipboardList },
           { href: "/#services", label: "Barcode-scanned picking", icon: ScanBarcode },
           { href: "/#channels", label: "One inventory view", icon: LayoutDashboard },
-          { href: "/#faq", label: "Open APIs", icon: Plug },
         ],
       },
       {
@@ -394,7 +392,7 @@ const MobilePanel = () => {
             </nav>
             <div className="grid gap-2 border-t border-border p-5">
               <a href="/#contact" onClick={close} className="rounded-lg bg-ds-navy px-4 py-3 text-center font-semibold text-white">
-                Talk to our ops team
+                Talk to our sales team
               </a>
               <a
                 href={company.phoneHref}
@@ -461,7 +459,7 @@ const Header = () => {
             href="/#contact"
             className="hidden h-11 items-center rounded-lg bg-ds-navy px-4 text-sm font-semibold text-white shadow-[0_6px_16px_-8px_rgba(20,40,75,0.8)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-ds-deep sm:inline-flex"
           >
-            Talk to our ops team
+            Talk to our sales team
           </a>
           <MobilePanel />
         </div>

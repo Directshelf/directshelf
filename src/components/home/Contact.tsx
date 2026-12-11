@@ -118,7 +118,7 @@ const Contact = () => {
         <div>
           <p className="ds-label text-white/70">Contact</p>
           <h2 className="mt-3 text-[28px] font-bold leading-[34px] md:text-[40px] md:leading-[46px]">
-            Talk to our ops team about your SKUs.
+            Talk to our sales team about your SKUs.
           </h2>
           <p className="mt-4 text-base leading-[26px] text-white/80">
             Tell us your channels, SKU count and monthly order volume. We will come back with the warehousing model and
@@ -182,10 +182,10 @@ const Contact = () => {
             disabled={status === "sending"}
             className="w-full rounded-lg bg-ds-navy px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-ds-deep disabled:opacity-60 sm:w-auto"
           >
-            {status === "sending" ? "Sending..." : "Send to the ops team"}
+            {status === "sending" ? "Sending..." : "Send to the sales team"}
           </button>
           <p role="status" aria-live="polite" className="text-sm">
-            {status === "sent" && "Thanks. Our ops team will call you on the number you shared."}
+            {status === "sent" && "Thanks. Our sales team will call you on the number you shared."}
             {status === "error" && (
               <span className="text-destructive">
                 That did not go through. Call or WhatsApp us on {company.phone}, or email {company.email}.

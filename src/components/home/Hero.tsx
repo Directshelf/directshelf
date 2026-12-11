@@ -1,8 +1,12 @@
 import type { CSSProperties } from "react";
-import { ArrowRight, Phone } from "lucide-react";
-import { company, proof } from "@/content/site";
+import { ArrowRight, Check, Phone } from "lucide-react";
+import { company, heroOld, proof } from "@/content/site";
 
 const step = (i: number) => ({ "--ds-i": i }) as CSSProperties;
+
+// Santosh, 2026-12-11: "Unified on one platform..." starts the second line
+const cut = company.summary.indexOf("Unified");
+const summaryLines = cut > 0 ? [company.summary.slice(0, cut).trim(), company.summary.slice(cut)] : [company.summary];
 
 const Hero = () => (
   <section className="relative isolate overflow-hidden bg-ds-deep text-white">
@@ -15,12 +19,18 @@ const Hero = () => (
 
     <div className="container grid gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
       <div>
+        {/* Old site's line above the headline (Santosh, 2026-12-11) */}
+        <p className="ds-label mb-4 text-white/70">{heroOld.eyebrow}</p>
         {/* Headline and summary are not animated: on phones the H1 is the LCP element */}
         <h1 className="text-[40px] font-extrabold leading-[46px] md:text-[56px] md:leading-[60px]">
           {company.tagline}
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-8 text-white/80">
-          {company.summary}
+          {summaryLines.map((l) => (
+            <span key={l} className="block">
+              {l}
+            </span>
+          ))}
         </p>
         <div className="ds-rise mt-8 flex flex-col gap-3 sm:flex-row" style={step(1)}>
           {/* The one Safety Orange highlight on this screen. Navy Deep text keeps 5:1 contrast. */}
@@ -28,7 +38,7 @@ const Hero = () => (
             href="#contact"
             className="group inline-flex items-center justify-center gap-2 rounded-lg bg-ds-orange px-6 py-3.5 text-center text-base font-bold text-ds-deep shadow-[0_10px_30px_-12px_rgba(232,98,26,0.9)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#F07A3A]"
           >
-            Talk to our ops team about your SKUs
+            Talk to our sales team about your SKUs
             <ArrowRight
               className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
               strokeWidth={2}
@@ -74,6 +84,31 @@ const Hero = () => (
           </dl>
         </figcaption>
       </figure>
+
+      {/* Old site's hero copy and benefit cards (Santosh, 2026-12-11) */}
+      <div className="ds-rise grid gap-6 border-t border-white/10 pt-10 lg:col-span-2 lg:grid-cols-[1fr_1.6fr] lg:items-center" style={step(3)}>
+        <div>
+          <p className="inline-flex rounded-full border border-white/20 bg-white/5 px-3 py-1 text-sm font-semibold text-white">
+            {heroOld.badge}
+          </p>
+          <p className="mt-4 max-w-md text-lg leading-8 text-white/85">{heroOld.line}</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {heroOld.cards.map((c) => (
+            <div key={c.title} className="rounded-card border border-white/10 bg-white/[0.04] p-5">
+              <h2 className="text-lg font-bold leading-7 text-white">{c.title}</h2>
+              <ul className="mt-3 grid gap-2.5">
+                {c.items.map((it) => (
+                  <li key={it} className="flex gap-2.5 text-base leading-6 text-white/80">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-white" strokeWidth={2} aria-hidden="true" />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 );

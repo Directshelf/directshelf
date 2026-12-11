@@ -114,7 +114,7 @@ const flow = [
 ];
 const captions = [
   "One DirectShelf warehouse",
-  "Shared by brands of any size",
+  "Each brand in its own space", // was "Shared by brands of any size" (Santosh, 2026-12-11)
   "Every order tracked to dispatch",
   "One brand, every warehouse, connected",
   "One network, run by DirectShelf",
@@ -477,13 +477,14 @@ const OpsFlow = () => {
     <section aria-labelledby="opsflow-title" className="bg-white py-16 md:py-24">
       <div className="container">
         <div data-reveal className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-          <p className="ds-label mb-3 text-ds-slate">Shared warehousing, one control centre</p>
+          {/* Reworded after Santosh's review (2026-12-11): shared warehousing is not the lead statement */}
+          <p className="ds-label mb-3 text-ds-slate">Live control centre</p>
           <h2 id="opsflow-title" className="text-[28px] font-bold leading-[34px] md:text-[40px] md:leading-[46px]">
-            Every warehouse. One control centre.
+            Your stock in {cities.length} cities, watched live from our control centre.
           </h2>
           <p className="mt-4 text-base leading-[26px] text-ds-slate">
-            Brands of any size share our warehouses, each in its own partition. The same brand can hold stock in
-            several cities, with every order tracked to dispatch and every warehouse watched by one control centre.
+            Follow one brand from its space in our warehouse to every city it sells from. Each order is tracked from
+            receipt to dispatch, and our control centre monitors every warehouse in real time.
           </p>
         </div>
 

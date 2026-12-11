@@ -5,6 +5,7 @@ import Hero from "@/components/home/Hero";
 import Contact from "@/components/home/Contact";
 import OpsFlow from "@/components/home/OpsFlow";
 import {
+  Challenges,
   Channels,
   Clients,
   Faq,
@@ -12,12 +13,14 @@ import {
   Models,
   Monitored,
   Reach,
+  ScaleStats,
   Services,
   Team,
   Testimonials,
 } from "@/components/home/Sections";
 
-// Section order follows the audit (Phase 1, item 2) and the company deck.
+// Order after Santosh's review (2026-12-11): the old site's flow (problem, then what we do, then results),
+// keeping the new animation and video. What we do comes before how we do it.
 const Index = () => {
   useScrollReveal();
   return (
@@ -26,10 +29,12 @@ const Index = () => {
     <main className="pt-[72px]">
       <Hero />
       <Clients />
-      <OpsFlow />
-      <Channels />
+      <Challenges />
       <Services />
+      <Channels />
       <Monitored />
+      <OpsFlow />
+      <ScaleStats />
       <HowItWorks />
       <Models />
       <Reach />

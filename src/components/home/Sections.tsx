@@ -1,5 +1,13 @@
 import {
   ArrowUpDown,
+  Building2,
+  IndianRupee,
+  MapPinned,
+  Network,
+  Rocket,
+  Store,
+  TrendingUp,
+  Workflow,
   Check,
   ClipboardList,
   Cpu,
@@ -20,7 +28,10 @@ import {
   Warehouse,
 } from "lucide-react";
 import {
+  challenges,
   channels,
+  growthPartner,
+  scaleStats,
   cities,
   clients,
   faqs,
@@ -78,15 +89,54 @@ export const Clients = () => (
   </section>
 );
 
-export const Channels = () => (
-  <Section id="channels" label={channels.label} title={channels.title} tone="light">
-    <div data-reveal="stagger" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {channels.items.map((i) => (
-        <Card key={i.title} title={i.title} body={i.body} />
-      ))}
+/** Old site's problem statement (Santosh, 2026-12-11) */
+const challengeIcons = [Building2, Workflow, Store];
+
+export const Challenges = () => (
+  <Section id="challenges" label={challenges.label} title={challenges.title} tone="white">
+    <div data-reveal="stagger" className="grid gap-4 md:grid-cols-3">
+      {challenges.items.map((c, n) => {
+        const Icon = challengeIcons[n];
+        return (
+          <div key={c.title} className="ds-lift h-full rounded-card border border-border bg-ds-grey p-4 md:p-6">
+            <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-ds-orange/10 text-ds-orange-deep ring-1 ring-ds-orange/25">
+              <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <h3 className="text-xl font-bold leading-7 text-ds-ink">{c.title}</h3>
+            <p className="mt-2 text-base leading-[26px] text-ds-slate">{c.body}</p>
+          </div>
+        );
+      })}
     </div>
   </Section>
 );
+
+/** D2C and marketplaces lead (Santosh, 2026-12-11); B2B and the shared views follow */
+export const Channels = () => {
+  const featured = channels.items.filter((i) => channels.featured.includes(i.title));
+  const rest = channels.items.filter((i) => !channels.featured.includes(i.title));
+  return (
+    <Section id="channels" label={channels.label} title={channels.title} intro={channels.intro} tone="white">
+      <div data-reveal="stagger" className="grid gap-4 md:grid-cols-2">
+        {featured.map((i) => (
+          <div
+            key={i.title}
+            className="ds-lift h-full rounded-card border border-ds-navy bg-ds-navy p-5 text-white md:p-7"
+          >
+            <p className="ds-label text-ds-orange">{i.title === "Marketplaces" ? "Marketplace orders" : "Direct to consumer"}</p>
+            <h3 className="mt-2 text-2xl font-bold leading-8">{i.title}</h3>
+            <p className="mt-2 text-base leading-[26px] text-white/80">{i.body}</p>
+          </div>
+        ))}
+      </div>
+      <div data-reveal="stagger" className="mt-4 grid gap-4 md:grid-cols-3">
+        {rest.map((i) => (
+          <Card key={i.title} title={i.title} body={i.body} className="bg-ds-grey" />
+        ))}
+      </div>
+    </Section>
+  );
+};
 
 /* Icons keyed by card title (content stays in site.ts) */
 const serviceIcons = {
@@ -115,8 +165,19 @@ const modelIcons = {
   "Managed & on-demand": ArrowUpDown,
 } as const;
 
+const growthIcons = [MapPinned, Network];
+
+/** Old site's "Your Multi-City Growth Partner", with the 3PL services cards under it (Santosh, 2026-12-11) */
 export const Services = () => (
-  <Section id="services" label={services.label} title={services.title} tone="white">
+  <Section id="services" label={growthPartner.label} title={growthPartner.title} intro={growthPartner.intro} tone="light">
+    <div data-reveal="stagger" className="grid gap-4 md:grid-cols-2">
+      {growthPartner.items.map((g, n) => (
+        <Card key={g.title} title={g.title} body={g.body} icon={growthIcons[n]} />
+      ))}
+    </div>
+    <h3 data-reveal className="mb-6 mt-14 text-2xl font-bold leading-8 text-ds-ink md:text-[28px] md:leading-[34px]">
+      {services.title}
+    </h3>
     <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
       {/* Image from the company deck (slide 4) */}
       <img
@@ -135,7 +196,6 @@ export const Services = () => (
             title={i.title}
             body={i.body}
             icon={serviceIcons[i.title as keyof typeof serviceIcons]}
-            className="bg-ds-grey"
           />
         ))}
       </div>
@@ -166,6 +226,27 @@ export const Monitored = () => (
       </ul>
     </div>
     <p data-reveal className="mt-10 text-xl font-bold leading-7 text-white">{monitored.closing}</p>
+  </Section>
+);
+
+/** Old site's "Scale Faster, Grow Stronger" (Santosh, 2026-12-11) */
+const statIcons = [TrendingUp, IndianRupee, Rocket];
+
+export const ScaleStats = () => (
+  <Section id="results" label={scaleStats.label} title={scaleStats.title} tone="white">
+    <div data-reveal="stagger" className="grid gap-4 md:grid-cols-3">
+      {scaleStats.items.map((st, n) => {
+        const Icon = statIcons[n];
+        return (
+          <div key={st.label} className="ds-lift rounded-card border border-border bg-ds-grey p-5 md:p-7">
+            <Icon className="h-6 w-6 text-ds-navy" strokeWidth={1.75} aria-hidden="true" />
+            <p className="mt-4 font-mono text-5xl font-medium text-ds-navy">{st.value}</p>
+            <h3 className="mt-2 text-xl font-bold leading-7 text-ds-ink">{st.label}</h3>
+            <p className="mt-1 text-sm leading-5 text-ds-slate">{st.detail}</p>
+          </div>
+        );
+      })}
+    </div>
   </Section>
 );
 
@@ -269,33 +350,34 @@ export const Team = () => (
   </Section>
 );
 
+/** Old site's client testimonials, all six, word for word (Venky, 2026-12-11) */
 export const Testimonials = () => (
-  <Section id="clients" label="Client success" title="Proven results for the brands we serve." tone="light">
-    <div data-reveal="stagger" className="grid gap-4 md:grid-cols-3">
+  <Section id="clients" label="Client testimonials" title="Trusted by leading D2C brands across India." tone="light">
+    <div data-reveal="stagger" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {testimonials.map((t) => (
         <figure key={t.brand} className="ds-lift flex flex-col rounded-card border border-border bg-white p-4 md:p-6">
           <p className="font-mono text-sm font-medium uppercase text-ds-navy">{t.metric}</p>
-          <blockquote className="mt-4 flex-1 text-lg leading-7 text-ds-ink">&ldquo;{t.quote}&rdquo;</blockquote>
-          <figcaption className="mt-6 flex items-center gap-3">
+          <blockquote className="mt-4 flex-1 text-base leading-[26px] text-ds-ink">&ldquo;{t.quote}&rdquo;</blockquote>
+          <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-5">
             <img
               src={t.logo}
               alt=""
               width={48}
               height={48}
               loading="lazy"
-              className="h-12 w-12 rounded-lg object-contain mix-blend-multiply"
+              className="h-12 w-12 shrink-0 rounded-lg object-contain mix-blend-multiply"
             />
             <span>
-              <span className="block font-bold text-ds-ink">{t.brand}</span>
-              <span className="block text-sm text-ds-slate">{t.category}</span>
+              <span className="block font-bold text-ds-ink">{t.person}</span>
+              <span className="block text-sm leading-5 text-ds-slate">
+                {t.role}, {t.brand}
+              </span>
+              <span className="block text-xs leading-4 text-ds-slate/80">{t.category}</span>
             </span>
           </figcaption>
         </figure>
       ))}
     </div>
-    <p className="mt-8 text-base text-ds-slate">
-      Trusted across cosmetics, personal care, fashion and sustainable goods.
-    </p>
   </Section>
 );
 

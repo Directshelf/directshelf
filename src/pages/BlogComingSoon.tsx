@@ -27,7 +27,7 @@ const BlogComingSoon = () => (
           href="/#contact"
           className="mt-8 inline-flex items-center gap-2 rounded-lg bg-ds-orange px-6 py-3.5 font-bold text-ds-deep transition-colors hover:bg-[#F07A3A]"
         >
-          Talk to our ops team meanwhile
+          Talk to our sales team meanwhile
           <ArrowRight className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
         </a>
       </div>

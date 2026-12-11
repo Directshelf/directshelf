@@ -121,13 +121,23 @@ const BANNED = [
   [/full-fillment/i, "typo 'Full-fillment'"],
   [/game[\s-]changer|revolutioni[sz]e|seamless|\bunlock|\bleverag/i, "banned filler word"],
 ];
+// Old-site copy Venky approved word for word on 2026-12-11 (Santosh's review call): the hero line and three
+// customer testimonials. Only these exact phrases are let through; the rules still apply to every other line.
+const APPROVED = [
+  "enabling seamless growth across online, offline",
+  "faster last-mile deliveries have helped us",
+  "dependable last-mile delivery network",
+  "has been a game-changer for our corporate gifting",
+  "Timely deliveries and seamless order management",
+];
 const sources = [...walk("src", [".tsx", ".ts"]), "index.html", ...walk("public", [".txt", ".xml", ".html"])];
 for (const file of sources) {
   const lines = readFileSync(file, "utf8").split("\n");
   lines.forEach((line, i) => {
     if (/^\s*(\/\/|\*|\{\/\*)/.test(line)) return; // skip comments
+    const checked = APPROVED.reduce((l, phrase) => l.split(phrase).join(""), line);
     for (const [re, label] of BANNED) {
-      if (re.test(line)) error(`${file}:${i + 1} banned claim: ${label}`);
+      if (re.test(checked)) error(`${file}:${i + 1} banned claim: ${label}`);
     }
   });
 }
