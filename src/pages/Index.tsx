@@ -3,12 +3,13 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/home/Hero";
 import Contact from "@/components/home/Contact";
-import OpsFlow from "@/components/home/OpsFlow";
+import LeadPopup from "@/components/home/LeadPopup";
 import {
   Challenges,
   Channels,
   Clients,
   Faq,
+  GrowthPartner,
   HowItWorks,
   Models,
   Monitored,
@@ -21,6 +22,7 @@ import {
 
 // Order after Santosh's review (2026-12-11): the old site's flow (problem, then what we do, then results),
 // keeping the new animation and video. What we do comes before how we do it.
+// 2026-12-11 (Venky): the control-centre animation moved into the hero; "One partner" sits right under the hero.
 const Index = () => {
   useScrollReveal();
   return (
@@ -28,12 +30,12 @@ const Index = () => {
     <Header />
     <main className="pt-[72px]">
       <Hero />
+      <Services />
       <Clients />
       <Challenges />
-      <Services />
+      <GrowthPartner />
       <Channels />
       <Monitored />
-      <OpsFlow />
       <ScaleStats />
       <HowItWorks />
       <Models />
@@ -43,6 +45,7 @@ const Index = () => {
       <Faq />
       <Contact />
     </main>
+    <LeadPopup />
     <Footer />
   </div>
   );

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowRight, Check, Phone } from "lucide-react";
 import { company, heroOld, proof } from "@/content/site";
+import OpsFlow from "./OpsFlow";
 
 const step = (i: number) => ({ "--ds-i": i }) as CSSProperties;
 
@@ -9,7 +10,7 @@ const cut = company.summary.indexOf("Unified");
 const summaryLines = cut > 0 ? [company.summary.slice(0, cut).trim(), company.summary.slice(cut)] : [company.summary];
 
 const Hero = () => (
-  <section className="relative isolate overflow-hidden bg-ds-deep text-white">
+  <section id="hero" className="relative isolate overflow-hidden bg-ds-deep text-white">
     {/* Decorative backdrop: soft Dock Navy glow and a faint dot grid */}
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
       <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-ds-navy opacity-80 blur-3xl" />
@@ -62,17 +63,10 @@ const Hero = () => (
         </a>
       </div>
 
-      {/* Image from the company deck (slide 1). Text over a photo sits on a solid Navy Deep band (Guidelines p10). */}
+      {/* The control-centre animation replaces the warehouse photo (Venky, 2026-12-11); the proof numbers sit under it */}
       <figure className="relative overflow-hidden rounded-card ring-1 ring-white/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)]">
-        <img
-          src="/images/warehouse-aisle.webp"
-          alt="Racked warehouse aisle with palletised cartons on both sides"
-          width={936}
-          height={955}
-          fetchPriority="high"
-          className="ds-settle aspect-[4/3] w-full object-cover lg:aspect-[1/1]"
-        />
-        <figcaption className="absolute inset-x-0 bottom-0 bg-ds-deep px-5 py-4 md:px-6">
+        <OpsFlow className="aspect-[3/4] sm:aspect-[16/10] lg:aspect-[1/1]" />
+        <figcaption className="border-t border-white/10 bg-ds-deep px-5 py-4 md:px-6">
           <dl className="grid grid-cols-3 gap-4">
             {proof.map((p) => (
               <div key={p.label}>

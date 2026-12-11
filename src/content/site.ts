@@ -10,6 +10,9 @@ export const SITE_URL = "https://directshelf.in";
 
 export const company = {
   name: "DirectShelf",
+  // Source: GST registration certificate (Form GST REG-06, issued 08/10/2025), read 2026-12-11
+  legalName: "DirectShelf Private Limited",
+  gstin: "29AALCD5841L1Z2",
   tagline: "Transforming supply chains into growth engines", // Santosh, 2026-12-11; sentence case as on the old site
   // Slide 1
   positioning: "End-to-end supply chain ecosystem for omni-channel brands",
@@ -43,6 +46,16 @@ export const company = {
     instagram: "https://www.instagram.com/directshelf_official/",
   },
 };
+
+/*
+ * Licences and certifications in the footer (Venky, 2026-12-11, after Prozo's footer: SOC 2 Type II, DPDP).
+ * Only documents we hold go here. Add one only with its certificate in hand: never a guessed number or badge.
+ * TO_CONFIRM with Santosh: CIN, Udyam/MSME, FSSAI (food clients), drug licence (pharma), ISO, any warehouse licence.
+ */
+export const credentials = [
+  { label: "GST registered", value: `GSTIN ${company.gstin}` },
+  { label: "Registered company", value: `${company.legalName}, Karnataka` },
+];
 
 // Old site hero (Santosh, 2026-12-11): the line above the headline, the line under it, the badge and the two cards
 export const heroOld = {

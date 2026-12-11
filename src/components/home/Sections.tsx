@@ -167,17 +167,20 @@ const modelIcons = {
 
 const growthIcons = [MapPinned, Network];
 
-/** Old site's "Your Multi-City Growth Partner", with the 3PL services cards under it (Santosh, 2026-12-11) */
-export const Services = () => (
-  <Section id="services" label={growthPartner.label} title={growthPartner.title} intro={growthPartner.intro} tone="light">
+/** Old site's "Your Multi-City Growth Partner" (Santosh, 2026-12-11) */
+export const GrowthPartner = () => (
+  <Section id="growth-partner" label={growthPartner.label} title={growthPartner.title} intro={growthPartner.intro} tone="light">
     <div data-reveal="stagger" className="grid gap-4 md:grid-cols-2">
       {growthPartner.items.map((g, n) => (
         <Card key={g.title} title={g.title} body={g.body} icon={growthIcons[n]} />
       ))}
     </div>
-    <h3 data-reveal className="mb-6 mt-14 text-2xl font-bold leading-8 text-ds-ink md:text-[28px] md:leading-[34px]">
-      {services.title}
-    </h3>
+  </Section>
+);
+
+/** "One partner from inbound to dispatch": straight under the hero, above the client logos (Venky, 2026-12-11) */
+export const Services = () => (
+  <Section id="services" title={services.title} tone="white">
     <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
       {/* Image from the company deck (slide 4) */}
       <img
@@ -196,6 +199,7 @@ export const Services = () => (
             title={i.title}
             body={i.body}
             icon={serviceIcons[i.title as keyof typeof serviceIcons]}
+            className="bg-ds-grey"
           />
         ))}
       </div>

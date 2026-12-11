@@ -214,7 +214,7 @@ const Cam = ({
         width={w}
         height={h}
         preserveAspectRatio="xMidYMid slice"
-        style={{ opacity: 0.82, filter: "saturate(0.7)" }}
+        style={{ opacity: 0.78 }} // no CSS filter: it forced a software repaint of the image on every camera frame
       />
       <rect x={x} y={y + h - 22} width={w} height={22} fill="rgba(6,13,26,0.62)" />
     </g>
@@ -249,7 +249,8 @@ const Cam = ({
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-const OpsFlow = () => {
+/** The control-centre story. Lives in the hero, in place of the photo (Venky, 2026-12-11). */
+const OpsFlow = ({ className = "" }: { className?: string }) => {
   const stage = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 1200, h: 600 });
   const [motion, setMotion] = useState(false);
@@ -474,513 +475,496 @@ const OpsFlow = () => {
     : { x: A.x + labelPad, y: A.y + labelPad, k: 1 };
 
   return (
-    <section aria-labelledby="opsflow-title" className="bg-white py-16 md:py-24">
-      <div className="container">
-        <div data-reveal className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-          {/* Reworded after Santosh's review (2026-12-11): shared warehousing is not the lead statement */}
-          <p className="ds-label mb-3 text-ds-slate">Live control centre</p>
-          <h2 id="opsflow-title" className="text-[28px] font-bold leading-[34px] md:text-[40px] md:leading-[46px]">
-            Your stock in {cities.length} cities, watched live from our control centre.
-          </h2>
-          <p className="mt-4 text-base leading-[26px] text-ds-slate">
-            Follow one brand from its space in our warehouse to every city it sells from. Each order is tracked from
-            receipt to dispatch, and our control centre monitors every warehouse in real time.
-          </p>
-        </div>
-
-        <div
-          data-reveal
-          role="img"
-          aria-label={`Animation: one DirectShelf warehouse opens into partitions of different sizes for several brands; the view moves into one brand's partition, where live camera views sit beside an order being received, picked, packed on camera, quality checked and dispatched; the view then pulls back to show warehouses in ${cities.join(", ")}, with the same brand in each one and every one linked to a single control centre; finally that brand's partitions come together as the shelves in the D of the DirectShelf logo, above the line ${company.tagline}.`}
-          className="relative overflow-hidden rounded-[20px] bg-ds-deep shadow-[0_40px_90px_-45px_rgba(11,24,48,0.9)] ring-1 ring-ds-navy/40"
+    <div
+      role="img"
+      aria-label={`Animation: one DirectShelf warehouse opens into partitions of different sizes for several brands; the view moves into one brand's partition, where live camera views sit beside an order being received, picked, packed on camera, quality checked and dispatched; the view then pulls back to show warehouses in ${cities.join(", ")}, with the same brand in each one and every one linked to a single control centre; finally that brand's partitions come together as the shelves in the D of the DirectShelf logo, above the line ${company.tagline}.`}
+      className="relative overflow-hidden bg-ds-deep"
+    >
+      <div ref={stage} className={`relative ${className}`}>
+        <svg
+          viewBox={`0 0 ${size.w} ${size.h}`}
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full"
+          style={{ fontFamily: "inherit" }}
         >
-          <div ref={stage} className="relative aspect-[3/4] sm:aspect-[16/10] lg:aspect-[2/1]">
-            <svg
-              viewBox={`0 0 ${size.w} ${size.h}`}
-              aria-hidden="true"
-              className="absolute inset-0 h-full w-full"
-              style={{ fontFamily: "inherit" }}
-            >
-              {/* The camera */}
-              <g
-                style={{
-                  transform: `translate(${cam.tx}px, ${cam.ty}px) scale(${cam.s})`,
-                  transition: t(`transform ${camDur}s ${EASE}`),
-                }}
-              >
-                {/* Control centre: one outline around every warehouse */}
-                <rect
-                  x={frame.x}
-                  y={frame.y}
-                  width={frame.w}
-                  height={frame.h}
-                  rx={L.w * 0.08}
-                  fill="rgba(255,255,255,0.02)"
-                  stroke="rgba(255,255,255,0.18)"
-                  strokeWidth={1.2}
-                  vectorEffect="non-scaling-stroke"
+          {/* The camera */}
+          <g
+            style={{
+              transform: `translate(${cam.tx}px, ${cam.ty}px) scale(${cam.s})`,
+              transition: t(`transform ${camDur}s ${EASE}`),
+            }}
+          >
+            {/* Control centre: one outline around every warehouse */}
+            <rect
+              x={frame.x}
+              y={frame.y}
+              width={frame.w}
+              height={frame.h}
+              rx={L.w * 0.08}
+              fill="rgba(255,255,255,0.02)"
+              stroke="rgba(255,255,255,0.18)"
+              strokeWidth={1.2}
+              vectorEffect="non-scaling-stroke"
+              style={{
+                opacity: network ? 1 : 0,
+                transition: t(`opacity ${network ? "0.6s" : "0.3s"} ease ${network ? "0.9s" : "0s"}`),
+              }}
+            />
+
+            {/* The other warehouses: there all along, they come into view as the camera pulls back */}
+            {cities.slice(1).map((c, j) => {
+              const i = j + 1;
+              const p = pos(i);
+              const tiles = vary(L, tall, VARIANT[i % VARIANT.length]);
+              return (
+                <g
+                  key={c}
                   style={{
                     opacity: network ? 1 : 0,
-                    transition: t(`opacity ${network ? "0.6s" : "0.3s"} ease ${network ? "0.9s" : "0s"}`),
+                    transition: t(`opacity 0.6s ease ${network ? 0.35 + j * 0.07 : 0}s`),
                   }}
-                />
-
-                {/* The other warehouses: there all along, they come into view as the camera pulls back */}
-                {cities.slice(1).map((c, j) => {
-                  const i = j + 1;
-                  const p = pos(i);
-                  const tiles = vary(L, tall, VARIANT[i % VARIANT.length]);
-                  return (
-                    <g
-                      key={c}
-                      style={{
-                        opacity: network ? 1 : 0,
-                        transition: t(`opacity 0.6s ease ${network ? 0.35 + j * 0.07 : 0}s`),
-                      }}
-                    >
+                >
+                  <rect
+                    x={p.x - G}
+                    y={p.y - G}
+                    width={L.w + 2 * G}
+                    height={L.h + 2 * G}
+                    rx={22}
+                    fill={FLOOR}
+                    stroke="rgba(255,255,255,0.1)"
+                    strokeWidth={1}
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  {tiles.map((tile, k) => {
+                    const open = k === tiles.length - 1;
+                    return (
                       <rect
-                        x={p.x - G}
-                        y={p.y - G}
-                        width={L.w + 2 * G}
-                        height={L.h + 2 * G}
-                        rx={22}
-                        fill={FLOOR}
-                        stroke="rgba(255,255,255,0.1)"
+                        key={k}
+                        x={p.x + tile.x}
+                        y={p.y + tile.y}
+                        width={tile.w}
+                        height={tile.h}
+                        rx={12}
+                        fill={k === 0 ? ORANGE : open ? "none" : TILE}
+                        stroke={open ? "rgba(255,255,255,0.18)" : "none"}
+                        strokeDasharray={open ? "3 3" : undefined}
                         strokeWidth={1}
                         vectorEffect="non-scaling-stroke"
+                        // Brand A hands over to its flying twin the instant scene 4 starts
+                        opacity={k === 0 && finale ? 0 : 1}
                       />
-                      {tiles.map((tile, k) => {
-                        const open = k === tiles.length - 1;
-                        return (
-                          <rect
-                            key={k}
-                            x={p.x + tile.x}
-                            y={p.y + tile.y}
-                            width={tile.w}
-                            height={tile.h}
-                            rx={12}
-                            fill={k === 0 ? ORANGE : open ? "none" : TILE}
-                            stroke={open ? "rgba(255,255,255,0.18)" : "none"}
-                            strokeDasharray={open ? "3 3" : undefined}
-                            strokeWidth={1}
-                            vectorEffect="non-scaling-stroke"
-                            // Brand A hands over to its flying twin the instant scene 4 starts
-                            opacity={k === 0 && finale ? 0 : 1}
-                          />
-                        );
-                      })}
-                    </g>
-                  );
-                })}
+                    );
+                  })}
+                </g>
+              );
+            })}
 
-                {/* The warehouse we follow */}
+            {/* The warehouse we follow */}
+            <rect
+              x={floor.x}
+              y={floor.y}
+              width={floor.w}
+              height={floor.h}
+              rx={22}
+              strokeWidth={1}
+              vectorEffect="non-scaling-stroke"
+              style={{
+                fill: shut ? BLOCK : FLOOR,
+                stroke: shut ? "rgba(255,255,255,0.24)" : "rgba(255,255,255,0.1)",
+                transition: t("fill 0.8s ease, stroke 0.8s ease"),
+              }}
+            />
+            {L.tiles.map((tile, i) => {
+              const isA = i === 0;
+              const open = i === L.tiles.length - 1;
+              return (
                 <rect
-                  x={floor.x}
-                  y={floor.y}
-                  width={floor.w}
-                  height={floor.h}
-                  rx={22}
-                  strokeWidth={1}
+                  key={i}
+                  x={tile.x}
+                  y={tile.y}
+                  width={tile.w}
+                  height={tile.h}
+                  rx={12}
+                  strokeWidth={isA ? 1.5 : 1}
+                  strokeDasharray={open ? "3 3" : undefined}
                   vectorEffect="non-scaling-stroke"
                   style={{
-                    fill: shut ? BLOCK : FLOOR,
-                    stroke: shut ? "rgba(255,255,255,0.24)" : "rgba(255,255,255,0.1)",
-                    transition: t("fill 0.8s ease, stroke 0.8s ease"),
+                    // Closed: each partition grows by the gap, so together they read as one square
+                    transform: shut ? `scale(${(tile.w + G) / tile.w}, ${(tile.h + G) / tile.h})` : "scale(1, 1)",
+                    transformBox: "fill-box",
+                    transformOrigin: "center",
+                    fill: shut ? BLOCK : isA ? (zoomed ? PANEL : ORANGE) : open ? FLOOR : TILE,
+                    stroke: shut
+                      ? "rgba(255,255,255,0)"
+                      : isA
+                        ? ORANGE
+                        : open
+                          ? "rgba(255,255,255,0.18)"
+                          : "rgba(255,255,255,0)",
+                    // In scene 4 Brand A's own tile gives way at once to the piece that flies off
+                    opacity: finale && isA ? 0 : zoomed && !isA ? 0.5 : 1,
+                    transition: t(
+                      `transform 0.9s ${EASE} ${shut ? 0 : i * 0.045}s, fill 0.8s ease ${shut ? 0 : i * 0.045}s, stroke ${finale && isA ? "0s" : "0.6s"} ease, opacity ${finale && isA ? "0s" : "0.7s"} ease`,
+                    ),
                   }}
                 />
-                {L.tiles.map((tile, i) => {
-                  const isA = i === 0;
-                  const open = i === L.tiles.length - 1;
-                  return (
-                    <rect
-                      key={i}
-                      x={tile.x}
-                      y={tile.y}
-                      width={tile.w}
-                      height={tile.h}
-                      rx={12}
-                      strokeWidth={isA ? 1.5 : 1}
-                      strokeDasharray={open ? "3 3" : undefined}
-                      vectorEffect="non-scaling-stroke"
-                      style={{
-                        // Closed: each partition grows by the gap, so together they read as one square
-                        transform: shut ? `scale(${(tile.w + G) / tile.w}, ${(tile.h + G) / tile.h})` : "scale(1, 1)",
-                        transformBox: "fill-box",
-                        transformOrigin: "center",
-                        fill: shut ? BLOCK : isA ? (zoomed ? PANEL : ORANGE) : open ? FLOOR : TILE,
-                        stroke: shut
-                          ? "rgba(255,255,255,0)"
-                          : isA
-                            ? ORANGE
-                            : open
-                              ? "rgba(255,255,255,0.18)"
-                              : "rgba(255,255,255,0)",
-                        // In scene 4 Brand A's own tile gives way at once to the piece that flies off
-                        opacity: finale && isA ? 0 : zoomed && !isA ? 0.5 : 1,
-                        transition: t(
-                          `transform 0.9s ${EASE} ${shut ? 0 : i * 0.045}s, fill 0.8s ease ${shut ? 0 : i * 0.045}s, stroke ${finale && isA ? "0s" : "0.6s"} ease, opacity ${finale && isA ? "0s" : "0.7s"} ease`,
-                        ),
-                      }}
-                    />
-                  );
-                })}
+              );
+            })}
 
-                {/* Partition names: Brand A's is the strong one; the rest are quiet */}
-                {L.tiles.map((tile, i) => {
-                  const isA = i === 0;
-                  const open = i === L.tiles.length - 1;
-                  const place = isA ? aLabel : { x: tile.x + labelPad, y: tile.y + labelPad, k: 1 };
-                  const show = scene === 1 || (zoomed && isA); // neighbours stay as quiet blocks while zoomed
-                  return (
-                    <g
-                      key={i}
-                      style={{
-                        transform: `translate(${place.x}px, ${place.y}px) scale(${place.k})`,
-                        opacity: show ? 1 : 0,
-                        transition: t(
-                          `transform ${camDur}s ${EASE}, opacity 0.5s ease ${scene === 1 ? 0.35 + i * 0.045 : 0}s`,
-                        ),
-                      }}
-                    >
-                      <text
-                        y={labelFont * 0.8}
-                        fontSize={labelFont}
-                        fontWeight={isA ? 700 : 500}
-                        style={{
-                          fill: isA ? (zoomed ? ORANGE : DEEP) : open ? "rgba(255,255,255,0.32)" : "rgba(255,255,255,0.46)",
-                          transition: t("fill 0.8s ease"),
-                        }}
-                      >
-                        {names[i]}
-                      </text>
-                    </g>
-                  );
-                })}
-
-                {/* The logo is the closed warehouse's face: the wordmark from the file, the D mark as vectors */}
-                <clipPath id="ds-wordmark">
-                  <rect x={wordX} y={logo.y} width={logo.x + logo.w - wordX} height={logo.h} />
-                </clipPath>
-                <g clipPath="url(#ds-wordmark)">
-                  <image
-                    href="/brand/directshelf-logo-reversed.svg"
-                    x={logo.x}
-                    y={logo.y}
-                    width={logo.w}
-                    height={logo.h}
-                    style={{
-                      opacity: shut ? 1 : 0,
-                      transition: t(
-                        `opacity 0.6s ease ${finale ? (SETTLE_AT + SETTLE * 0.55) / 1000 : closed ? 0.5 : 0}s`,
-                      ),
-                    }}
-                  />
-                </g>
+            {/* Partition names: Brand A's is the strong one; the rest are quiet */}
+            {L.tiles.map((tile, i) => {
+              const isA = i === 0;
+              const open = i === L.tiles.length - 1;
+              const place = isA ? aLabel : { x: tile.x + labelPad, y: tile.y + labelPad, k: 1 };
+              const show = scene === 1 || (zoomed && isA); // neighbours stay as quiet blocks while zoomed
+              return (
                 <g
-                  ref={mark}
-                  transform={`translate(${markRest.x.toFixed(2)} ${markRest.y.toFixed(2)}) scale(${markRest.s.toFixed(5)})`}
+                  key={i}
                   style={{
-                    opacity: shut ? 1 : 0,
-                    transition: t(`opacity 0.6s ease ${finale ? (FLY_AT + FLY * 0.55) / 1000 : closed ? 0.5 : 0}s`),
-                  }}
-                >
-                  <path d={D_OUTLINE} fillRule="evenodd" fill="#fff" />
-                  {/* At rest the mark carries its own shelves; in scene 4 the flying partitions are the shelves */}
-                  <g opacity={finale ? 0 : 1}>
-                    <path d={D_SHELVES} fill={ORANGE} />
-                    <path d={D_BOXES} fill={PALE} />
-                  </g>
-                </g>
-                {/* Tagline under the logo: arrives after the wordmark, leaves when the warehouse opens */}
-                <text
-                  x={L.w / 2}
-                  y={tag.y}
-                  textAnchor="middle"
-                  fontSize={tag.size}
-                  fontWeight={500}
-                  fill="rgba(255,255,255,0.72)"
-                  style={{
-                    opacity: shut ? 1 : 0,
-                    transition: t(`opacity 0.7s ease ${finale ? (SETTLE_AT + SETTLE) / 1000 : closed ? 0.8 : 0}s`),
-                  }}
-                >
-                  {tag.lines.map((line, i) => (
-                    <tspan key={line} x={L.w / 2} dy={i === 0 ? tag.size * 0.8 : tag.size * 1.35}>
-                      {line}
-                    </tspan>
-                  ))}
-                </text>
-
-                {/* Scene 4: every Brand A partition, on its way to a shelf. Shelves are drawn before the boxes. */}
-                <g opacity={finale ? 1 : 0}>
-                  {cities
-                    .map((_, i) => i)
-                    .sort((a, b) => Number(a % SHELF.length >= 3) - Number(b % SHELF.length >= 3))
-                    .map((i) => {
-                      const to = SHELF[i % SHELF.length];
-                      return (
-                        <path
-                          key={i}
-                          ref={(el) => {
-                            pieces.current[i] = el;
-                          }}
-                          d={quadPath(to.q, markRest)}
-                          style={{
-                            fill: finale ? to.fill : ORANGE,
-                            transition: finale && motion ? `fill 0.9s ease ${(FLY_AT + FLY * 0.4) / 1000}s` : "none",
-                          }}
-                        />
-                      );
-                    })}
-                </g>
-
-                {/* Inside Brand A's partition (px units at this zoom level) */}
-                <g
-                  style={{
-                    transform: `translate(${A.x}px, ${A.y}px) scale(${1 / camP.s})`,
-                    opacity: zoomed ? 1 : 0,
-                    transition: t(`opacity ${zoomed ? "0.6s" : "0.3s"} ease ${zoomed ? "0.8s" : "0s"}`),
+                    transform: `translate(${place.x}px, ${place.y}px) scale(${place.k})`,
+                    opacity: show ? 1 : 0,
+                    transition: t(
+                      `transform ${camDur}s ${EASE}, opacity 0.5s ease ${scene === 1 ? 0.35 + i * 0.045 : 0}s`,
+                    ),
                   }}
                 >
                   <text
-                    x={pw - padX}
-                    y={headerH * 0.62 - 1}
-                    textAnchor="end"
-                    fontSize={10.5}
-                    fontFamily={MONO}
-                    letterSpacing="0.12em"
-                    fill="rgba(255,255,255,0.55)"
-                  >
-                    LIVE VIEW
-                  </text>
-
-                  {/* The two camera views from the control centre. Loaded only once the story is running. */}
-                  {motion && (
-                    <>
-                      <Cam
-                        id="ds-cam-1"
-                        x={camBox.x}
-                        y={headerH}
-                        w={camBox.w}
-                        h={camBox.h}
-                        href="/images/warehouse-aisle.webp"
-                        label="STORAGE"
-                        tag="CAM 01"
-                        on={step === 1}
-                        live={zoomed}
-                      />
-                      <Cam
-                        id="ds-cam-2"
-                        x={side ? camBox.x : camBox.x + camBox.w + camGap}
-                        y={side ? headerH + camBox.h + camGap : headerH}
-                        w={camBox.w}
-                        h={camBox.h}
-                        href="/images/packing-station.webp"
-                        label="PACKING"
-                        tag="VMS"
-                        on={step === 2}
-                        live={zoomed}
-                      />
-                    </>
-                  )}
-
-                  {/* Order journey */}
-                  <line x1={cx} y1={rowY(0)} x2={cx} y2={rowY(flow.length - 1)} stroke="rgba(255,255,255,0.12)" strokeWidth={1.5} />
-                  <rect
-                    x={cx - 0.75}
-                    y={rowY(0)}
-                    width={1.5}
-                    height={rowY(flow.length - 1) - rowY(0)}
-                    fill={ORANGE}
+                    y={labelFont * 0.8}
+                    fontSize={labelFont}
+                    fontWeight={isA ? 700 : 500}
                     style={{
-                      transform: `scaleY(${progress})`,
-                      transformBox: "fill-box",
-                      transformOrigin: "top",
-                      transition: t("transform 0.7s ease-out"),
+                      fill: isA ? (zoomed ? ORANGE : DEEP) : open ? "rgba(255,255,255,0.32)" : "rgba(255,255,255,0.46)",
+                      transition: t("fill 0.8s ease"),
                     }}
-                  />
-                  {flow.map(({ label, note, icon: Icon }, i) => {
-                    const cy = rowY(i);
-                    const done = i < step;
-                    const now = i === step;
-                    const tx = padX + r * 2 + 14;
-                    return (
-                      <g key={label} style={{ opacity: done || now ? 1 : 0.5, transition: t("opacity 0.4s ease") }}>
-                        {now && (
-                          <circle
-                            cx={cx}
-                            cy={cy}
-                            r={r}
-                            fill="none"
-                            stroke={ORANGE}
-                            strokeWidth={1.5}
-                            className="ds-step-ping"
-                            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-                          />
-                        )}
-                        <circle
-                          cx={cx}
-                          cy={cy}
-                          r={r}
-                          strokeWidth={1.5}
-                          style={{
-                            fill: done ? ORANGE : PANEL,
-                            stroke: done || now ? ORANGE : "rgba(255,255,255,0.24)",
-                            transition: t("fill 0.4s ease, stroke 0.4s ease"),
-                          }}
-                        />
-                        <g style={{ opacity: done ? 0 : 1, transition: t("opacity 0.3s ease") }}>
-                          <Icon
-                            x={cx - ic / 2}
-                            y={cy - ic / 2}
-                            width={ic}
-                            height={ic}
-                            color={now ? ORANGE : "rgba(255,255,255,0.65)"}
-                            strokeWidth={1.75}
-                          />
-                        </g>
-                        <g style={{ opacity: done ? 1 : 0, transition: t("opacity 0.3s ease") }}>
-                          <Check x={cx - ic / 2} y={cy - ic / 2} width={ic} height={ic} color={DEEP} strokeWidth={2.6} />
-                        </g>
-                        <text x={tx} y={cy - 1} fontSize={labelPx} fontWeight={600} fill="#fff">
-                          {label}
-                        </text>
-                        <text x={tx} y={cy + notePx + 3} fontSize={notePx} fill="rgba(255,255,255,0.55)">
-                          {note}
-                        </text>
-                        {now && side && pw >= 520 && (
-                          <text
-                            x={camBox.x - 14}
-                            y={cy + 4}
-                            textAnchor="end"
-                            fontSize={10}
-                            fontFamily={MONO}
-                            letterSpacing="0.1em"
-                            fill={ORANGE}
-                          >
-                            IN PROGRESS
-                          </text>
-                        )}
-                      </g>
-                    );
-                  })}
+                  >
+                    {names[i]}
+                  </text>
                 </g>
+              );
+            })}
 
-                {/* Far view: Brand A in every warehouse, each linked to the control centre */}
-                <g
-                  style={{
-                    opacity: network ? 1 : 0,
-                    transition: t(`opacity ${network ? "0.4s" : "0.25s"} ease ${network ? "1.2s" : "0s"}`),
-                  }}
-                >
-                  {links.map((l, i) => (
+            {/* The logo is the closed warehouse's face: the wordmark from the file, the D mark as vectors */}
+            <clipPath id="ds-wordmark">
+              <rect x={wordX} y={logo.y} width={logo.x + logo.w - wordX} height={logo.h} />
+            </clipPath>
+            <g clipPath="url(#ds-wordmark)">
+              <image
+                href="/brand/directshelf-logo-reversed.svg"
+                x={logo.x}
+                y={logo.y}
+                width={logo.w}
+                height={logo.h}
+                style={{
+                  opacity: shut ? 1 : 0,
+                  transition: t(
+                    `opacity 0.6s ease ${finale ? (SETTLE_AT + SETTLE * 0.55) / 1000 : closed ? 0.5 : 0}s`,
+                  ),
+                }}
+              />
+            </g>
+            <g
+              ref={mark}
+              transform={`translate(${markRest.x.toFixed(2)} ${markRest.y.toFixed(2)}) scale(${markRest.s.toFixed(5)})`}
+              style={{
+                opacity: shut ? 1 : 0,
+                transition: t(`opacity 0.6s ease ${finale ? (FLY_AT + FLY * 0.55) / 1000 : closed ? 0.5 : 0}s`),
+              }}
+            >
+              <path d={D_OUTLINE} fillRule="evenodd" fill="#fff" />
+              {/* At rest the mark carries its own shelves; in scene 4 the flying partitions are the shelves */}
+              <g opacity={finale ? 0 : 1}>
+                <path d={D_SHELVES} fill={ORANGE} />
+                <path d={D_BOXES} fill={PALE} />
+              </g>
+            </g>
+            {/* Tagline under the logo: arrives after the wordmark, leaves when the warehouse opens */}
+            <text
+              x={L.w / 2}
+              y={tag.y}
+              textAnchor="middle"
+              fontSize={tag.size}
+              fontWeight={500}
+              fill="rgba(255,255,255,0.72)"
+              style={{
+                opacity: shut ? 1 : 0,
+                transition: t(`opacity 0.7s ease ${finale ? (SETTLE_AT + SETTLE) / 1000 : closed ? 0.8 : 0}s`),
+              }}
+            >
+              {tag.lines.map((line, i) => (
+                <tspan key={line} x={L.w / 2} dy={i === 0 ? tag.size * 0.8 : tag.size * 1.35}>
+                  {line}
+                </tspan>
+              ))}
+            </text>
+
+            {/* Scene 4: every Brand A partition, on its way to a shelf. Shelves are drawn before the boxes. */}
+            <g opacity={finale ? 1 : 0}>
+              {cities
+                .map((_, i) => i)
+                .sort((a, b) => Number(a % SHELF.length >= 3) - Number(b % SHELF.length >= 3))
+                .map((i) => {
+                  const to = SHELF[i % SHELF.length];
+                  return (
                     <path
                       key={i}
-                      d={l.d}
-                      pathLength={1}
-                      fill="none"
-                      stroke={ORANGE}
-                      strokeWidth={1.4 / camN.s}
-                      strokeLinecap="round"
-                      strokeDasharray="1 1"
+                      ref={(el) => {
+                        pieces.current[i] = el;
+                      }}
+                      d={quadPath(to.q, markRest)}
                       style={{
-                        strokeDashoffset: network || !motion ? 0 : 1,
-                        transition: t(
-                          network ? `stroke-dashoffset 1s ${EASE} ${1.3 + i * 0.09}s` : "stroke-dashoffset 0s linear 0.3s",
-                        ),
+                        fill: finale ? to.fill : ORANGE,
+                        transition: finale && motion ? `fill 0.9s ease ${(FLY_AT + FLY * 0.4) / 1000}s` : "none",
                       }}
                     />
-                  ))}
-                  {links.map((l, i) => (
-                    <circle
-                      key={i}
-                      cx={l.x}
-                      cy={l.y}
-                      r={3.2 / camN.s}
-                      fill={ORANGE}
-                      stroke={DEEP}
-                      strokeWidth={1.5}
-                      vectorEffect="non-scaling-stroke"
-                      style={{
-                        opacity: network || !motion ? 1 : 0,
-                        transition: t(network ? `opacity 0.3s ease ${2.1 + i * 0.09}s` : "opacity 0s linear 0.3s"),
-                      }}
-                    />
-                  ))}
+                  );
+                })}
+            </g>
 
-                  {/* City names (with a halo so a line never runs through the letters) and status dots */}
-                  {cities.map((c, i) => {
-                    const p = pos(i);
-                    return (
-                      <g key={c}>
-                        <text
-                          x={p.x - G + 2}
-                          y={p.y - G - tagFont * 0.5}
-                          fontSize={tagFont}
-                          fontWeight={600}
-                          fill="rgba(255,255,255,0.9)"
-                          stroke={DEEP}
-                          strokeWidth={4}
-                          strokeLinejoin="round"
-                          paintOrder="stroke"
-                          vectorEffect="non-scaling-stroke"
-                        >
-                          {c}
-                        </text>
-                        <circle
-                          cx={p.x + L.w + G}
-                          cy={p.y - G}
-                          r={dotR}
-                          fill="#34D399"
-                          stroke={DEEP}
-                          strokeWidth={2}
-                          vectorEffect="non-scaling-stroke"
-                        />
-                      </g>
-                    );
-                  })}
-
-                  {/* Chip on the outline's top edge, in px */}
-                  <g style={{ transform: `translate(${frame.x + frame.w / 2}px, ${frame.y}px) scale(${1 / camN.s})` }}>
-                    <rect x={-92} y={-15} width={184} height={30} rx={15} fill={ORANGE} />
-                    <circle cx={-72} cy={0} r={3.5} fill={DEEP} className={network && motion ? "ds-rec" : undefined} />
-                    <text x={8} y={4.5} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={DEEP}>
-                      Control centre · Live
-                    </text>
-                  </g>
-                </g>
-              </g>
-            </svg>
-
-            {/* Soft fade at the top and bottom edges, so anything the camera crops leaves quietly */}
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ds-deep via-ds-deep/70 to-transparent" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ds-deep via-ds-deep/70 to-transparent" />
-
-            {/* Caption */}
-            <p
-              key={scene}
-              className={`absolute left-4 top-4 z-10 max-w-[88%] font-mono text-[11px] uppercase tracking-[0.12em] text-white/75 md:left-6 md:top-5 md:text-xs ${
-                motion ? "ds-log-in" : ""
-              }`}
+            {/* Inside Brand A's partition (px units at this zoom level) */}
+            <g
+              style={{
+                transform: `translate(${A.x}px, ${A.y}px) scale(${1 / camP.s})`,
+                opacity: zoomed ? 1 : 0,
+                transition: t(`opacity ${zoomed ? "0.6s" : "0.3s"} ease ${zoomed ? "0.8s" : "0s"}`),
+              }}
             >
-              {captions[scene]}
-            </p>
+              <text
+                x={pw - padX}
+                y={headerH * 0.62 - 1}
+                textAnchor="end"
+                fontSize={10.5}
+                fontFamily={MONO}
+                letterSpacing="0.12em"
+                fill="rgba(255,255,255,0.55)"
+              >
+                LIVE VIEW
+              </text>
 
-            {/* Scene progress */}
-            {motion && (
-              <div className="absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 gap-1.5" aria-hidden="true">
-                {captions.map((c, i) => (
-                  <span
-                    key={c}
-                    className={`h-1 rounded-full transition-all duration-500 ${i === scene ? "w-6 bg-ds-orange" : "w-1 bg-white/30"}`}
+              {/* The two camera views from the control centre. Loaded only once the story is running. */}
+              {motion && (
+                <>
+                  <Cam
+                    id="ds-cam-1"
+                    x={camBox.x}
+                    y={headerH}
+                    w={camBox.w}
+                    h={camBox.h}
+                    href="/images/warehouse-aisle.webp"
+                    label="STORAGE"
+                    tag="CAM 01"
+                    on={step === 1}
+                    live={zoomed}
                   />
-                ))}
-              </div>
-            )}
+                  <Cam
+                    id="ds-cam-2"
+                    x={side ? camBox.x : camBox.x + camBox.w + camGap}
+                    y={side ? headerH + camBox.h + camGap : headerH}
+                    w={camBox.w}
+                    h={camBox.h}
+                    href="/images/packing-station.webp"
+                    label="PACKING"
+                    tag="VMS"
+                    on={step === 2}
+                    live={zoomed}
+                  />
+                </>
+              )}
+
+              {/* Order journey */}
+              <line x1={cx} y1={rowY(0)} x2={cx} y2={rowY(flow.length - 1)} stroke="rgba(255,255,255,0.12)" strokeWidth={1.5} />
+              <rect
+                x={cx - 0.75}
+                y={rowY(0)}
+                width={1.5}
+                height={rowY(flow.length - 1) - rowY(0)}
+                fill={ORANGE}
+                style={{
+                  transform: `scaleY(${progress})`,
+                  transformBox: "fill-box",
+                  transformOrigin: "top",
+                  transition: t("transform 0.7s ease-out"),
+                }}
+              />
+              {flow.map(({ label, note, icon: Icon }, i) => {
+                const cy = rowY(i);
+                const done = i < step;
+                const now = i === step;
+                const tx = padX + r * 2 + 14;
+                return (
+                  <g key={label} style={{ opacity: done || now ? 1 : 0.5, transition: t("opacity 0.4s ease") }}>
+                    {now && (
+                      <circle
+                        cx={cx}
+                        cy={cy}
+                        r={r}
+                        fill="none"
+                        stroke={ORANGE}
+                        strokeWidth={1.5}
+                        className="ds-step-ping"
+                        style={{ transformBox: "fill-box", transformOrigin: "center" }}
+                      />
+                    )}
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={r}
+                      strokeWidth={1.5}
+                      style={{
+                        fill: done ? ORANGE : PANEL,
+                        stroke: done || now ? ORANGE : "rgba(255,255,255,0.24)",
+                        transition: t("fill 0.4s ease, stroke 0.4s ease"),
+                      }}
+                    />
+                    <g style={{ opacity: done ? 0 : 1, transition: t("opacity 0.3s ease") }}>
+                      <Icon
+                        x={cx - ic / 2}
+                        y={cy - ic / 2}
+                        width={ic}
+                        height={ic}
+                        color={now ? ORANGE : "rgba(255,255,255,0.65)"}
+                        strokeWidth={1.75}
+                      />
+                    </g>
+                    <g style={{ opacity: done ? 1 : 0, transition: t("opacity 0.3s ease") }}>
+                      <Check x={cx - ic / 2} y={cy - ic / 2} width={ic} height={ic} color={DEEP} strokeWidth={2.6} />
+                    </g>
+                    <text x={tx} y={cy - 1} fontSize={labelPx} fontWeight={600} fill="#fff">
+                      {label}
+                    </text>
+                    <text x={tx} y={cy + notePx + 3} fontSize={notePx} fill="rgba(255,255,255,0.55)">
+                      {note}
+                    </text>
+                    {now && side && pw >= 520 && (
+                      <text
+                        x={camBox.x - 14}
+                        y={cy + 4}
+                        textAnchor="end"
+                        fontSize={10}
+                        fontFamily={MONO}
+                        letterSpacing="0.1em"
+                        fill={ORANGE}
+                      >
+                        IN PROGRESS
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+            </g>
+
+            {/* Far view: Brand A in every warehouse, each linked to the control centre */}
+            <g
+              style={{
+                opacity: network ? 1 : 0,
+                transition: t(`opacity ${network ? "0.4s" : "0.25s"} ease ${network ? "1.2s" : "0s"}`),
+              }}
+            >
+              {links.map((l, i) => (
+                <path
+                  key={i}
+                  d={l.d}
+                  pathLength={1}
+                  fill="none"
+                  stroke={ORANGE}
+                  strokeWidth={1.4 / camN.s}
+                  strokeLinecap="round"
+                  strokeDasharray="1 1"
+                  style={{
+                    strokeDashoffset: network || !motion ? 0 : 1,
+                    transition: t(
+                      network ? `stroke-dashoffset 1s ${EASE} ${1.3 + i * 0.09}s` : "stroke-dashoffset 0s linear 0.3s",
+                    ),
+                  }}
+                />
+              ))}
+              {links.map((l, i) => (
+                <circle
+                  key={i}
+                  cx={l.x}
+                  cy={l.y}
+                  r={3.2 / camN.s}
+                  fill={ORANGE}
+                  stroke={DEEP}
+                  strokeWidth={1.5}
+                  vectorEffect="non-scaling-stroke"
+                  style={{
+                    opacity: network || !motion ? 1 : 0,
+                    transition: t(network ? `opacity 0.3s ease ${2.1 + i * 0.09}s` : "opacity 0s linear 0.3s"),
+                  }}
+                />
+              ))}
+
+              {/* City names (with a halo so a line never runs through the letters) and status dots */}
+              {cities.map((c, i) => {
+                const p = pos(i);
+                return (
+                  <g key={c}>
+                    <text
+                      x={p.x - G + 2}
+                      y={p.y - G - tagFont * 0.5}
+                      fontSize={tagFont}
+                      fontWeight={600}
+                      fill="rgba(255,255,255,0.9)"
+                      stroke={DEEP}
+                      strokeWidth={4}
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
+                      vectorEffect="non-scaling-stroke"
+                    >
+                      {c}
+                    </text>
+                    <circle
+                      cx={p.x + L.w + G}
+                      cy={p.y - G}
+                      r={dotR}
+                      fill="#34D399"
+                      stroke={DEEP}
+                      strokeWidth={2}
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </g>
+                );
+              })}
+
+              {/* Chip on the outline's top edge, in px */}
+              <g style={{ transform: `translate(${frame.x + frame.w / 2}px, ${frame.y}px) scale(${1 / camN.s})` }}>
+                <rect x={-92} y={-15} width={184} height={30} rx={15} fill={ORANGE} />
+                <circle cx={-72} cy={0} r={3.5} fill={DEEP} className={network && motion ? "ds-rec" : undefined} />
+                <text x={8} y={4.5} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={DEEP}>
+                  Control centre · Live
+                </text>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        {/* Soft fade at the top and bottom edges, so anything the camera crops leaves quietly */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ds-deep via-ds-deep/70 to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ds-deep via-ds-deep/70 to-transparent" />
+
+        {/* Caption */}
+        <p
+          key={scene}
+          className={`absolute left-4 top-4 z-10 max-w-[88%] font-mono text-[11px] uppercase tracking-[0.12em] text-white/75 md:left-6 md:top-5 md:text-xs ${
+            motion ? "ds-log-in" : ""
+          }`}
+        >
+          {captions[scene]}
+        </p>
+
+        {/* Scene progress */}
+        {motion && (
+          <div className="absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 gap-1.5" aria-hidden="true">
+            {captions.map((c, i) => (
+              <span
+                key={c}
+                className={`h-1 rounded-full transition-all duration-500 ${i === scene ? "w-6 bg-ds-orange" : "w-1 bg-white/30"}`}
+              />
+            ))}
           </div>
-        </div>
+        )}
       </div>
-    </section>
+    </div>
   );
 };
 

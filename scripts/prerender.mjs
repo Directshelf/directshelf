@@ -24,6 +24,8 @@ const organization = {
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
   name: company.name,
+  legalName: company.legalName,
+  ...(company.gstin && { taxID: company.gstin }),
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/icon-512.png`,
   image: OG_IMAGE,
@@ -76,9 +78,6 @@ for (const meta of routeMeta) {
   const isNotFound = meta.path === "/404";
   const url = isNotFound ? SITE_URL + "/404" : SITE_URL + (meta.path === "/" ? "/" : meta.path);
   const head = [
-    // Home LCP is the hero photo: start fetching it from <head>, not when the parser reaches <img>
-    meta.path === "/" &&
-      `<link rel="preload" as="image" href="/images/warehouse-aisle.webp" type="image/webp" fetchpriority="high" />`,
     `<meta name="description" content="${esc(meta.description)}" />`,
     meta.noindex
       ? `<meta name="robots" content="noindex" />`
