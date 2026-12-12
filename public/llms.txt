@@ -22,6 +22,11 @@ DirectShelf dispatches orders through its courier partners. It does not run its 
 - [Dedicated space](https://directshelf.in/warehousing/dedicated): an exclusive area for one brand's inventory; no lock-in fixed before the type of space is discussed
 - [Managed warehousing](https://directshelf.in/warehousing/managed): DirectShelf runs receiving to dispatch and returns
 - [On-demand space](https://directshelf.in/warehousing/on-demand): scale up and down without long-term contracts
+- [Complete fulfilment](https://directshelf.in/fulfilment): webstore, marketplace and B2B orders from one stock pool
+- [Shopify and webstores](https://directshelf.in/fulfilment/webstores): orders sync automatically; branded parcels packed on video
+- [Marketplaces](https://directshelf.in/fulfilment/marketplaces): Amazon, Flipkart, Myntra, Nykaa and more; beauty brands are the specialism
+- [B2B orders](https://directshelf.in/fulfilment/b2b): retailers, distributors and modern trade, bulk and appointment deliveries
+- [How fulfilment works](https://directshelf.in/fulfilment/how-it-works): 1-minute video and the 4 steps
 - [DirectShelf WMS](https://directshelf.in/platform/wms): in-house WMS; also works with a brand's third-party WMS
 - [Control centre](https://directshelf.in/platform/control-centre): live monitoring, every packing on video, footage backed up for more than 45 days
 

@@ -70,12 +70,12 @@ const groups: Group[] = [
       },
       {
         heading: "Complete fulfilment",
-        href: "/#channels",
+        href: "/fulfilment",
         items: [
-          { href: "/#channels", label: "Shopify and webstores", icon: ShoppingBag },
-          { href: "/#channels", label: "Marketplaces", icon: Store },
-          { href: "/#channels", label: "B2B orders", icon: Layers },
-          { href: "/#how-it-works", label: "How fulfilment works", icon: PlayCircle },
+          { href: "/fulfilment/webstores", label: "Shopify and webstores", icon: ShoppingBag },
+          { href: "/fulfilment/marketplaces", label: "Marketplaces", icon: Store },
+          { href: "/fulfilment/b2b", label: "B2B orders", icon: Layers },
+          { href: "/fulfilment/how-it-works", label: "How fulfilment works", icon: PlayCircle },
         ],
       },
       {
@@ -120,7 +120,7 @@ const groups: Group[] = [
       eyebrow: "1-minute explainer",
       title: "See one order go from your stock to your customer.",
       body: "Watch how DirectShelf receives, picks, packs and dispatches.",
-      href: "/#how-it-works",
+      href: "/fulfilment/how-it-works",
       cta: "Watch now",
     },
   },

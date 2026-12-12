@@ -28,7 +28,8 @@ export type ServicePage = {
   eyebrow: string;
   h1: string;
   lede: string;
-  visual: "opsflow" | { src: string; width: number; height: number };
+  /** opsflow = the control-centre animation; video = the 1-minute explainer */
+  visual: "opsflow" | "video" | { src: string; width: number; height: number };
   whatTitle: string;
   what: string[];
   fit?: string[];
@@ -38,8 +39,10 @@ export type ServicePage = {
   cards?: { title: string; items: LinkCard[] };
   /** Anchored sections, so menu items can link straight to them */
   sections?: { title: string; items: (Block & { id: string })[] };
-  /** Show the "included in every model" block (warehousing pages) */
-  included?: boolean;
+  /** Show the block of platform links (warehousing and fulfilment pages), with its heading */
+  included?: string;
+  /** Brand name of an old-site testimonial (site.ts) that fits this page */
+  quote?: string;
   stepsTitle?: string;
   steps?: Block[];
   faqs: Faq[];
@@ -55,11 +58,11 @@ const img = {
 
 const cityList = cities.join(", ");
 const warehousing = { name: "Warehousing", href: "/warehousing" };
+const fulfilment = { name: "Fulfilment", href: "/fulfilment" };
 const fourSteps: Block[] = deckSteps.items.map(({ title, body }) => ({ title, body }));
 
 /** Shown on every warehousing page: what each model gets, whatever the space. Links into the platform pages. */
-export const included: { title: string; items: LinkCard[] } = {
-  title: "Included in every model",
+export const included: { items: LinkCard[] } = {
   items: [
     {
       title: "Every packing on video",
@@ -131,7 +134,7 @@ export const servicePages: ServicePage[] = [
         },
       ],
     },
-    included: true,
+    included: "Included in every model",
     stepsTitle: "From your stock to your customer in 4 steps.",
     steps: fourSteps,
     faqs: [
@@ -183,7 +186,7 @@ export const servicePages: ServicePage[] = [
       { title: "Test a market first", body: "Put stock in one of 7 cities and watch how orders move before you take space of your own." },
       { title: "Room for spikes", body: "Shared capacity carries the extra stock and orders of a festive sale." },
     ],
-    included: true,
+    included: "Included in every model",
     stepsTitle: "How shared warehousing starts.",
     steps: [
       { title: "Share your range", body: "Tell us your item types, monthly orders and SKU count. We quote on those." },
@@ -238,7 +241,7 @@ export const servicePages: ServicePage[] = [
       { title: "Full control, faster dispatch", body: "Your own area, set up for your products, with dispatch that is quicker for it." },
       { title: "Terms after we talk", body: "No lock-in is fixed in advance. We agree the term once we know the type of space you need." },
     ],
-    included: true,
+    included: "Included in every model",
     stepsTitle: "How dedicated space is set up.",
     steps: [
       { title: "Tell us what you need", body: "Item types, volumes, SKUs and city. We work out the type of space with you." },
@@ -293,7 +296,7 @@ export const servicePages: ServicePage[] = [
       { title: "One view of everything", body: "D2C and B2B stock and orders in a single dashboard, so you never oversell." },
       { title: "No long-term contract", body: "Scale up and down as your volumes change." },
     ],
-    included: true,
+    included: "Included in every model",
     stepsTitle: "How managed warehousing runs.",
     steps: fourSteps,
     faqs: [
@@ -340,7 +343,7 @@ export const servicePages: ServicePage[] = [
       { title: "Ready for peaks", body: "Extra capacity for festive sales and launches." },
       { title: "Same standards", body: "Barcode-scanned picking, packing on video and live monitoring, whatever the size." },
     ],
-    included: true,
+    included: "Included in every model",
     stepsTitle: "How on-demand space works.",
     steps: [
       { title: "Tell us the plan", body: "What you sell, how many SKUs, and the volume you expect." },
@@ -363,6 +366,302 @@ export const servicePages: ServicePage[] = [
     cta: {
       title: "Planning a launch or a sale?",
       body: "Tell us what you sell and the volume you expect. We will call you back with the space you need.",
+    },
+  },
+  {
+    path: "/fulfilment",
+    name: "Complete fulfilment",
+    title: "Order Fulfilment for D2C, Marketplace and B2B | DirectShelf",
+    description:
+      "Webstore, marketplace and B2B orders picked, packed and dispatched from one stock pool in 7 Indian cities. Every packing on video, every shipment tracked.",
+    eyebrow: "Complete fulfilment",
+    h1: "Webstore, marketplace and B2B orders, shipped from one stock pool.",
+    lede: "DirectShelf picks, packs and dispatches orders from your Shopify store, from marketplaces such as Amazon, Flipkart, Myntra and Nykaa, and for your retail and distributor accounts. One team handles all of it, and every channel shows in one view.",
+    visual: img.packing,
+    whatTitle: "Three channels, one operation.",
+    what: [
+      "Most brands sell in three places at once: their own webstore, marketplaces, and B2B accounts such as retailers and distributors. Run separately, that means three stock counts and three sets of mistakes to chase.",
+      "At DirectShelf all three draw on the same inventory. Orders sync into our WMS automatically, our team picks by barcode scan and packs on video, and we dispatch through our courier network and track every shipment to your customer.",
+    ],
+    pointsTitle: "Why brands fulfil with DirectShelf",
+    points: [
+      { title: "One stock pool", body: "D2C and B2B orders from the same inventory, in one view, so you never oversell." },
+      { title: "Every packing on video", body: "Each order is recorded at packing, so a missing-item claim can be checked." },
+      { title: "Ready for peaks and returns", body: "Extra capacity for festive sales, and a clear status on every return." },
+    ],
+    cards: {
+      title: "Pick your channel",
+      items: [
+        {
+          title: "Shopify and webstores",
+          body: "Orders sync from your store; we pick, pack and ship branded parcels.",
+          href: "/fulfilment/webstores",
+        },
+        {
+          title: "Marketplaces",
+          body: "Amazon, Flipkart, Myntra, Nykaa and more, from one shared stock pool.",
+          href: "/fulfilment/marketplaces",
+        },
+        {
+          title: "B2B orders",
+          body: "Retailers, distributors and modern trade, with bulk and appointment deliveries.",
+          href: "/fulfilment/b2b",
+        },
+        {
+          title: "How fulfilment works",
+          body: "One order's journey in a 1-minute video and 4 steps.",
+          href: "/fulfilment/how-it-works",
+        },
+      ],
+    },
+    included: "Behind every order",
+    stepsTitle: "From your stock to your customer in 4 steps.",
+    steps: fourSteps,
+    quote: "Kimirica",
+    faqs: [
+      {
+        q: "Which sales channels can DirectShelf fulfil?",
+        a: "Shopify and webstores, marketplaces such as Amazon, Flipkart, Myntra and Nykaa, and B2B orders for retailers, distributors and modern trade, all from one shared stock pool.",
+      },
+      {
+        q: "Does DirectShelf deliver orders to my customers?",
+        a: "We pick, pack and dispatch every order through our courier partners and track every shipment to your customer.",
+      },
+      { q: "How are returns handled?", a: "Every return is received and logged with a clear status." },
+      {
+        q: "Which categories do you fulfil for?",
+        a: "We specialise in beauty brands, and also fulfil for fashion, footwear, FMCG, home and living, electronics, and health and wellness brands.",
+      },
+    ],
+    related: ["/fulfilment/marketplaces", "/platform/wms", "/warehousing"],
+    cta: {
+      title: "Tell us where you sell.",
+      body: "Share your channels, SKU count and monthly orders. We will call you back with how we would fulfil them.",
+    },
+  },
+  {
+    path: "/fulfilment/webstores",
+    name: "Shopify and webstores",
+    parent: fulfilment,
+    title: "Shopify and Webstore Order Fulfilment | DirectShelf",
+    description:
+      "Orders from your Shopify store or webstore sync to DirectShelf automatically. We pick, pack and ship branded parcels and track each one to your customer.",
+    eyebrow: "Shopify and webstores",
+    h1: "Your webstore takes the order. We take it from there.",
+    lede: "Orders from your Shopify store or webstore sync to DirectShelf automatically. We pick, pack and ship branded parcels, on video, and track every one to your customer.",
+    visual: img.packing,
+    whatTitle: "What webstore fulfilment means at DirectShelf.",
+    what: [
+      "Your own store is where your brand experience lives, so the parcel has to match it. We pack and quality-check every order to your brand guidelines and ship it as a branded parcel, with the packing video-recorded.",
+      "Webstore orders draw on the same stock pool as your marketplace and B2B orders, so the stock you see is the stock you have, on every channel.",
+    ],
+    fit: [
+      "sell on Shopify or their own webstore",
+      "care how the parcel looks when it arrives",
+      "also sell on marketplaces or to retail and want one stock count",
+    ],
+    pointsTitle: "Why brands send their webstore orders to us",
+    points: [
+      { title: "Orders sync automatically", body: "Shopify and webstore orders reach our WMS without anyone retyping them." },
+      { title: "Packed to your guidelines", body: "Every order quality-checked and packed the way your brand asks." },
+      { title: "Tracked to your customer", body: "Dispatched through our courier network and tracked to delivery." },
+    ],
+    included: "Behind every order",
+    stepsTitle: "How a webstore order moves.",
+    steps: [
+      { title: "Order syncs", body: "An order on Shopify or your webstore reaches our WMS automatically." },
+      { title: "Picked by scan", body: "The picker scans each item against the order." },
+      { title: "Packed on video", body: "Packed to your brand guidelines, quality-checked and recorded." },
+      { title: "Dispatched and tracked", body: "Shipped through our courier network and tracked to your customer." },
+    ],
+    quote: "Ecoright",
+    faqs: [
+      { q: "Does DirectShelf work with Shopify?", a: "Yes. Orders from Shopify and webstores sync into our WMS automatically." },
+      {
+        q: "Can parcels carry our branding?",
+        a: "Yes. We pick, pack and ship branded parcels and quality-check every order to your brand guidelines.",
+      },
+      {
+        q: "Who delivers the parcel?",
+        a: "We dispatch through our courier partners and track every shipment to your customer.",
+      },
+      { q: "What happens to returns?", a: "Every return is received and logged with a clear status." },
+    ],
+    related: ["/fulfilment/marketplaces", "/fulfilment/b2b", "/platform/control-centre"],
+    cta: {
+      title: "Send us your webstore orders.",
+      body: "Tell us your store platform, SKU count and monthly orders. We will call you back with how we would ship them.",
+    },
+  },
+  {
+    path: "/fulfilment/marketplaces",
+    name: "Marketplaces",
+    parent: fulfilment,
+    title: "Marketplace Order Fulfilment for Brands | DirectShelf",
+    description:
+      "Amazon, Flipkart, Myntra and Nykaa orders fulfilled from the same stock as your webstore. Beauty brands are our specialism. 7 cities, packing on video.",
+    eyebrow: "Marketplaces",
+    h1: "Sell on every marketplace from one shelf of stock.",
+    lede: "Amazon, Flipkart, Myntra, Nykaa and more, fulfilled from the same stock pool as your webstore and B2B orders. Beauty brands are our specialism.",
+    visual: img.aisle,
+    whatTitle: "What marketplace fulfilment means at DirectShelf.",
+    what: [
+      "Marketplaces bring volume, and they are hard on mistakes. A wrong or missing item costs you a return, a rating and sometimes a claim. Barcode-scanned picking and video-recorded packing are how we keep those down, and how a claim gets checked.",
+      "Beauty is our specialism. Brands already shipping with us include Asa Beauty, Bare Anatomy, Chemist at Play, Kimirica and Renée Cosmetics.",
+    ],
+    fit: [
+      "sell on Amazon, Flipkart, Myntra or Nykaa",
+      "are beauty, cosmetics or personal care brands",
+      "also run a webstore and want one stock count",
+    ],
+    pointsTitle: "Why marketplace sellers pick DirectShelf",
+    points: [
+      { title: "One stock pool", body: "Marketplace, webstore and B2B orders from the same inventory, so you never oversell." },
+      { title: "Proof on every order", body: "Every packing on video, with footage backed up for more than 45 days." },
+      { title: "Beauty specialists", body: "Our specialism, with brands such as Asa Beauty, Kimirica and Renée Cosmetics." },
+    ],
+    included: "Behind every order",
+    stepsTitle: "How a marketplace order moves.",
+    steps: [
+      { title: "Stock in once", body: "Send your inventory once. Inward is recorded in the WMS." },
+      { title: "Orders arrive", body: "Orders from your marketplace accounts reach our WMS automatically." },
+      { title: "Scan, pick, pack", body: "Picked by barcode scan, packed and quality-checked on video." },
+      { title: "Dispatched and tracked", body: "Every packed order is dispatched and tracked." },
+    ],
+    faqs: [
+      { q: "Which marketplaces do you fulfil for?", a: "Amazon, Flipkart, Myntra, Nykaa and more, all from one shared stock pool." },
+      {
+        q: "Do you specialise in any category?",
+        a: "Beauty brands. Asa Beauty, Bare Anatomy, Chemist at Play, Kimirica and Renée Cosmetics ship with us.",
+      },
+      {
+        q: "How do you handle a missing-item claim?",
+        a: "Every order packing is video-recorded through VMS and the footage is backed up for more than 45 days, so the claim can be checked against the recording.",
+      },
+      {
+        q: "Can marketplace and webstore orders share stock?",
+        a: "Yes. D2C and B2B stock and orders sit in one inventory view, so you never oversell.",
+      },
+    ],
+    related: ["/fulfilment/webstores", "/fulfilment/b2b", "/platform/control-centre"],
+    cta: {
+      title: "Tell us which marketplaces you sell on.",
+      body: "Share your marketplaces, SKU count and monthly orders. We will call you back with how we would fulfil them.",
+    },
+  },
+  {
+    path: "/fulfilment/b2b",
+    name: "B2B orders",
+    parent: fulfilment,
+    title: "B2B Fulfilment for Retailers and Distributors | DirectShelf",
+    description:
+      "Bulk orders for retailers, distributors and modern trade, shipped from the same stock as your D2C orders, with appointment deliveries. 7 Indian cities.",
+    eyebrow: "B2B orders",
+    h1: "Bulk orders for retail, from the same stock as your D2C.",
+    lede: "DirectShelf ships B2B orders for retailers, distributors and modern trade, with bulk and appointment deliveries. They come out of the same stock pool as your webstore and marketplace orders.",
+    visual: img.aisle,
+    whatTitle: "What B2B fulfilment means at DirectShelf.",
+    what: [
+      "B2B orders are a different job from D2C parcels: larger quantities, and deliveries booked into a store's or distributor's receiving slot.",
+      "We run both from one warehouse team and one inventory, so you see D2C and B2B stock and orders in a single dashboard instead of reconciling two.",
+    ],
+    fit: [
+      "supply retailers, distributors or modern trade chains",
+      "sell D2C too and want one stock count",
+      "need deliveries booked to a receiving slot",
+    ],
+    pointsTitle: "Why brands run B2B with us",
+    points: [
+      { title: "Bulk and appointment deliveries", body: "Orders for retailers, distributors and modern trade, delivered to the slot." },
+      { title: "One inventory view", body: "D2C and B2B stock and orders in a single dashboard, so you never oversell." },
+      { title: "A team that has done it", body: "Our team has worked with Instacart, Zepto, Amazon, Blinkit and Reliance Retail." },
+    ],
+    included: "Behind every order",
+    stepsTitle: "How a B2B order moves.",
+    steps: [
+      { title: "Stock in once", body: "One inventory serves your D2C and B2B orders." },
+      { title: "B2B order arrives", body: "Orders for retailers, distributors and modern trade reach our WMS." },
+      { title: "Picked and packed in bulk", body: "Barcode-scanned picking and packing on video, at bulk quantities." },
+      { title: "Delivered to the slot", body: "Dispatched as a bulk or appointment delivery." },
+    ],
+    quote: "Renée Cosmetics",
+    faqs: [
+      { q: "Which B2B channels do you handle?", a: "Retailers, distributors and modern trade." },
+      { q: "Do you do appointment deliveries?", a: "Yes. B2B orders ship as bulk and appointment deliveries." },
+      {
+        q: "Can B2B and D2C orders share stock?",
+        a: "Yes. Both come out of one stock pool, and you see D2C and B2B stock and orders in a single dashboard.",
+      },
+    ],
+    related: ["/fulfilment/webstores", "/fulfilment/marketplaces", "/platform/wms"],
+    cta: {
+      title: "Tell us who you supply.",
+      body: "Share your retail and distributor accounts and monthly volumes. We will call you back with how we would ship them.",
+    },
+  },
+  {
+    path: "/fulfilment/how-it-works",
+    name: "How fulfilment works",
+    parent: fulfilment,
+    title: "How Fulfilment Works: 4 Steps, 1-Minute Video | DirectShelf",
+    description:
+      "Watch one order go from your stock to your customer in a 1-minute video. Send inventory, receive orders, process them, ship. Here is each step.",
+    eyebrow: "How fulfilment works",
+    h1: "Four steps from your stock to your customer.",
+    lede: "Watch one order make the journey in a 1-minute video, with sound and subtitles. Then read what happens at each step.",
+    visual: "video",
+    whatTitle: "What happens to one order.",
+    what: [
+      "You send stock once. After that, every order from your webstore, marketplaces and B2B accounts runs the same route: into our WMS, picked by barcode scan, packed and quality-checked on video, dispatched and tracked.",
+      "The control centre watches every step in real time, and every movement is recorded, so if something goes wrong we can trace where.",
+    ],
+    pointsTitle: "What you can count on",
+    points: [
+      { title: "Orders come in on their own", body: "From Shopify, marketplaces and B2B channels, straight into the WMS." },
+      { title: "Accuracy by scan", body: "Every item scanned against the order before it is packed." },
+      { title: "Tracked to your customer", body: "Every shipment tracked after dispatch." },
+    ],
+    sections: {
+      title: "The 4 steps",
+      items: [
+        {
+          id: "send-inventory",
+          title: "Send inventory",
+          body: "Ship your inventory to our fulfilment centres across 7 cities. Inward is recorded in the WMS with batch and ageing.",
+        },
+        {
+          id: "receive-orders",
+          title: "Receive orders",
+          body: "Orders arrive automatically from all your channels: Shopify, Amazon, Flipkart, Myntra, Nykaa and B2B.",
+        },
+        {
+          id: "process-orders",
+          title: "Process orders",
+          body: "Our team picks by barcode scan, then packs and quality-checks every order to your brand guidelines. Every packing is on video.",
+        },
+        {
+          id: "manage-shipping",
+          title: "Manage shipping",
+          body: "We dispatch via our courier network and track every shipment to your customer. Returns are received and logged with a clear status.",
+        },
+      ],
+    },
+    included: "Behind every order",
+    faqs: [
+      {
+        q: "How do our orders reach DirectShelf?",
+        a: "Orders sync automatically from Shopify, marketplaces and B2B channels into our WMS, with a control centre watching every warehouse.",
+      },
+      {
+        q: "Is every order checked before it ships?",
+        a: "Yes. Each item is scanned against the order, and every order is packed and quality-checked on video.",
+      },
+      { q: "What happens to returns?", a: "Every return is received and logged with a clear status." },
+    ],
+    related: ["/fulfilment/webstores", "/fulfilment/marketplaces", "/platform/control-centre"],
+    cta: {
+      title: "Want to see it with your orders?",
+      body: "Tell us your channels and monthly orders. We will call you back and walk you through it.",
     },
   },
   {

@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import Contact from "@/components/home/Contact";
 import OpsFlow from "@/components/home/OpsFlow";
 import { Card, Section } from "@/components/home/Section";
-import { company, proof } from "@/content/site";
+import { company, proof, steps as deckSteps, testimonials } from "@/content/site";
 import { included, pageByPath, type LinkCard, type ServicePage as Page } from "@/content/pages";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -87,6 +87,20 @@ const Hero = ({ page }: { page: Page }) => (
       <figure className="overflow-hidden rounded-card border border-white/10 bg-ds-navy/40">
         {page.visual === "opsflow" ? (
           <OpsFlow className="aspect-[3/4] sm:aspect-[16/10] lg:aspect-[1/1]" />
+        ) : page.visual === "video" ? (
+          // Not autoplayed (it has a voice-over) and not preloaded: only the poster loads with the page
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={deckSteps.video.poster}
+            width={1440}
+            height={1080}
+            aria-label={deckSteps.video.label}
+            className="aspect-[4/3] h-auto w-full bg-ds-navy"
+          >
+            <source src={deckSteps.video.src} type="video/mp4" />
+          </video>
         ) : (
           <img
             src={page.visual.src}
@@ -115,6 +129,7 @@ const ServicePage = ({ path }: { path: string }) => {
   const page = pageByPath(path);
   if (!page) return null;
   const related = page.related.map(pageByPath).filter(Boolean) as Page[];
+  const quote = page.quote ? testimonials.find((t) => t.brand === page.quote) : undefined;
 
   return (
     <div className="min-h-screen">
@@ -174,7 +189,7 @@ const ServicePage = ({ path }: { path: string }) => {
         )}
 
         {page.included && (
-          <Section title={included.title}>
+          <Section title={page.included}>
             <LinkCards items={included.items} />
           </Section>
         )}
@@ -191,6 +206,20 @@ const ServicePage = ({ path }: { path: string }) => {
               ))}
             </ol>
           </Section>
+        )}
+
+        {quote && (
+          <section className="bg-ds-navy py-16 text-white md:py-20">
+            <figure data-reveal className="container max-w-4xl">
+              <p className="ds-label text-white/70">
+                {quote.brand} · {quote.metric}
+              </p>
+              <blockquote className="mt-4 text-xl leading-9 md:text-2xl md:leading-10">"{quote.quote}"</blockquote>
+              <figcaption className="mt-6 text-sm text-white/80">
+                <span className="font-semibold text-white">{quote.person}</span>, {quote.role}, {quote.brand}
+              </figcaption>
+            </figure>
+          </section>
         )}
 
         <Section title="Questions brands ask" tone="light" align="center">

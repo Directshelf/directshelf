@@ -25,7 +25,9 @@ const Footer = () => {
         <div className="space-y-3 text-sm">
           <h2 className="ds-label text-white">Services</h2>
           <ul className="space-y-2">
-            {servicePages.map((p) => (
+            {servicePages
+              .filter((p) => !p.parent)
+              .map((p) => (
               <li key={p.path}>
                 <a href={p.path} className="hover:text-white">
                   {p.name}
