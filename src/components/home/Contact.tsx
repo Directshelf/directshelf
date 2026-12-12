@@ -159,18 +159,22 @@ export const LeadForm = ({ idPrefix = "f", onSent }: { idPrefix?: string; onSent
   );
 };
 
-const Contact = () => (
+// Service pages pass their own heading and line; the homepage uses the defaults
+const Contact = ({
+  title = "Talk to our sales team about your SKUs.",
+  body = "Tell us your channels, SKU count and monthly order volume. We will come back with the warehousing model and city that fit.",
+}: {
+  title?: string;
+  body?: string;
+}) => (
   <section id="contact" className="bg-ds-navy py-16 text-white md:py-24">
     <div data-reveal="stagger" className="container grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-start">
       <div>
         <p className="ds-label text-white/70">Contact</p>
         <h2 className="mt-3 text-[28px] font-bold leading-[34px] md:text-[40px] md:leading-[46px]">
-          Talk to our sales team about your SKUs.
+          {title}
         </h2>
-        <p className="mt-4 text-base leading-[26px] text-white/80">
-          Tell us your channels, SKU count and monthly order volume. We will come back with the warehousing model and
-          city that fit.
-        </p>
+        <p className="mt-4 text-base leading-[26px] text-white/80">{body}</p>
         <ul className="mt-8 space-y-4 text-base">
           <li className="flex gap-3">
             <Phone className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />

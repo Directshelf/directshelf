@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 
 const DIST = resolve("dist");
 const SSR = resolve("dist-ssr/entry-server.js");
-const { render, routeMeta, faqs, company, cities, SITE_URL } = await import(pathToFileURL(SSR).href);
+const { render, routeMeta, faqs, company, cities, servicePages, SITE_URL } = await import(pathToFileURL(SSR).href);
 
 const template = readFileSync(join(DIST, "index.html"), "utf8");
 if (!template.includes("<!--app-head-->") || !template.includes('<div id="root"></div>')) {
@@ -57,9 +57,41 @@ const faqPage = {
   })),
 };
 
+// Service pages (src/content/pages.ts): Service + FAQPage + BreadcrumbList
+const servicePageLd = (page) => {
+  const url = `${SITE_URL}${page.path}`;
+  const crumbs = [{ name: "Home", url: `${SITE_URL}/` }];
+  if (page.parent) crumbs.push({ name: page.parent.name, url: `${SITE_URL}${page.parent.href}` });
+  crumbs.push({ name: page.name, url });
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: page.name,
+      serviceType: page.name,
+      description: page.description,
+      url,
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: cities.map((c) => ({ "@type": "City", name: c })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: page.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })),
+    },
+  ];
+};
+
 const ldFor = (path, meta) => {
   if (path === "/") return [organization, faqPage];
   if (path === "/404") return [];
+  const service = servicePages.find((p) => p.path === path);
+  if (service) return servicePageLd(service);
   // Any other page: a WebPage that belongs to the DirectShelf site and organisation
   return [
     {

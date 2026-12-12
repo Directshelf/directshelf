@@ -22,6 +22,7 @@ import {
   PackageCheck,
   Phone,
   PlayCircle,
+  Plug,
   RotateCcw,
   ScanBarcode,
   ShieldCheck,
@@ -33,7 +34,9 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { company } from "@/content/site";
+import { servicePages } from "@/content/pages";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "./WhatsAppButton";
 
@@ -42,7 +45,7 @@ import { WhatsAppIcon } from "./WhatsAppButton";
  * Structure follows Prozo's menu (Solutions and Platform as multi-column mega menus, then Company), trimmed to what
  * DirectShelf actually offers (Venky): no logistics, no 4PL aggregation, no order management system, no quick
  * commerce. Placement follows Delhivery: logo left, everything else right-aligned next to the CTA.
- * Every item links to content already on the site. Hand-rolled, no Radix, to keep JS small.
+ * Warehousing and Platform items open their own pages (2026-12-12); the rest still link to homepage sections. Hand-rolled, no Radix, to keep JS small.
  */
 type Icon = LucideIcon | typeof WhatsAppIcon;
 type Item = { href: string; label: string; icon: Icon; badge?: string; external?: boolean };
@@ -56,32 +59,32 @@ const groups: Group[] = [
     label: "Solutions",
     columns: [
       {
-        heading: "Warehousing",
-        href: "/#warehousing-models",
+        heading: "Multi-city warehousing",
+        href: "/warehousing",
         items: [
-          { href: "/#warehousing-models", label: "Shared warehousing", icon: Building },
-          { href: "/#warehousing-models", label: "Dedicated space", icon: KeyRound },
-          { href: "/#warehousing-models", label: "Managed warehousing", icon: Building2 },
-          { href: "/#warehousing-models", label: "On-demand warehousing", icon: CalendarClock },
+          { href: "/warehousing/shared", label: "Shared warehousing", icon: Building },
+          { href: "/warehousing/dedicated", label: "Dedicated space", icon: KeyRound },
+          { href: "/warehousing/managed", label: "Managed warehousing", icon: Building2 },
+          { href: "/warehousing/on-demand", label: "On-demand space", icon: CalendarClock },
         ],
       },
       {
-        heading: "Fulfilment",
+        heading: "Complete fulfilment",
         href: "/#channels",
         items: [
-          { href: "/#channels", label: "D2C webstores", icon: ShoppingBag },
+          { href: "/#channels", label: "Shopify and webstores", icon: ShoppingBag },
           { href: "/#channels", label: "Marketplaces", icon: Store },
-          { href: "/#channels", label: "B2B and modern trade", icon: Layers },
+          { href: "/#channels", label: "B2B orders", icon: Layers },
           { href: "/#how-it-works", label: "How fulfilment works", icon: PlayCircle },
         ],
       },
       {
-        heading: "Value-added",
+        heading: "Value-added services",
         href: "/#services",
         items: [
           { href: "/#services", label: "Pick, pack and ship", icon: PackageCheck },
-          { href: "/#services", label: "Packaging and labelling", icon: Tag },
-          { href: "/#services", label: "Kitting and assembly", icon: Package },
+          { href: "/#services", label: "Custom packaging", icon: Package },
+          { href: "/#services", label: "Kitting, labelling and barcoding", icon: Tag },
           { href: "/#services", label: "Returns processing", icon: RotateCcw },
         ],
       },
@@ -92,23 +95,24 @@ const groups: Group[] = [
     label: "Platform",
     columns: [
       {
-        heading: "Warehouse tech (WMS)",
-        href: "/#services",
+        heading: "DirectShelf WMS",
+        href: "/platform/wms",
         items: [
-          { href: "/#services", label: "Inventory and batch control", icon: ClipboardList },
-          { href: "/#services", label: "Barcode-scanned picking", icon: ScanBarcode },
-          { href: "/#channels", label: "One inventory view", icon: LayoutDashboard },
+          { href: "/platform/wms#inventory", label: "Inventory and batch control", icon: ClipboardList },
+          { href: "/platform/wms#picking", label: "Barcode-scanned picking", icon: ScanBarcode },
+          { href: "/platform/wms#one-view", label: "One inventory view", icon: LayoutDashboard },
+          { href: "/platform/wms#your-wms", label: "Works with your WMS", icon: Plug },
         ],
       },
       {
-        heading: "Control tower",
-        href: "/#monitored-operations",
+        heading: "Control centre",
+        href: "/platform/control-centre",
         items: [
-          { href: "/#monitored-operations", label: "VMS packing video", icon: Video },
-          { href: "/#monitored-operations", label: "Live control centre", icon: LayoutDashboard },
-          { href: "/#monitored-operations", label: "Gate pass and vehicle tracking", icon: DoorOpen },
-          { href: "/#monitored-operations", label: "End-to-end movement records", icon: FileCheck2 },
-          { href: "/#monitored-operations", label: "24/7 secured access", icon: ShieldCheck },
+          { href: "/platform/control-centre#packing-video", label: "Every packing on video", icon: Video },
+          { href: "/platform/control-centre#live-monitoring", label: "Live monitoring", icon: LayoutDashboard },
+          { href: "/platform/control-centre#gate-pass", label: "Gate pass and vehicle tracking", icon: DoorOpen },
+          { href: "/platform/control-centre#movement-records", label: "Every move on record", icon: FileCheck2 },
+          { href: "/platform/control-centre#footage", label: "Footage kept 45+ days", icon: ShieldCheck },
         ],
       },
     ],
@@ -300,8 +304,15 @@ const NavGroup = ({
   );
 };
 
+/** "Talk to our sales team" stays on the page when it has its own form (homepage and service pages). */
+const useContactHref = () => {
+  const { pathname } = useLocation();
+  return pathname === "/" || servicePages.some((p) => p.path === pathname) ? "#contact" : "/#contact";
+};
+
 /** Phones and tablets: slide-in panel with the same categories and columns. */
 const MobilePanel = () => {
+  const contactHref = useContactHref();
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -391,7 +402,7 @@ const MobilePanel = () => {
               ))}
             </nav>
             <div className="grid gap-2 border-t border-border p-5">
-              <a href="/#contact" onClick={close} className="rounded-lg bg-ds-navy px-4 py-3 text-center font-semibold text-white">
+              <a href={contactHref} onClick={close} className="rounded-lg bg-ds-navy px-4 py-3 text-center font-semibold text-white">
                 Talk to our sales team
               </a>
               <a
@@ -410,6 +421,7 @@ const MobilePanel = () => {
 };
 
 const Header = () => {
+  const contactHref = useContactHref();
   const [scrolled, setScrolled] = useState(false);
   const [openKey, setOpenKey] = useState<string | null>(null);
 
@@ -456,7 +468,7 @@ const Header = () => {
             <span className="font-mono">{company.phone}</span>
           </a>
           <a
-            href="/#contact"
+            href={contactHref}
             className="hidden h-11 items-center rounded-lg bg-ds-navy px-4 text-sm font-semibold text-white shadow-[0_6px_16px_-8px_rgba(20,40,75,0.8)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-ds-deep sm:inline-flex"
           >
             Talk to our sales team

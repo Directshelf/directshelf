@@ -5,8 +5,18 @@ import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import AppRoutes from "./AppRoutes";
+import { routeMeta as baseMeta } from "./content/site";
+import { servicePages } from "./content/pages";
 
-export { routeMeta, faqs, company, cities, SITE_URL } from "./content/site";
+export { faqs, company, cities, SITE_URL } from "./content/site";
+export { servicePages };
+
+// Service pages carry their own title and description; they are prerendered and listed in the sitemap too
+export const routeMeta = [
+  ...baseMeta.slice(0, 1),
+  ...servicePages.map(({ path, title, description }) => ({ path, title, description })),
+  ...baseMeta.slice(1),
+];
 
 export function render(url: string): string {
   return renderToString(

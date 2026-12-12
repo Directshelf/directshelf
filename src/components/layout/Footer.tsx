@@ -1,12 +1,13 @@
 import { BadgeCheck } from "lucide-react";
 import { company, cities, credentials } from "@/content/site";
+import { servicePages } from "@/content/pages";
 import SocialLinks from "./SocialLinks";
 
 const Footer = () => {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-ds-deep text-white/80">
-      <div className="container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
+      <div className="container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
         <div className="space-y-4 lg:col-span-2">
           <img
             src="/brand/directshelf-logo-reversed.svg"
@@ -19,6 +20,19 @@ const Footer = () => {
           <p className="max-w-sm text-sm leading-6">{company.tagline}</p>
           <p className="ds-label text-white/60">Live in {cities.join(" · ")}</p>
           <SocialLinks className="pt-2" />
+        </div>
+
+        <div className="space-y-3 text-sm">
+          <h2 className="ds-label text-white">Services</h2>
+          <ul className="space-y-2">
+            {servicePages.map((p) => (
+              <li key={p.path}>
+                <a href={p.path} className="hover:text-white">
+                  {p.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="space-y-3 text-sm">

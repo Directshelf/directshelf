@@ -4,6 +4,8 @@ import NotFound from "./pages/NotFound";
 import LegalPage from "./pages/LegalPage";
 import Careers from "./pages/Careers";
 import BlogComingSoon from "./pages/BlogComingSoon";
+import ServicePage from "./pages/ServicePage";
+import { servicePages } from "./content/pages";
 import { privacyPolicy, termsOfUse } from "./content/legal";
 import WhatsAppButton from "./components/layout/WhatsAppButton";
 
@@ -13,6 +15,9 @@ const AppRoutes = () => (
   <>
     <Routes>
       <Route path="/" element={<Index />} />
+      {servicePages.map((p) => (
+        <Route key={p.path} path={p.path} element={<ServicePage path={p.path} />} />
+      ))}
       <Route path="/careers" element={<Careers />} />
       <Route path="/blog" element={<BlogComingSoon />} />
       <Route path="/privacy" element={<LegalPage doc={privacyPolicy} />} />

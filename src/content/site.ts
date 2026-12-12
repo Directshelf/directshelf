@@ -16,8 +16,9 @@ export const company = {
   tagline: "Transforming supply chains into growth engines", // Santosh, 2026-12-11; sentence case as on the old site
   // Slide 1
   positioning: "End-to-end supply chain ecosystem for omni-channel brands",
+  // Reworded 2026-12-12 (Venky): the deck's slide-1 line nearly matched Prozo's hero line word for word
   summary:
-    "Warehousing. Fulfilment. Technology. Unified on one platform, built for brands going online to offline, and offline to online.",
+    "Warehousing, fulfilment and technology under one roof. Built for brands that sell on their webstore, on marketplaces and to retail, from one stock pool.",
   mission: "Building new age transformative supply chain solutions for omni-channel brands.",
   phone: "+91 94038 93480",
   phoneHref: "tel:+919403893480",

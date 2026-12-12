@@ -17,6 +17,13 @@ DirectShelf dispatches orders through its courier partners. It does not run its 
 ## Pages
 
 - [Homepage](https://directshelf.in/): services, channels, monitored operations, cities, FAQ and contact form
+- [Multi-city warehousing](https://directshelf.in/warehousing): the four warehousing models across 7 cities
+- [Shared warehousing](https://directshelf.in/warehousing/shared): space alongside other brands, priced on item type, scale and SKU count
+- [Dedicated space](https://directshelf.in/warehousing/dedicated): an exclusive area for one brand's inventory; no lock-in fixed before the type of space is discussed
+- [Managed warehousing](https://directshelf.in/warehousing/managed): DirectShelf runs receiving to dispatch and returns
+- [On-demand space](https://directshelf.in/warehousing/on-demand): scale up and down without long-term contracts
+- [DirectShelf WMS](https://directshelf.in/platform/wms): in-house WMS; also works with a brand's third-party WMS
+- [Control centre](https://directshelf.in/platform/control-centre): live monitoring, every packing on video, footage backed up for more than 45 days
 
 ## Contact
 

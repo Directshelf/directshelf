@@ -5,8 +5,8 @@ import OpsFlow from "./OpsFlow";
 
 const step = (i: number) => ({ "--ds-i": i }) as CSSProperties;
 
-// Santosh, 2026-12-11: "Unified on one platform..." starts the second line
-const cut = company.summary.indexOf("Unified");
+// Santosh, 2026-12-11: the summary sits on two lines; the second starts at "Built for"
+const cut = company.summary.indexOf("Built for");
 const summaryLines = cut > 0 ? [company.summary.slice(0, cut).trim(), company.summary.slice(cut)] : [company.summary];
 
 const Hero = () => (
