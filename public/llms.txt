@@ -27,6 +27,8 @@ DirectShelf dispatches orders through its courier partners. It does not run its 
 - [Marketplaces](https://directshelf.in/fulfilment/marketplaces): Amazon, Flipkart, Myntra, Nykaa and more; beauty brands are the specialism
 - [B2B orders](https://directshelf.in/fulfilment/b2b): retailers, distributors and modern trade, bulk and appointment deliveries
 - [How fulfilment works](https://directshelf.in/fulfilment/how-it-works): 1-minute video and the 4 steps
+- [Value-added services](https://directshelf.in/value-added): custom packaging, kitting, labelling, barcoding and returns processing
+- [Pick, pack and ship](https://directshelf.in/value-added/pick-pack-ship): barcode-scanned picking, packing on video, tracked dispatch
 - [DirectShelf WMS](https://directshelf.in/platform/wms): in-house WMS; also works with a brand's third-party WMS
 - [Control centre](https://directshelf.in/platform/control-centre): live monitoring, every packing on video, footage backed up for more than 45 days
 

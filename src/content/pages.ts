@@ -59,6 +59,7 @@ const img = {
 const cityList = cities.join(", ");
 const warehousing = { name: "Warehousing", href: "/warehousing" };
 const fulfilment = { name: "Fulfilment", href: "/fulfilment" };
+const valueAdded = { name: "Value-added services", href: "/value-added" };
 const fourSteps: Block[] = deckSteps.items.map(({ title, body }) => ({ title, body }));
 
 /** Shown on every warehousing page: what each model gets, whatever the space. Links into the platform pages. */
@@ -662,6 +663,108 @@ export const servicePages: ServicePage[] = [
     cta: {
       title: "Want to see it with your orders?",
       body: "Tell us your channels and monthly orders. We will call you back and walk you through it.",
+    },
+  },
+  {
+    // Packaging, kitting, labelling, barcoding and returns are sections here, not pages: the deck gives one line
+    // each. Each becomes its own page once Santosh answers the questions in LOG.md (2026-12-12, phase C).
+    path: "/value-added",
+    name: "Value-added services",
+    title: "Value-Added Services: Packaging, Kitting, Returns | DirectShelf",
+    description:
+      "Pick, pack and ship, custom packaging, kitting, labelling and barcoding, and returns processing, done in the same DirectShelf warehouse that holds your stock.",
+    eyebrow: "Value-added services",
+    h1: "The work around the order, done where your stock already sits.",
+    lede: "Custom packaging, kitting, labelling, barcoding and returns, handled by the same DirectShelf team that picks and packs your orders, in the same warehouse.",
+    visual: img.packing,
+    whatTitle: "Why it happens in one place.",
+    what: [
+      "Sending stock to a second vendor for packaging or kitting adds a trip, a handover and one more place for things to go missing. At DirectShelf this work happens in the warehouse that already holds your inventory.",
+      "It is recorded the same way as everything else: every packing on video, and inward, outward and inventory moves recorded end to end.",
+    ],
+    pointsTitle: "Why brands add these services",
+    points: [
+      { title: "One team, one place", body: "No second vendor and no extra trip for your stock." },
+      { title: "Packed to your brand", body: "Branded parcels, quality-checked to your brand guidelines." },
+      { title: "On record", body: "Every packing on video, every move recorded." },
+    ],
+    sections: {
+      title: "What we do",
+      items: [
+        {
+          id: "pick-pack-ship",
+          title: "Pick, pack and ship",
+          body: "Barcode-scanned workflows for accurate dispatch, packing on video, and tracking after dispatch. It has its own page below.",
+        },
+        {
+          id: "custom-packaging",
+          title: "Custom packaging",
+          body: "Orders packed and shipped as branded parcels, quality-checked to your brand guidelines.",
+        },
+        { id: "kitting", title: "Kitting", body: "Products combined into kits or sets before they ship." },
+        { id: "labelling", title: "Labelling and barcoding", body: "Labels and barcodes applied to your products, so every unit can be scanned through picking and dispatch." },
+        { id: "returns", title: "Returns processing", body: "Every return is received and logged with a clear status." },
+      ],
+    },
+    included: "Behind every service",
+    faqs: [
+      {
+        q: "Which value-added services does DirectShelf offer?",
+        a: "Pick, pack and ship, custom packaging, kitting, labelling, barcoding and returns processing.",
+      },
+      {
+        q: "Can parcels carry our branding?",
+        a: "Yes. We pick, pack and ship branded parcels and quality-check every order to your brand guidelines.",
+      },
+      { q: "How are returns handled?", a: "Every return is received and logged with a clear status." },
+    ],
+    related: ["/value-added/pick-pack-ship", "/fulfilment", "/platform/control-centre"],
+    cta: {
+      title: "Tell us what your orders need.",
+      body: "Packaging, kits, labels or returns: share what you need and your monthly orders. We will call you back.",
+    },
+  },
+  {
+    path: "/value-added/pick-pack-ship",
+    name: "Pick, pack and ship",
+    parent: valueAdded,
+    title: "Pick, Pack and Ship Services for D2C Brands | DirectShelf",
+    description:
+      "Barcode-scanned picking, packing quality-checked to your brand guidelines and recorded on video, then dispatch and tracking. From 7 Indian cities.",
+    eyebrow: "Pick, pack and ship",
+    h1: "Scanned when picked. Filmed when packed. Tracked once shipped.",
+    lede: "Every order passes the same three checks: a barcode scan against the order at picking, a video recording at packing, and tracking after dispatch.",
+    visual: img.aisle,
+    whatTitle: "Three checks on every order.",
+    what: [
+      "Fulfilment goes wrong in two familiar ways: the wrong item gets picked, or nobody can prove what went in the box. We close both. Pickers scan each item against the order, and every order is packed on video and quality-checked to your brand guidelines before it ships.",
+      "Orders then go out through our courier network, and every shipment is tracked to your customer. B2B orders run the same way at bulk quantities, with appointment deliveries.",
+    ],
+    pointsTitle: "What it gives you",
+    points: [
+      { title: "Scan to pick", body: "Barcode-scanned workflows for accurate dispatch." },
+      { title: "Packed on video", body: "Each packing recorded through VMS, footage backed up for more than 45 days." },
+      { title: "Tracked after dispatch", body: "Every shipment tracked to your customer." },
+    ],
+    included: "Behind every order",
+    stepsTitle: "How one order is picked, packed and shipped.",
+    steps: [
+      { title: "Order arrives", body: "From Shopify, marketplaces or B2B channels, straight into the WMS." },
+      { title: "Scan to pick", body: "The picker scans each item against the order." },
+      { title: "Pack on video", body: "Packed and quality-checked to your brand guidelines, on camera." },
+      { title: "Dispatch and track", body: "Shipped through our courier network and tracked to your customer." },
+    ],
+    quote: "Kimirica",
+    faqs: [
+      { q: "How do you make sure the right item is picked?", a: "Pickers scan each item against the order. Barcode-scanned workflows are how we keep dispatch accurate." },
+      { q: "Is every order recorded?", a: "Yes. Every order packing is video-recorded through VMS, and footage is backed up for more than 45 days." },
+      { q: "Do you pack to our brand guidelines?", a: "Yes. Every order is packed and quality-checked to your brand guidelines, and ships as a branded parcel." },
+      { q: "Do you ship B2B orders too?", a: "Yes. Retailers, distributors and modern trade, with bulk and appointment deliveries." },
+    ],
+    related: ["/value-added", "/fulfilment/webstores", "/platform/control-centre"],
+    cta: {
+      title: "Send us your orders.",
+      body: "Tell us your channels, SKU count and monthly orders. We will call you back with how we would pick, pack and ship them.",
     },
   },
   {

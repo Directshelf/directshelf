@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ArrowRight, Check, ChevronRight, Phone, Plus } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -126,6 +127,14 @@ const Hero = ({ page }: { page: Page }) => (
 
 const ServicePage = ({ path }: { path: string }) => {
   useScrollReveal();
+  // Menu items link to sections (/platform/wms#picking). The browser's own jump can land before images and the
+  // animation take their height, so scroll to the section once more after the page has rendered.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "instant" }), 150);
+    return () => window.clearTimeout(t);
+  }, [path]);
   const page = pageByPath(path);
   if (!page) return null;
   const related = page.related.map(pageByPath).filter(Boolean) as Page[];

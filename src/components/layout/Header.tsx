@@ -45,7 +45,7 @@ import { WhatsAppIcon } from "./WhatsAppButton";
  * Structure follows Prozo's menu (Solutions and Platform as multi-column mega menus, then Company), trimmed to what
  * DirectShelf actually offers (Venky): no logistics, no 4PL aggregation, no order management system, no quick
  * commerce. Placement follows Delhivery: logo left, everything else right-aligned next to the CTA.
- * Warehousing and Platform items open their own pages (2026-12-12); the rest still link to homepage sections. Hand-rolled, no Radix, to keep JS small.
+ * Solutions and Platform items open their own pages or page sections (2026-12-12). Company and Support link to the homepage. Hand-rolled, no Radix, to keep JS small.
  */
 type Icon = LucideIcon | typeof WhatsAppIcon;
 type Item = { href: string; label: string; icon: Icon; badge?: string; external?: boolean };
@@ -80,12 +80,12 @@ const groups: Group[] = [
       },
       {
         heading: "Value-added services",
-        href: "/#services",
+        href: "/value-added",
         items: [
-          { href: "/#services", label: "Pick, pack and ship", icon: PackageCheck },
-          { href: "/#services", label: "Custom packaging", icon: Package },
-          { href: "/#services", label: "Kitting, labelling and barcoding", icon: Tag },
-          { href: "/#services", label: "Returns processing", icon: RotateCcw },
+          { href: "/value-added/pick-pack-ship", label: "Pick, pack and ship", icon: PackageCheck },
+          { href: "/value-added#custom-packaging", label: "Custom packaging", icon: Package },
+          { href: "/value-added#kitting", label: "Kitting, labelling and barcoding", icon: Tag },
+          { href: "/value-added#returns", label: "Returns processing", icon: RotateCcw },
         ],
       },
     ],
