@@ -84,7 +84,7 @@ const groups: Group[] = [
         items: [
           { href: "/value-added/pick-pack-ship", label: "Pick, pack and ship", icon: PackageCheck },
           { href: "/value-added#custom-packaging", label: "Custom packaging", icon: Package },
-          { href: "/value-added#kitting", label: "Kitting on request", icon: Tag },
+          { href: "/value-added#kitting", label: "Kitting and labelling on request", icon: Tag },
           { href: "/value-added/returns", label: "Returns processing", icon: RotateCcw },
         ],
       },

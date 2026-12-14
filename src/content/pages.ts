@@ -671,7 +671,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     // Santosh, 2026-12-14: brands supply their own packaging material; kitting is not a standard service but can be
-    // done on request; DirectShelf does not label products (the deck's "labelling, barcoding" is wrong).
+    // done on request; labelling is not done as standard but is available on request (Venky, 2026-12-14).
     // Packaging and kitting stay sections (too little to say); returns has its own page.
     // Santosh, 2026-12-14: value-added services become part of the brand's pricing model, and how depends on the
     // model: pay per SKU/order, or pay monthly per space (two separate offerings). Rates are NOT KNOWN.
@@ -679,10 +679,10 @@ export const servicePages: ServicePage[] = [
     name: "Value-added services",
     title: "Value-Added Services: Packing, Returns, Kitting | DirectShelf",
     description:
-      "Pick, pack and ship, packing in your own packaging, returns graded and restocked with a report, and kitting on request, in the warehouse that holds your stock.",
+      "Pick, pack and ship, packing in your own packaging, returns graded and restocked with a report, and kitting and labelling on request, in the warehouse that holds your stock.",
     eyebrow: "Value-added services",
     h1: "The work around the order, done where your stock already sits.",
-    lede: "Packing in your own packaging, returns graded and reported, and kitting on request, handled by the same DirectShelf team that picks and packs your orders, in the same warehouse.",
+    lede: "Packing in your own packaging, returns graded and reported, and kitting and labelling on request, handled by the same DirectShelf team that picks and packs your orders, in the same warehouse.",
     visual: img.packing,
     whatTitle: "Why it happens in one place.",
     what: [
@@ -709,6 +709,7 @@ export const servicePages: ServicePage[] = [
           body: "We pack your orders in your own packaging material, quality-checked to your brand guidelines, and ship them as branded parcels.",
         },
         { id: "kitting", title: "Kitting on request", body: "Not a standard service today. If your range needs kits or sets, we can put them together on request, as part of your pricing model." },
+        { id: "labelling", title: "Labelling on request", body: "Not a standard service either. If your products need labels, we can apply them on request, as part of your pricing model." },
         { id: "returns", title: "Returns processing", body: "Every return graded as per the agreed guidelines, restocked, and reported to you. It has its own page below." },
       ],
     },
@@ -716,13 +717,13 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         q: "Which value-added services does DirectShelf offer?",
-        a: "Pick, pack and ship, packing in your own packaging material, returns processing, and kitting on request.",
+        a: "Pick, pack and ship, packing in your own packaging material, returns processing, and kitting and labelling on request.",
       },
       {
         q: "Do you supply packaging material?",
         a: "No. Brands supply their own packaging material, and we pack with it to your brand guidelines.",
       },
-      { q: "Do you label products?", a: "No. DirectShelf does not label products." },
+      { q: "Do you label products?", a: "Not as a standard service. Labelling is available on request, as part of your pricing model." },
       {
         q: "How are value-added services priced?",
         a: "They become part of your pricing model. DirectShelf offers two: pay per SKU or per order, or pay a monthly rate for your space. How value-added services are charged depends on which one you are on.",

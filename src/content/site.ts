@@ -174,8 +174,8 @@ export const services = {
     { title: "Warehousing models", body: "Shared, dedicated, managed or on-demand space." },
     { title: "Pick, pack and ship", body: "Barcode-scanned workflows for accurate dispatch." },
     { title: "Inventory management", body: "Inward, ageing and batch control, live stock levels." },
-    // Santosh, 2026-12-14: brands supply packaging; kitting only on request; no labelling (the deck listed it)
-    { title: "Value-added services", body: "Packing in your own packaging material, and kitting on request." },
+    // Santosh, 2026-12-14: brands supply packaging; kitting and labelling not standard, done on request
+    { title: "Value-added services", body: "Packing in your own packaging material, with kitting and labelling on request." },
     { title: "Returns processing", body: "Every return graded, restocked and reported to your brand." },
     { title: "Technology", body: "WMS for live stock and orders, plus a control tower." }, // Open APIs removed: not offered (Santosh, 2026-12-11)
   ],
