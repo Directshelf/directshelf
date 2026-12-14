@@ -388,7 +388,7 @@ export const servicePages: ServicePage[] = [
     points: [
       { title: "One stock pool", body: "D2C and B2B orders from the same inventory, in one view, so you never oversell." },
       { title: "Every packing on video", body: "Each order is recorded at packing, so a missing-item claim can be checked." },
-      { title: "Ready for peaks and returns", body: "Extra capacity for festive sales, and a clear status on every return." },
+      { title: "Ready for peaks and returns", body: "Extra capacity for festive sales, and a report on every return." },
     ],
     cards: {
       title: "Pick your channel",
@@ -428,7 +428,7 @@ export const servicePages: ServicePage[] = [
         q: "Does DirectShelf deliver orders to my customers?",
         a: "We pick, pack and dispatch every order through our courier partners and track every shipment to your customer.",
       },
-      { q: "How are returns handled?", a: "Every return is received and logged with a clear status." },
+      { q: "How are returns handled?", a: "Every return is received and logged, graded as per the agreed guidelines, and restocked accordingly. You get a returns report." },
       {
         q: "Which categories do you fulfil for?",
         a: "We specialise in beauty brands, and also fulfil for fashion, footwear, FMCG, home and living, electronics, and health and wellness brands.",
@@ -486,7 +486,7 @@ export const servicePages: ServicePage[] = [
         q: "Who delivers the parcel?",
         a: "We dispatch through our courier partners and track every shipment to your customer.",
       },
-      { q: "What happens to returns?", a: "Every return is received and logged with a clear status." },
+      { q: "What happens to returns?", a: "Every return is received and logged, graded as per the agreed guidelines, and restocked accordingly. You get a returns report." },
     ],
     related: ["/fulfilment/marketplaces", "/fulfilment/b2b", "/platform/control-centre"],
     cta: {
@@ -527,7 +527,7 @@ export const servicePages: ServicePage[] = [
       { title: "Stock in once", body: "Send your inventory once. Inward is recorded in the WMS." },
       { title: "Orders arrive", body: "Orders from your marketplace accounts reach our WMS automatically." },
       { title: "Scan, pick, pack", body: "Picked by barcode scan, packed and quality-checked on video." },
-      { title: "Dispatched and tracked", body: "Every packed order is dispatched and tracked." },
+      { title: "Dispatched and tracked", body: "Shipped through the marketplace's own logistics or our courier network, and tracked." },
     ],
     faqs: [
       { q: "Which marketplaces do you fulfil for?", a: "Amazon, Flipkart, Myntra, Nykaa and more, all from one shared stock pool." },
@@ -538,6 +538,10 @@ export const servicePages: ServicePage[] = [
       {
         q: "How do you handle a missing-item claim?",
         a: "Every order packing is video-recorded through VMS and the footage is backed up for more than 45 days, so the claim can be checked against the recording.",
+      },
+      {
+        q: "Who ships marketplace orders?",
+        a: "Both routes work: the marketplace's own logistics or our courier network, whichever the order needs.",
       },
       {
         q: "Can marketplace and webstore orders share stock?",
@@ -643,7 +647,7 @@ export const servicePages: ServicePage[] = [
         {
           id: "manage-shipping",
           title: "Manage shipping",
-          body: "We dispatch via our courier network and track every shipment to your customer. Returns are received and logged with a clear status.",
+          body: "We dispatch via our courier network and track every shipment to your customer. Returns are graded as per the agreed guidelines, restocked, and reported to you.",
         },
       ],
     },
@@ -657,7 +661,7 @@ export const servicePages: ServicePage[] = [
         q: "Is every order checked before it ships?",
         a: "Yes. Each item is scanned against the order, and every order is packed and quality-checked on video.",
       },
-      { q: "What happens to returns?", a: "Every return is received and logged with a clear status." },
+      { q: "What happens to returns?", a: "Every return is received and logged, graded as per the agreed guidelines, and restocked accordingly. You get a returns report." },
     ],
     related: ["/fulfilment/webstores", "/fulfilment/marketplaces", "/platform/control-centre"],
     cta: {
@@ -666,26 +670,27 @@ export const servicePages: ServicePage[] = [
     },
   },
   {
-    // Packaging, kitting, labelling, barcoding and returns are sections here, not pages: the deck gives one line
-    // each. Each becomes its own page once Santosh answers the questions in LOG.md (2026-12-12, phase C).
+    // Santosh, 2026-12-14: brands supply their own packaging material; kitting is not a standard service but can be
+    // done on request; DirectShelf does not label products (the deck's "labelling, barcoding" is wrong).
+    // Packaging and kitting stay sections (too little to say); returns has its own page.
     path: "/value-added",
     name: "Value-added services",
-    title: "Value-Added Services: Packaging, Kitting, Returns | DirectShelf",
+    title: "Value-Added Services: Packing, Returns, Kitting | DirectShelf",
     description:
-      "Pick, pack and ship, custom packaging, kitting, labelling and barcoding, and returns processing, done in the same DirectShelf warehouse that holds your stock.",
+      "Pick, pack and ship, packing in your own packaging, returns graded and restocked with a report, and kitting on request, in the warehouse that holds your stock.",
     eyebrow: "Value-added services",
     h1: "The work around the order, done where your stock already sits.",
-    lede: "Custom packaging, kitting, labelling, barcoding and returns, handled by the same DirectShelf team that picks and packs your orders, in the same warehouse.",
+    lede: "Packing in your own packaging, returns graded and reported, and kitting on request, handled by the same DirectShelf team that picks and packs your orders, in the same warehouse.",
     visual: img.packing,
     whatTitle: "Why it happens in one place.",
     what: [
-      "Sending stock to a second vendor for packaging or kitting adds a trip, a handover and one more place for things to go missing. At DirectShelf this work happens in the warehouse that already holds your inventory.",
+      "Sending stock to a second vendor for packing or returns adds a trip, a handover and one more place for things to go missing. At DirectShelf this work happens in the warehouse that already holds your inventory.",
       "It is recorded the same way as everything else: every packing on video, and inward, outward and inventory moves recorded end to end.",
     ],
     pointsTitle: "Why brands add these services",
     points: [
       { title: "One team, one place", body: "No second vendor and no extra trip for your stock." },
-      { title: "Packed to your brand", body: "Branded parcels, quality-checked to your brand guidelines." },
+      { title: "Packed to your brand", body: "Your packaging material, your brand guidelines, branded parcels." },
       { title: "On record", body: "Every packing on video, every move recorded." },
     ],
     sections: {
@@ -699,29 +704,37 @@ export const servicePages: ServicePage[] = [
         {
           id: "custom-packaging",
           title: "Custom packaging",
-          body: "Orders packed and shipped as branded parcels, quality-checked to your brand guidelines.",
+          body: "We pack your orders in your own packaging material, quality-checked to your brand guidelines, and ship them as branded parcels.",
         },
-        { id: "kitting", title: "Kitting", body: "Products combined into kits or sets before they ship." },
-        { id: "labelling", title: "Labelling and barcoding", body: "Labels and barcodes applied to your products, so every unit can be scanned through picking and dispatch." },
-        { id: "returns", title: "Returns processing", body: "Every return is received and logged with a clear status." },
+        { id: "kitting", title: "Kitting on request", body: "Not a standard service today. If your range needs kits or sets, we can put them together on request." },
+        { id: "returns", title: "Returns processing", body: "Every return graded as per the agreed guidelines, restocked, and reported to you. It has its own page below." },
       ],
     },
     included: "Behind every service",
     faqs: [
       {
         q: "Which value-added services does DirectShelf offer?",
-        a: "Pick, pack and ship, custom packaging, kitting, labelling, barcoding and returns processing.",
+        a: "Pick, pack and ship, packing in your own packaging material, returns processing, and kitting on request.",
+      },
+      {
+        q: "Do you supply packaging material?",
+        a: "No. Brands supply their own packaging material, and we pack with it to your brand guidelines.",
+      },
+      { q: "Do you label products?", a: "No. DirectShelf does not label products." },
+      {
+        q: "Do you put together kits or gift sets?",
+        a: "Not as a standard service. If your range needs kits or sets, we can do it on request.",
       },
       {
         q: "Can parcels carry our branding?",
         a: "Yes. We pick, pack and ship branded parcels and quality-check every order to your brand guidelines.",
       },
-      { q: "How are returns handled?", a: "Every return is received and logged with a clear status." },
+      { q: "How are returns handled?", a: "Every return is received and logged, graded as per the agreed guidelines, and restocked accordingly. You get a returns report." },
     ],
-    related: ["/value-added/pick-pack-ship", "/fulfilment", "/platform/control-centre"],
+    related: ["/value-added/pick-pack-ship", "/value-added/returns", "/fulfilment"],
     cta: {
       title: "Tell us what your orders need.",
-      body: "Packaging, kits, labels or returns: share what you need and your monthly orders. We will call you back.",
+      body: "Packing, returns or kits: share what you need and your monthly orders. We will call you back.",
     },
   },
   {
@@ -738,7 +751,7 @@ export const servicePages: ServicePage[] = [
     whatTitle: "Three checks on every order.",
     what: [
       "Fulfilment goes wrong in two familiar ways: the wrong item gets picked, or nobody can prove what went in the box. We close both. Pickers scan each item against the order, and every order is packed on video and quality-checked to your brand guidelines before it ships.",
-      "Orders then go out through our courier network, and every shipment is tracked to your customer. B2B orders run the same way at bulk quantities, with appointment deliveries.",
+      "Orders then go out through our courier network or a marketplace's own logistics, and every shipment is tracked to your customer. B2B orders run the same way at bulk quantities, with appointment deliveries.",
     ],
     pointsTitle: "What it gives you",
     points: [
@@ -765,6 +778,57 @@ export const servicePages: ServicePage[] = [
     cta: {
       title: "Send us your orders.",
       body: "Tell us your channels, SKU count and monthly orders. We will call you back with how we would pick, pack and ship them.",
+    },
+  },
+  {
+    // Santosh, 2026-12-14: returns come back faulty or for a change; each is graded as per the guidelines,
+    // restocked, and the brand gets a returns report. Turnaround time is NOT KNOWN, so not written.
+    path: "/value-added/returns",
+    name: "Returns processing",
+    parent: valueAdded,
+    title: "Returns Processing for D2C Brands | DirectShelf",
+    description:
+      "Every return received, logged and graded as per agreed guidelines, then restocked accordingly, with a returns report for your brand. 7 Indian cities.",
+    eyebrow: "Returns processing",
+    h1: "Every return graded, restocked and reported back to you.",
+    lede: "Returns come back for different reasons: a faulty item, or a customer who wanted a change. We receive each one, grade it as per the agreed guidelines, restock it accordingly and send you a returns report.",
+    visual: img.packing,
+    whatTitle: "What happens to a return at DirectShelf.",
+    what: [
+      "A return is stock you have already paid to make and ship. Left unchecked in a corner, it is lost twice. At DirectShelf every return is received and logged, then graded as per the guidelines agreed with your brand.",
+      "It is restocked according to that grade, and you get a returns report, so you know what came back and what happened to it.",
+    ],
+    fit: [
+      "sell on webstores and marketplaces, where returns are part of the business",
+      "want to know what came back and what happened to it",
+      "sell products that need a careful check before going back on the shelf, such as beauty",
+    ],
+    pointsTitle: "Why brands hand us their returns",
+    points: [
+      { title: "Graded, not guessed", body: "Each return checked and graded as per the agreed guidelines." },
+      { title: "Back on the shelf", body: "Returns restocked according to their grade." },
+      { title: "Reported to you", body: "A returns report for your brand." },
+    ],
+    included: "Behind every return",
+    stepsTitle: "How a return is processed.",
+    steps: [
+      { title: "Received and logged", body: "Every return is received and logged when it arrives." },
+      { title: "Checked", body: "Faulty item or a change of mind, each return is checked." },
+      { title: "Graded", body: "Graded as per the guidelines agreed with your brand." },
+      { title: "Restocked and reported", body: "Restocked according to its grade, and included in your returns report." },
+    ],
+    faqs: [
+      { q: "What happens to a returned item?", a: "Every return is received and logged, graded as per the agreed guidelines, and restocked accordingly." },
+      { q: "Do we get a returns report?", a: "Yes. Every brand gets a returns report." },
+      {
+        q: "How are faulty returns handled?",
+        a: "Faulty items are graded like every other return, as per the guidelines agreed with your brand.",
+      },
+    ],
+    related: ["/value-added/pick-pack-ship", "/fulfilment/marketplaces", "/platform/wms"],
+    cta: {
+      title: "Tell us how your returns run today.",
+      body: "Share your channels and your monthly returns. We will call you back with how we would grade and restock them.",
     },
   },
   {

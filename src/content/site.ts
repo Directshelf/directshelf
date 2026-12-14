@@ -162,7 +162,7 @@ export const channels = {
     { title: "Marketplaces", body: "Amazon, Flipkart, Myntra, Nykaa and more, from one shared stock pool." },
     { title: "B2B orders", body: "Retailers, distributors and modern trade, with bulk and appointment deliveries." },
     { title: "One inventory view", body: "D2C and B2B stock and orders in a single dashboard, so you never oversell." },
-    { title: "Returns and peaks", body: "Clear status on every return, plus extra capacity for festive sales." },
+    { title: "Returns and peaks", body: "Every return graded and reported, plus extra capacity for festive sales." },
   ],
 };
 
@@ -174,8 +174,9 @@ export const services = {
     { title: "Warehousing models", body: "Shared, dedicated, managed or on-demand space." },
     { title: "Pick, pack and ship", body: "Barcode-scanned workflows for accurate dispatch." },
     { title: "Inventory management", body: "Inward, ageing and batch control, live stock levels." },
-    { title: "Value-added services", body: "Kitting, labelling, barcoding, custom packaging." },
-    { title: "Returns processing", body: "Every return received and logged with a clear status." },
+    // Santosh, 2026-12-14: brands supply packaging; kitting only on request; no labelling (the deck listed it)
+    { title: "Value-added services", body: "Packing in your own packaging material, and kitting on request." },
+    { title: "Returns processing", body: "Every return graded, restocked and reported to your brand." },
     { title: "Technology", body: "WMS for live stock and orders, plus a control tower." }, // Open APIs removed: not offered (Santosh, 2026-12-11)
   ],
 };
