@@ -679,7 +679,7 @@ export const servicePages: ServicePage[] = [
     name: "Value-added services",
     title: "Value-Added Services: Packing, Returns, Kitting | DirectShelf",
     description:
-      "Pick, pack and ship, packing in your own packaging, returns graded and restocked with a report, and kitting and labelling on request, in the warehouse that holds your stock.",
+      "Pick, pack and ship in your own packaging, returns graded and restocked with a report, and kitting and labelling on request, all in one DirectShelf warehouse.",
     eyebrow: "Value-added services",
     h1: "The work around the order, done where your stock already sits.",
     lede: "Packing in your own packaging, returns graded and reported, and kitting and labelling on request, handled by the same DirectShelf team that picks and packs your orders, in the same warehouse.",
