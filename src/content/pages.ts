@@ -146,7 +146,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "How is warehousing priced?",
-        a: "Per brand. Shared space is quoted on your item type, scale and SKU count. For dedicated space, the term is agreed once we know the type of space you need. There is no flat rate card.",
+        a: "DirectShelf has two pricing models: pay per SKU or per order, or pay a monthly rate for your space. Within that, shared space is quoted on your item type, scale and SKU count, and for dedicated space the term is agreed once we know the type of space you need. There is no flat rate card.",
       },
       {
         q: "Which categories does DirectShelf handle?",
@@ -673,6 +673,8 @@ export const servicePages: ServicePage[] = [
     // Santosh, 2026-12-14: brands supply their own packaging material; kitting is not a standard service but can be
     // done on request; DirectShelf does not label products (the deck's "labelling, barcoding" is wrong).
     // Packaging and kitting stay sections (too little to say); returns has its own page.
+    // Santosh, 2026-12-14: value-added services become part of the brand's pricing model, and how depends on the
+    // model: pay per SKU/order, or pay monthly per space (two separate offerings). Rates are NOT KNOWN.
     path: "/value-added",
     name: "Value-added services",
     title: "Value-Added Services: Packing, Returns, Kitting | DirectShelf",
@@ -706,7 +708,7 @@ export const servicePages: ServicePage[] = [
           title: "Custom packaging",
           body: "We pack your orders in your own packaging material, quality-checked to your brand guidelines, and ship them as branded parcels.",
         },
-        { id: "kitting", title: "Kitting on request", body: "Not a standard service today. If your range needs kits or sets, we can put them together on request." },
+        { id: "kitting", title: "Kitting on request", body: "Not a standard service today. If your range needs kits or sets, we can put them together on request, as part of your pricing model." },
         { id: "returns", title: "Returns processing", body: "Every return graded as per the agreed guidelines, restocked, and reported to you. It has its own page below." },
       ],
     },
@@ -721,6 +723,10 @@ export const servicePages: ServicePage[] = [
         a: "No. Brands supply their own packaging material, and we pack with it to your brand guidelines.",
       },
       { q: "Do you label products?", a: "No. DirectShelf does not label products." },
+      {
+        q: "How are value-added services priced?",
+        a: "They become part of your pricing model. DirectShelf offers two: pay per SKU or per order, or pay a monthly rate for your space. How value-added services are charged depends on which one you are on.",
+      },
       {
         q: "Do you put together kits or gift sets?",
         a: "Not as a standard service. If your range needs kits or sets, we can do it on request.",
