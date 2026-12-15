@@ -17,9 +17,11 @@ if (context === "production") {
   process.exit(0);
 }
 
-writeFileSync(join(dist, "robots.txt"), "User-agent: *\nDisallow: /\n");
+// robots.txt must NOT block crawling here: a crawler that may not fetch a page never sees its noindex header
+// and can still list the bare URL. Allow crawling, and send noindex on every response instead.
+writeFileSync(join(dist, "robots.txt"), "User-agent: *\nAllow: /\n");
 appendFileSync(
   join(dist, "_headers"),
   "\n/*\n  X-Robots-Tag: noindex, nofollow\n"
 );
-console.log(`env-guard: ${context} build, robots.txt blocks all and X-Robots-Tag noindex added.`);
+console.log(`env-guard: ${context} build, X-Robots-Tag noindex on every response, no sitemap in robots.txt.`);

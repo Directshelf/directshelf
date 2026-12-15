@@ -30,12 +30,21 @@ const LeadPopup = () => {
 
   useEffect(() => {
     if (seen()) return;
+    // Arrived on a link to a section (e.g. /#contact): the visitor knows where they are going, so no popup.
+    if (window.location.hash) return;
+    // A click on an in-page link pauses the trigger for that jump, so the popup never cuts it off.
+    let jumpingUntil = 0;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href*='#']");
+      if (a) jumpingUntil = Date.now() + 2000;
+    };
+    document.addEventListener("click", onClick, true);
     const hero = document.getElementById("hero");
     const contact = document.getElementById("contact");
-    if (!hero) return;
+    if (!hero) return () => document.removeEventListener("click", onClick, true);
     const io = new IntersectionObserver(([e]) => {
       const pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
-      if (!pastHero || seen()) return;
+      if (!pastHero || seen() || Date.now() < jumpingUntil) return;
       const r = contact?.getBoundingClientRect();
       if (r && r.top < window.innerHeight && r.bottom > 0) return; // already looking at the form
       markSeen();
@@ -43,7 +52,10 @@ const LeadPopup = () => {
       setOpen(true);
     }, { rootMargin: "-80px 0px 0px 0px" }); // the sticky header (72px) hides the hero's last strip
     io.observe(hero);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      document.removeEventListener("click", onClick, true);
+    };
   }, []);
 
   useEffect(() => {

@@ -245,7 +245,9 @@
     transform: none;
   }
   .ds-step-draw,
-  .ds-step-node {
+  .ds-step-node,
+  .ds-step-num,
+  .ds-step-card {
     transition: none;
   }
   .ds-marquee {

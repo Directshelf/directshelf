@@ -7,7 +7,7 @@ Nothing reaches directshelf.in without passing CI and being tested on dev first.
 | Environment | Branch | URL | Indexed by Google |
 |---|---|---|---|
 | Production | `main` | https://directshelf.in | Yes |
-| Dev | `develop` | https://dev.directshelf.in | No (noindex, robots blocks all) |
+| Dev | `develop` | https://dev.directshelf.in | No (X-Robots-Tag noindex on every response) |
 | Preview | any pull request | Netlify posts the link on the PR | No |
 
 One Netlify site serves all three. `scripts/env-guard.mjs` marks every non-production build noindex.

@@ -30,6 +30,19 @@ if (!existsSync(join(DIST, "index.html"))) {
   process.exit(1);
 }
 
+// 1b. Every route in the source produced a page (catches a route dropped from the prerender list)
+const appRoutes = [...readFileSync("src/AppRoutes.tsx", "utf8").matchAll(/<Route path="(\/[^"*]*)"/g)].map((m) => m[1]);
+const servicePaths = [...readFileSync("src/content/pages.ts", "utf8").matchAll(/^\s{4}path: "(\/[^"]*)"/gm)].map((m) => m[1]);
+if (servicePaths.length === 0) error("found no service page paths in src/content/pages.ts");
+for (const route of [...appRoutes, ...servicePaths]) {
+  const file = route === "/" ? join(DIST, "index.html") : join(DIST, route.slice(1), "index.html");
+  if (!existsSync(file)) error(`${route}: route exists in the source but no prerendered page in dist/`);
+}
+pass(`every source route prerendered (${appRoutes.length + servicePaths.length} routes)`);
+
+// Placeholders block a production release: on a pull request into main they are errors, elsewhere warnings.
+const releasing = process.env.GITHUB_BASE_REF === "main" || process.env.CONTEXT === "production";
+
 // 2. Per-page checks on every HTML file
 const pages = walk(DIST, [".html"]);
 for (const file of pages) {
@@ -47,7 +60,7 @@ for (const file of pages) {
 
   // Facts we do not know yet (src/content/legal.ts TO_CONFIRM). Fine locally, must be filled before launch.
   const unconfirmed = html.match(/\[To confirm: [^\]]+\]/g);
-  if (unconfirmed) warn(tag(`${unconfirmed.length} unconfirmed fact(s): ${[...new Set(unconfirmed)].join(", ")}`));
+  if (unconfirmed) (releasing ? error : warn)(tag(`${unconfirmed.length} unconfirmed fact(s): ${[...new Set(unconfirmed)].join(", ")}`));
 
   const title = attr(html, /<title>([^<]*)<\/title>/i);
   if (!title) error(tag("missing <title>"));

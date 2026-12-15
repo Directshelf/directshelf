@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowRight,
   Award,
@@ -316,6 +317,15 @@ const MobilePanel = () => {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+
+  // Widening past the desktop breakpoint (rotation, resize) closes the panel and releases the scroll lock
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => mq.matches && setOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -323,7 +333,24 @@ const MobilePanel = () => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeBtn.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setOpen(false);
+      if (e.key !== "Tab" || !panel.current) return;
+      // Keep keyboard focus inside the panel while it is open (it is a modal dialog)
+      const f = panel.current.querySelectorAll<HTMLElement>("a[href], button, summary");
+      const first = f[0];
+      const last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      } else if (!panel.current.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
@@ -348,10 +375,14 @@ const MobilePanel = () => {
       >
         <Menu className="h-6 w-6" strokeWidth={1.75} />
       </button>
-      {open && (
+      {/* Portalled to <body>: the scrolled header's backdrop-filter would otherwise clip this fixed overlay.
+          open is false during prerender, so createPortal never runs on the server. */}
+      {open &&
+        createPortal(
         <div className="fixed inset-0 z-[60] lg:hidden">
           <div className="ds-fade absolute inset-0 bg-ds-deep/50 backdrop-blur-sm" onClick={close} aria-hidden="true" />
           <div
+            ref={panel}
             id="mobile-panel"
             role="dialog"
             aria-modal="true"
@@ -381,7 +412,13 @@ const MobilePanel = () => {
                     {g.columns
                       ? g.columns.map((col) => (
                           <div key={col.heading} className="mt-1">
-                            <p className="ds-label px-2 pb-1 pt-2 text-ds-slate">{col.heading}</p>
+                            {col.href ? (
+                              <a href={col.href} onClick={close} className="ds-label block px-2 pb-1 pt-2 text-ds-navy underline-offset-4 hover:underline">
+                                {col.heading} <span aria-hidden="true">&rarr;</span>
+                              </a>
+                            ) : (
+                              <p className="ds-label px-2 pb-1 pt-2 text-ds-slate">{col.heading}</p>
+                            )}
                             {col.items.map((it) => (
                               <a key={it.label} href={it.href} onClick={close} className={row}>
                                 <ItemIcon icon={it.icon} className="h-[18px] w-[18px] shrink-0 text-ds-slate" />
@@ -414,8 +451,9 @@ const MobilePanel = () => {
               </a>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </>
   );
 };

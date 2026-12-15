@@ -3,7 +3,7 @@
     "collect": {
       "staticDistDir": "./dist",
       "isSinglePageApplication": true,
-      "url": ["http://localhost/", "http://localhost/office-setup"],
+      "url": ["http://localhost/", "http://localhost/warehousing/", "http://localhost/value-added/returns/", "http://localhost/platform/control-centre/"],
       "numberOfRuns": 1
     },
     "assert": {

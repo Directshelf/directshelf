@@ -8,7 +8,9 @@ import { WhatsAppIcon } from "@/components/layout/WhatsAppButton";
  * 1. LEAD_RELAY: our Apps Script web app ("Direct Shelf outreach", support@). It creates the lead in Superfone
  *    (source "Website") and copies it to the Google Form below. The Superfone webhook URL never reaches the browser.
  *    It replies with JSON, so the visitor only sees "sent" when the lead really landed.
- * 2. If the relay cannot be reached at all, the browser posts straight to the Google Form as a last resort.
+ * 2. If the relay cannot be reached at all (network error), the browser posts straight to the Google Form as a
+ *    last resort. If the relay answered but the reply is unreadable, the lead most likely landed, so no second
+ *    copy is sent (no duplicates). Bot submissions (honeypot filled) never take the fallback.
  * Source: repo/d2c-radar/apps-script/website-lead.gs
  */
 const LEAD_RELAY =
@@ -67,13 +69,24 @@ export const LeadForm = ({ idPrefix = "f", onSent }: { idPrefix?: string; onSent
     (Object.keys(empty) as Field[]).forEach((k) => body.append(k, values[k].trim()));
     body.append("hp", hp);
     let ok = false;
+    let res: Response | null = null;
     try {
       // A form-encoded POST is a "simple" request: no preflight, and Apps Script's JSON reply is readable.
-      const res = await fetch(LEAD_RELAY, { method: "POST", body });
-      const data = await res.json();
-      ok = data.ok === true;
+      res = await fetch(LEAD_RELAY, { method: "POST", body });
     } catch {
-      // Relay unreachable (network, blocked script.google.com): keep the lead via the Google Form.
+      res = null; // relay unreachable (network, blocked script.google.com)
+    }
+    if (res) {
+      try {
+        const data = await res.json();
+        ok = data.ok === true;
+      } catch {
+        ok = res.ok; // the relay answered but the reply was unreadable: do not send a second copy
+      }
+    } else if (hp) {
+      ok = true; // bot: show "sent", send nothing
+    } else {
+      // Last resort: the Google Form. Its reply is opaque (no-cors), so this cannot confirm delivery.
       try {
         await postToGoogleForm(values);
         ok = true;
@@ -114,8 +127,9 @@ export const LeadForm = ({ idPrefix = "f", onSent }: { idPrefix?: string; onSent
     </div>
   );
 
+  // method="post": if the script has not loaded, the browser must never put the visitor's details in the URL
   return (
-    <form onSubmit={onSubmit} noValidate className="relative space-y-5 rounded-card bg-white p-5 text-ds-ink md:p-8">
+    <form method="post" onSubmit={onSubmit} noValidate className="relative space-y-5 rounded-card bg-white p-5 text-ds-ink md:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         {field("name", "Name", "text", "name")}
         {field("company", "Company", "text", "organization")}
