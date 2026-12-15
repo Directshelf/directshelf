@@ -1,0 +1,41 @@
+# DirectShelf
+
+> DirectShelf is an end-to-end supply chain ecosystem for omni-channel brands in India: 3PL warehousing, order fulfilment and warehouse technology on one platform. Live in 7 cities (Bangalore, Mumbai, Chennai, Ahmedabad, Hyderabad, Tirupati, Kolkata) with 5L+ sq ft of warehouse space. Tagline: Transforming supply chains into growth engines.
+
+DirectShelf dispatches orders through its courier partners. It does not run its own delivery or logistics network.
+
+## What DirectShelf does
+
+- Channels: Shopify and webstores; marketplaces (Amazon, Flipkart, Myntra, Nykaa and more) from one shared stock pool; B2B orders for retailers, distributors and modern trade, with bulk and appointment deliveries; one inventory view across D2C and B2B; returns graded, restocked and reported, and extra capacity for festive peaks.
+- Pricing: two models, pay per SKU or per order, or pay a monthly rate per space. Value-added services become part of whichever model a brand is on. No public rate card.
+- 3PL services: shared, dedicated, managed or on-demand warehousing; barcode-scanned pick, pack and ship; inventory management (inward, ageing and batch control, live stock levels); packing in the brand's own packaging material; kitting and labelling on request; returns graded as per agreed guidelines, restocked, with a returns report; a WMS plus a control tower.
+- Monitored operations: every order packing video-recorded through VMS; a central control centre monitors operations in real time; vehicle, gate pass and material movement tracked digitally; inward, outward and inventory moves recorded end to end; discrepancies or theft traced via records and CCTV; 24/7 security with keyless access control.
+- How it works: 1. Send inventory to a DirectShelf fulfilment centre. 2. Orders arrive automatically from every channel. 3. The team picks, packs and quality-checks each order. 4. DirectShelf dispatches through its courier network and tracks every shipment.
+- Industries: cosmetics, fashion, footwear, FMCG, home and living, beauty and care, electronics, health and wellness.
+- Team: 100+ years of combined operations experience; the operations team has worked with Instacart, Zepto, Amazon, Blinkit and Reliance Retail.
+- Client results: Renée (cosmetics) turnaround -25%; Ecoright (sustainable bags) 20% faster fulfilment; Kimirica (personal care).
+
+## Pages
+
+- [Homepage](https://directshelf.in/): services, channels, monitored operations, cities, FAQ and contact form
+- [Multi-city warehousing](https://directshelf.in/warehousing): the four warehousing models across 7 cities
+- [Shared warehousing](https://directshelf.in/warehousing/shared): space alongside other brands, priced on item type, scale and SKU count
+- [Dedicated space](https://directshelf.in/warehousing/dedicated): an exclusive area for one brand's inventory; no lock-in fixed before the type of space is discussed
+- [Managed warehousing](https://directshelf.in/warehousing/managed): DirectShelf runs receiving to dispatch and returns
+- [On-demand space](https://directshelf.in/warehousing/on-demand): scale up and down without long-term contracts
+- [Complete fulfilment](https://directshelf.in/fulfilment): webstore, marketplace and B2B orders from one stock pool
+- [Shopify and webstores](https://directshelf.in/fulfilment/webstores): orders sync automatically; branded parcels packed on video
+- [Marketplaces](https://directshelf.in/fulfilment/marketplaces): Amazon, Flipkart, Myntra, Nykaa and more; beauty brands are the specialism
+- [B2B orders](https://directshelf.in/fulfilment/b2b): retailers, distributors and modern trade, bulk and appointment deliveries
+- [How fulfilment works](https://directshelf.in/fulfilment/how-it-works): 1-minute video and the 4 steps
+- [Value-added services](https://directshelf.in/value-added): packing in the brand's own packaging, returns, kitting and labelling on request
+- [Pick, pack and ship](https://directshelf.in/value-added/pick-pack-ship): barcode-scanned picking, packing on video, tracked dispatch
+- [Returns processing](https://directshelf.in/value-added/returns): every return graded as per agreed guidelines, restocked, and reported to the brand
+- [DirectShelf WMS](https://directshelf.in/platform/wms): in-house WMS; also works with a brand's third-party WMS
+- [Control centre](https://directshelf.in/platform/control-centre): live monitoring, every packing on video, footage backed up for more than 45 days
+
+## Contact
+
+- Phone and WhatsApp: +91 94038 93480
+- Email: support@directshelf.in
+- Office: No. 71, Ebony Building, Eagle Street, Langford Town, Bengaluru, Karnataka 560025, India
