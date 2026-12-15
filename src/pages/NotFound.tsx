@@ -1,27 +1,26 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
+const NotFound = () => (
+  <div className="flex min-h-screen flex-col">
+    <Header />
+    <main className="flex flex-1 items-center pt-[72px]">
+      <div className="container py-24">
+        <p className="ds-label text-ds-slate">404</p>
+        <h1 className="mt-3 text-[40px] font-bold leading-[46px]">This page does not exist.</h1>
+        <p className="mt-4 max-w-xl text-base leading-[26px] text-ds-slate">
+          The link may be old or mistyped. Everything about our warehousing and fulfilment is on the homepage.
+        </p>
+        <a
+          href="/"
+          className="mt-8 inline-block rounded-lg bg-ds-navy px-6 py-3.5 font-semibold text-white hover:bg-ds-deep"
+        >
+          Go to the homepage
         </a>
       </div>
-    </div>
-  );
-};
+    </main>
+    <Footer />
+  </div>
+);
 
 export default NotFound;

@@ -1,34 +1,53 @@
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import Header from "@/components/layout/Header";
-import MobileBottomBar from "@/components/layout/MobileBottomBar";
-import HeroSection from "@/components/sections/HeroSection";
-import BarriersSection from "@/components/sections/BarriersSection";
-import SolutionSection from "@/components/sections/SolutionSection";
-import StatsBar from "@/components/sections/StatsBar";
-import ROICalculator from "@/components/sections/ROICalculator";
-import HowItWorks from "@/components/sections/HowItWorks";
-import ActionSection from "@/components/sections/ActionSection";
-import ClientsSection from "@/components/sections/ClientsSection";
-import LocationsSection from "@/components/sections/LocationsSection";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
+import Footer from "@/components/layout/Footer";
+import Hero from "@/components/home/Hero";
+import Contact from "@/components/home/Contact";
+import LeadPopup from "@/components/home/LeadPopup";
+import {
+  Challenges,
+  Channels,
+  Clients,
+  Faq,
+  GrowthPartner,
+  HowItWorks,
+  Models,
+  Monitored,
+  Reach,
+  ScaleStats,
+  Services,
+  Team,
+  Testimonials,
+} from "@/components/home/Sections";
 
+// Order after Santosh's review (2026-12-11): the old site's flow (problem, then what we do, then results),
+// keeping the new animation and video. What we do comes before how we do it.
+// 2026-12-11 (Venky): the control-centre animation moved into the hero; "One partner" sits right under the hero.
 const Index = () => {
+  useScrollReveal();
   return (
-    <div className="min-h-screen">
-      <Header />
-      <main className="pt-20">
-        <HeroSection />
-        <BarriersSection />
-        <SolutionSection />
-        <StatsBar />
-        <ClientsSection />
-        <LocationsSection />
-        <TestimonialsSection />
-        <ROICalculator />
-        <HowItWorks />
-        <ActionSection />
-      </main>
-      <MobileBottomBar />
-    </div>
+  <div className="min-h-screen">
+    <Header />
+    <main className="pt-[72px]">
+      <Hero />
+      <Services />
+      <Clients />
+      <Challenges />
+      <GrowthPartner />
+      <Channels />
+      <Monitored />
+      <ScaleStats />
+      <HowItWorks />
+      <Models />
+      <Reach />
+      <Team />
+      <Testimonials />
+      <Faq />
+      <Contact />
+    </main>
+    <LeadPopup />
+    <Footer />
+  </div>
   );
 };
 

@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+/* Brand Guidelines v1.0 (Oct 2026): Plus Jakarta Sans, IBM Plex Mono for figures and labels. Self-hosted. */
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
 
 @tailwind base;
 @tailwind components;
@@ -6,64 +8,29 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Brand palette as HSL for shadcn tokens.
+       Dock Navy #14284B, Safety Orange #E8621A, Navy Deep #0B1830,
+       Light Grey #F5F6F8, Ink #111A2E, Slate #4A5568, Orange Deep #A9400F */
+    --background: 220 17% 96%;
+    --foreground: 221 46% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 221 46% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 188 96% 33%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --popover-foreground: 221 46% 12%;
+    --primary: 218 58% 19%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 17% 96%;
+    --secondary-foreground: 218 58% 19%;
+    --muted: 220 17% 93%;
+    --muted-foreground: 218 17% 35%;
+    --accent: 220 17% 93%;
+    --accent-foreground: 218 58% 19%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 88%;
+    --input: 220 14% 82%;
+    --ring: 218 58% 19%;
     --radius: 0.5rem;
-
-    /* Brand color system aligned with new logo */
-    --brand-pink: 188 96% 33%;
-    /* #0891B2 - Primary Teal */
-    --brand-purple: 210 95% 18%;
-    /* #0F2940 - Dark Navy */
-    --brand-magenta: 188 96% 33%;
-    /* #0891B2 - Teal (same as primary) */
-    --brand-violet: 210 95% 18%;
-    /* #0F2940 - Navy (same as secondary) */
-    --brand-deep-purple: 210 95% 18%;
-    /* #0F2940 - Dark Navy */
-    --brand-light-purple: 188 100% 90%;
-    /* Light teal for backgrounds */
-    --brand-success: 142 76% 36%;
-    /* #059669 - Complementary green */
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
   }
 }
 
@@ -72,68 +39,227 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: 'Poppins', sans-serif;
+    @apply bg-background text-foreground antialiased font-sans;
   }
 
   h1,
   h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: 'Poppins', sans-serif;
+  h3 {
+    @apply tracking-tight text-balance;
   }
 }
 
-@layer utilities {
-  .animate-fade-in {
-    opacity: 0;
-    animation: fadeIn 0.5s ease-out forwards;
-  }
-
-  .delay-100 {
-    animation-delay: 100ms;
-  }
-
-  .delay-200 {
-    animation-delay: 200ms;
-  }
-
-  .delay-300 {
-    animation-delay: 300ms;
-  }
-
-  .delay-1000 {
-    animation-delay: 1000ms;
-  }
-
-  /* Logo-inspired gradient utilities */
-  .bg-logo-gradient {
-    background: linear-gradient(135deg, hsl(var(--brand-deep-purple)), hsl(var(--brand-purple)));
-  }
-
-  .text-logo-gradient {
-    background: linear-gradient(135deg, hsl(var(--brand-deep-purple)), hsl(var(--brand-purple)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .border-logo-gradient {
-    border-image: linear-gradient(135deg, hsl(var(--brand-deep-purple)), hsl(var(--brand-purple))) 1;
+@layer components {
+  /* LABEL: Plex Mono Medium 12/16, uppercase */
+  .ds-label {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.08em];
   }
 }
 
-@keyframes fadeIn {
+/* Client logo strip: two identical lists slide left by one list width, so the loop is invisible. */
+.ds-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.ds-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ds-marquee 45s linear infinite;
+}
+.ds-marquee:hover .ds-marquee-track,
+.ds-marquee:focus-within .ds-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes ds-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Scroll reveal (see src/hooks/useScrollReveal.ts). Only active once JS adds .ds-motion. */
+.ds-motion .ds-reveal:not(.is-in) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.ds-motion .ds-reveal {
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: calc(var(--ds-i, 0) * 70ms);
+}
+
+/* Hero entrance on first paint: text rises in, the photo settles from a slight zoom.
+   The photo never fades (it is the LCP element). */
+@keyframes ds-rise {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
+}
+@keyframes ds-settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+.ds-rise {
+  animation: ds-rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--ds-i, 0) * 90ms);
+}
+.ds-settle {
+  animation: ds-settle 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
 
+/* Header menu and mobile panel */
+@keyframes ds-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+@keyframes ds-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ds-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+.ds-pop {
+  animation: ds-pop 0.18s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  transform-origin: top left;
+}
+.ds-fade {
+  animation: ds-fade 0.25s ease both;
+}
+.ds-slide-in {
+  animation: ds-slide-in 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* How it works: steps light up as the dotted line reaches them (StepsJourney.tsx) */
+.ds-step-draw {
+  /* Long ease so the line glides behind the scroll instead of snapping to it */
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.ds-step-node,
+.ds-step-num,
+.ds-step-card {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* The line eases in behind the scroll, so a step lights a beat later, as the line arrives */
+.ds-step[data-active] .ds-step-node,
+.ds-step[data-active] .ds-step-num,
+.ds-step[data-active] .ds-step-card {
+  transition-delay: 0.45s;
+}
+.ds-step[data-active] .ds-step-node {
+  background-color: #14284b;
+  border-color: #14284b;
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 6px hsl(218 58% 19% / 0.1);
+}
+.ds-step[data-active] .ds-step-num {
+  color: hsl(218 17% 35% / 0.75);
+}
+.ds-step[data-active] .ds-step-card {
+  border-color: hsl(218 58% 19% / 0.3);
+  box-shadow: 0 18px 36px -26px rgba(11, 24, 48, 0.45);
+}
+
+/* Warehouse story (OpsFlow.tsx): blinking live dot, caption entry, current-step ping */
+@keyframes ds-rec {
+  50% {
+    opacity: 0.25;
+  }
+}
+.ds-rec {
+  animation: ds-rec 1.2s steps(1) infinite;
+}
+@keyframes ds-log-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.ds-log-in {
+  animation: ds-log-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes ds-step-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.ds-step-ping {
+  animation: ds-step-ping 1.4s ease-out infinite;
+}
+
+/* Cards lift on hover */
+.ds-lift {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+@media (hover: hover) {
+  .ds-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -24px rgba(11, 24, 48, 0.45);
+    border-color: hsl(218 58% 19% / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ds-rise,
+  .ds-settle,
+  .ds-rec,
+  .ds-log-in,
+  .ds-step-ping,
+  .ds-pop,
+  .ds-fade,
+  .ds-slide-in {
+    animation: none;
+  }
+  .ds-lift:hover {
+    transform: none;
+  }
+  .ds-step-draw,
+  .ds-step-node,
+  .ds-step-num,
+  .ds-step-card {
+    transition: none;
+  }
+  .ds-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ds-marquee-track {
+    animation: none;
+    padding-inline: 1rem;
+  }
+  .ds-marquee-track > ul[aria-hidden="true"] {
+    display: none;
   }
 }
