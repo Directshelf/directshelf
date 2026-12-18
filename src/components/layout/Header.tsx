@@ -89,6 +89,17 @@ const groups: Group[] = [
           { href: "/value-added/returns", label: "Returns processing", icon: RotateCcw },
         ],
       },
+      {
+        // Brought back from the old site (Venky, 2026-12-18)
+        heading: "Office spaces",
+        href: "/office-spaces",
+        items: [
+          { href: "/office-spaces#managed-offices", label: "Managed offices and coworking", icon: Building },
+          { href: "/office-spaces#enterprise-setup", label: "Enterprise and GCC setup", icon: Briefcase },
+          { href: "/office-spaces#lease-negotiation", label: "Lease negotiation", icon: FileCheck2 },
+          { href: "/office-spaces#relocation", label: "Employee relocation", icon: Users },
+        ],
+      },
     ],
   },
   {
@@ -182,8 +193,11 @@ const Panel = ({ group, close }: { group: Group; close: () => void }) => {
       </ul>
     );
   }
+  // Four columns in one row are wider than the space left of the nav's right edge on common laptop
+  // widths (1024-1440px), so they sit two by two (2026-12-18)
+  const wide = group.columns.length > 3;
   return (
-    <div className="flex gap-2 p-4">
+    <div className={cn("p-4", wide ? "grid grid-cols-2 gap-x-2 gap-y-4" : "flex gap-2")}>
       {group.columns.map((col) => (
         <div key={col.heading} className="w-56">
           <a
