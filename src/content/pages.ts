@@ -18,13 +18,11 @@ export type Block = { title: string; body: string };
 export type LinkCard = Block & { href: string };
 export type Faq = { q: string; a: string };
 
-export type DiagramIcon =
-  | "badge" | "boxes" | "briefcase" | "building" | "check" | "report" | "gift" | "handshake" | "layers" | "expand"
-  | "monitor" | "package" | "packed" | "refresh" | "scan" | "bag" | "store" | "tag" | "truck" | "undo" | "users"
-  | "video" | "warehouse";
-export type DiagramNode = { icon: DiagramIcon; kicker: string; title: string; chips?: string[]; highlight?: boolean };
-/** Hero infographic. Every label must be a fact already stated on that page. */
-export type Diagram = { title: string; layout: "flow" | "list"; nodes: DiagramNode[] };
+/** The picture in a page's hero: one per page, drawn in components/service/Art.tsx */
+export type ArtKey =
+  | "network" | "shared" | "dedicated" | "managed" | "onDemand"
+  | "fulfilment" | "webstore" | "marketplace" | "b2b"
+  | "valueAdded" | "conveyor" | "returns" | "wms" | "office";
 
 export type ServicePage = {
   path: string;
@@ -37,8 +35,8 @@ export type ServicePage = {
   eyebrow: string;
   h1: string;
   lede: string;
-  /** opsflow = the control-centre animation; video = the 1-minute explainer; diagram = the page infographic */
-  visual: "opsflow" | "video" | { diagram: Diagram };
+  /** opsflow = the control-centre animation; video = the 1-minute explainer; art = the page's own picture */
+  visual: "opsflow" | "video" | { art: ArtKey };
   /** Hide the warehouse proof strip (cities, sq ft) under the hero, for pages it does not describe */
   hideProof?: boolean;
   whatTitle: string;
@@ -103,7 +101,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Multi-city warehousing",
     h1: "Warehouse space in 7 cities, on the terms your brand needs.",
     lede: "Four ways to store and ship with DirectShelf. Start in shared space, take an area of your own, or hand us the whole operation. Every model runs on the same team, WMS and control centre.",
-    visual: {"diagram": {"title": "Four models, one team", "layout": "list", "nodes": [{"icon": "boxes", "kicker": "Shared", "title": "Racks alongside other brands", "chips": ["Priced on your SKUs"]}, {"icon": "building", "kicker": "Dedicated", "title": "An area only for your stock", "chips": ["Term agreed per space"]}, {"icon": "users", "kicker": "Managed", "title": "We run the whole operation", "chips": ["No long-term contract"]}, {"icon": "expand", "kicker": "On-demand", "title": "Extra space for launches and peaks", "chips": ["Scale up and down"]}, {"icon": "monitor", "kicker": "Every model", "title": "Same team, WMS and control centre", "chips": ["7 cities"], "highlight": true}]}},
+    visual: { art: "network" },
     whatTitle: "One network, four ways to use it.",
     what: [
       `DirectShelf runs 5L+ sq ft of warehouse space across ${cityList}. Your stock ships from one shared pool to your webstore, marketplace and B2B orders.`,
@@ -174,7 +172,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Shared warehousing",
     h1: "Shared space, priced on your SKUs, not a flat rate card.",
     lede: "Use DirectShelf's warehouses, team and tech alongside other brands, and pay for what your range needs. The cost-conscious way to test a new market or carry a seasonal spike.",
-    visual: {"diagram": {"title": "What sets your quote", "layout": "flow", "nodes": [{"icon": "package", "kicker": "Input 1", "title": "The type of item you sell"}, {"icon": "layers", "kicker": "Input 2", "title": "The scale of your orders"}, {"icon": "tag", "kicker": "Input 3", "title": "The number of SKUs you carry"}, {"icon": "badge", "kicker": "Your quote", "title": "Priced for your range", "chips": ["No flat rate card"], "highlight": true}]}},
+    visual: { art: "shared" },
     whatTitle: "What shared warehousing means at DirectShelf.",
     what: [
       "Your inventory sits in a DirectShelf warehouse that serves several brands. You get the same racks, trained pickers and packers, WMS and control centre as every other client, without paying for a floor of your own.",
@@ -230,7 +228,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Dedicated space",
     h1: "An area of the warehouse that holds only your stock.",
     lede: "Dedicated space gives your inventory its own section of a DirectShelf warehouse, run by our team on our tech. Full control and faster dispatch, without building a warehouse yourself.",
-    visual: {"diagram": {"title": "Getting your own space", "layout": "flow", "nodes": [{"icon": "handshake", "kicker": "Step 1", "title": "Tell us what you need", "chips": ["Type of space", "Your products"]}, {"icon": "check", "kicker": "Step 2", "title": "Agree the term", "chips": ["No lock-in fixed in advance"]}, {"icon": "building", "kicker": "Step 3", "title": "Move your stock in", "chips": ["Only your inventory"]}, {"icon": "monitor", "kicker": "Step 4", "title": "Run and watch", "chips": ["Our team", "Our WMS", "Control centre"], "highlight": true}]}},
+    visual: { art: "dedicated" },
     whatTitle: "What dedicated space means at DirectShelf.",
     what: [
       "Your inventory gets an exclusive warehouse area that no other brand shares. That is what gives you full control over your stock and faster dispatch.",
@@ -285,7 +283,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Managed warehousing",
     h1: "Hand us the warehouse. Keep your focus on the brand.",
     lede: "With managed warehousing, DirectShelf runs it all: receiving, storage, picking, packing, dispatch and returns, on our WMS and under our control centre.",
-    visual: {"diagram": {"title": "Who does what", "layout": "flow", "nodes": [{"icon": "package", "kicker": "You send", "title": "Your inventory"}, {"icon": "warehouse", "kicker": "We run", "title": "Receiving and storage", "chips": ["Inward recorded"]}, {"icon": "scan", "kicker": "We run", "title": "Picking and packing", "chips": ["Barcode scan", "On video"]}, {"icon": "truck", "kicker": "We run", "title": "Dispatch and returns", "chips": ["Tracked"]}, {"icon": "monitor", "kicker": "You see", "title": "One dashboard", "chips": ["D2C stock", "B2B stock"], "highlight": true}]}},
+    visual: { art: "managed" },
     whatTitle: "What managed warehousing means at DirectShelf.",
     what: [
       "Managed is for brands that do not want to run warehouse operations at all. Our team handles every step from inbound to dispatch, and your D2C and B2B stock and orders show in a single view.",
@@ -332,7 +330,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "On-demand space",
     h1: "Space when the orders come. Less when they don't.",
     lede: "On-demand warehousing lets you scale up and down without long-term contracts. Use it for a launch, a festive peak or a new market, on the same team and tech as every DirectShelf client.",
-    visual: {"diagram": {"title": "Space that follows your orders", "layout": "flow", "nodes": [{"icon": "check", "kicker": "Plan", "title": "Tell us what is coming", "chips": ["Launch", "Festive peak", "New market"]}, {"icon": "expand", "kicker": "Peak", "title": "Extra capacity when orders rise"}, {"icon": "video", "kicker": "Same standards", "title": "Scan, pack on video, live monitoring"}, {"icon": "refresh", "kicker": "After", "title": "Scale back down", "chips": ["No long-term contract"], "highlight": true}]}},
+    visual: { art: "onDemand" },
     whatTitle: "What on-demand space means at DirectShelf.",
     what: [
       "Demand is uneven for most brands: a launch, a sale, a festive month. On-demand space follows that curve, so you are not locked into a size you need only a few weeks a year.",
@@ -383,7 +381,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Complete fulfilment",
     h1: "Webstore, marketplace and B2B orders, shipped from one stock pool.",
     lede: "DirectShelf picks, packs and dispatches orders from your Shopify store, from marketplaces such as Amazon, Flipkart, Myntra and Nykaa, and for your retail and distributor accounts. One team handles all of it, and every channel shows in one view.",
-    visual: {"diagram": {"title": "From your channels to your customer", "layout": "flow", "nodes": [{"icon": "bag", "kicker": "Your channels", "title": "Orders from every channel", "chips": ["Shopify", "Webstore", "Amazon", "Flipkart", "Myntra", "Nykaa", "B2B"]}, {"icon": "layers", "kicker": "Order management", "title": "DirectShelf WMS", "chips": ["Or your own WMS", "One stock pool"], "highlight": true}, {"icon": "scan", "kicker": "Warehouse", "title": "Scanned, picked, packed on video", "chips": ["7 cities"]}, {"icon": "truck", "kicker": "Shipping", "title": "Our courier network", "chips": ["Marketplace logistics", "Tracked"]}]}},
+    visual: { art: "fulfilment" },
     whatTitle: "Three channels, one operation.",
     what: [
       "Most brands sell in three places at once: their own webstore, marketplaces, and B2B accounts such as retailers and distributors. Run separately, that means three stock counts and three sets of mistakes to chase.",
@@ -455,7 +453,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Shopify and webstores",
     h1: "Your webstore takes the order. We take it from there.",
     lede: "Orders from your Shopify store or webstore sync to DirectShelf automatically. We pick, pack and ship branded parcels, on video, and track every one to your customer.",
-    visual: {"diagram": {"title": "One webstore order", "layout": "flow", "nodes": [{"icon": "store", "kicker": "Your store", "title": "A customer orders", "chips": ["Shopify", "Your webstore"]}, {"icon": "layers", "kicker": "Sync", "title": "The order reaches our WMS", "chips": ["No retyping"]}, {"icon": "video", "kicker": "Warehouse", "title": "Picked by scan, packed on video", "chips": ["Your packaging", "Your guidelines"]}, {"icon": "truck", "kicker": "Delivery", "title": "Shipped through our courier network", "chips": ["Tracked to your customer"], "highlight": true}]}},
+    visual: { art: "webstore" },
     whatTitle: "What webstore fulfilment means at DirectShelf.",
     what: [
       "Your own store is where your brand experience lives, so the parcel has to match it. We pack and quality-check every order to your brand guidelines and ship it as a branded parcel, with the packing video-recorded.",
@@ -509,7 +507,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Marketplaces",
     h1: "Sell on every marketplace from one shelf of stock.",
     lede: "Amazon, Flipkart, Myntra, Nykaa and more, fulfilled from the same stock pool as your webstore and B2B orders, for brands in any category.",
-    visual: {"diagram": {"title": "Every marketplace, one shelf", "layout": "flow", "nodes": [{"icon": "bag", "kicker": "Marketplaces", "title": "Orders from each account", "chips": ["Amazon", "Flipkart", "Myntra", "Nykaa"]}, {"icon": "boxes", "kicker": "One stock pool", "title": "Shared with your webstore and B2B", "chips": ["No overselling"], "highlight": true}, {"icon": "video", "kicker": "Warehouse", "title": "Scanned, picked, packed on video", "chips": ["Footage 45+ days"]}, {"icon": "truck", "kicker": "Dispatch", "title": "Marketplace logistics or our couriers", "chips": ["Tracked"]}]}},
+    visual: { art: "marketplace" },
     whatTitle: "What marketplace fulfilment means at DirectShelf.",
     what: [
       "Marketplaces bring volume, and they are hard on mistakes. A wrong or missing item costs you a return, a rating and sometimes a claim. Barcode-scanned picking and video-recorded packing are how we keep those down, and how a claim gets checked.",
@@ -569,7 +567,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "B2B orders",
     h1: "Bulk orders for retail, from the same stock as your D2C.",
     lede: "DirectShelf ships B2B orders for retailers, distributors and modern trade, with bulk and appointment deliveries. They come out of the same stock pool as your webstore and marketplace orders.",
-    visual: {"diagram": {"title": "A bulk order, start to slot", "layout": "flow", "nodes": [{"icon": "briefcase", "kicker": "Your buyers", "title": "A B2B order arrives", "chips": ["Retailers", "Distributors", "Modern trade"]}, {"icon": "boxes", "kicker": "Same stock", "title": "From the pool your D2C uses", "chips": ["One inventory view"], "highlight": true}, {"icon": "scan", "kicker": "Warehouse", "title": "Picked and packed in bulk", "chips": ["Barcode scan", "On video"]}, {"icon": "truck", "kicker": "Delivery", "title": "Delivered to the slot", "chips": ["Bulk", "Appointment"]}]}},
+    visual: { art: "b2b" },
     whatTitle: "What B2B fulfilment means at DirectShelf.",
     what: [
       "B2B orders are a different job from D2C parcels: larger quantities, and deliveries booked into a store's or distributor's receiving slot.",
@@ -688,7 +686,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Value-added services",
     h1: "The work around the order, done where your stock already sits.",
     lede: "Packing in your own packaging, returns graded and reported, and kitting and labelling on request, handled by the same DirectShelf team that picks and packs your orders, in the same warehouse.",
-    visual: {"diagram": {"title": "Around every order", "layout": "list", "nodes": [{"icon": "packed", "kicker": "Standard", "title": "Pick, pack and ship", "chips": ["Scan", "Video", "Tracking"]}, {"icon": "gift", "kicker": "Standard", "title": "Packing in your own material", "chips": ["Your brand guidelines"]}, {"icon": "undo", "kicker": "Standard", "title": "Returns graded and reported"}, {"icon": "layers", "kicker": "On request", "title": "Kitting", "chips": ["Part of your pricing model"]}, {"icon": "tag", "kicker": "On request", "title": "Labelling", "chips": ["Part of your pricing model"]}]}},
+    visual: { art: "valueAdded" },
     whatTitle: "Why it happens in one place.",
     what: [
       "Sending stock to a second vendor for packing or returns adds a trip, a handover and one more place for things to go missing. At DirectShelf this work happens in the warehouse that already holds your inventory.",
@@ -759,7 +757,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Pick, pack and ship",
     h1: "Scanned when picked. Filmed when packed. Tracked once shipped.",
     lede: "Every order passes the same three checks: a barcode scan against the order at picking, a video recording at packing, and tracking after dispatch.",
-    visual: {"diagram": {"title": "Three checks on every order", "layout": "flow", "nodes": [{"icon": "bag", "kicker": "Start", "title": "An order arrives", "chips": ["Shopify", "Marketplaces", "B2B"]}, {"icon": "scan", "kicker": "Check 1", "title": "Scanned against the order at picking", "chips": ["Barcode"]}, {"icon": "video", "kicker": "Check 2", "title": "Recorded on video at packing", "chips": ["VMS", "45+ days"], "highlight": true}, {"icon": "truck", "kicker": "Check 3", "title": "Tracked after dispatch", "chips": ["To your customer"]}]}},
+    visual: { art: "conveyor" },
     whatTitle: "Three checks on every order.",
     what: [
       "Fulfilment goes wrong in two familiar ways: the wrong item gets picked, or nobody can prove what went in the box. We close both. Pickers scan each item against the order, and every order is packed on video and quality-checked to your brand guidelines before it ships.",
@@ -804,7 +802,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Returns processing",
     h1: "Every return graded, restocked and reported back to you.",
     lede: "Returns come back for different reasons: a faulty item, or a customer who wanted a change. We receive each one, grade it as per the agreed guidelines, restock it accordingly and send you a returns report.",
-    visual: {"diagram": {"title": "What happens to a return", "layout": "flow", "nodes": [{"icon": "undo", "kicker": "Received", "title": "Logged when it comes back", "chips": ["Faulty", "Customer change"]}, {"icon": "check", "kicker": "Checked", "title": "Inspected item by item"}, {"icon": "badge", "kicker": "Graded", "title": "As per the agreed guidelines"}, {"icon": "boxes", "kicker": "Restocked", "title": "Back on the shelf by grade"}, {"icon": "report", "kicker": "Reported", "title": "A returns report to your brand", "highlight": true}]}},
+    visual: { art: "returns" },
     whatTitle: "What happens to a return at DirectShelf.",
     what: [
       "A return is stock you have already paid to make and ship. Left unchecked in a corner, it is lost twice. At DirectShelf every return is received and logged, then graded as per the guidelines agreed with your brand.",
@@ -852,7 +850,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "DirectShelf WMS",
     h1: "Our own WMS, or yours. Your operation keeps running either way.",
     lede: "DirectShelf runs an in-house warehouse management system. If you already use a third-party one, we work with it, without disrupting what it does for you today.",
-    visual: {"diagram": {"title": "Where the WMS sits", "layout": "flow", "nodes": [{"icon": "bag", "kicker": "Your channels", "title": "Orders from every channel", "chips": ["Shopify", "Webstore", "Amazon", "Flipkart", "Myntra", "Nykaa", "B2B"]}, {"icon": "layers", "kicker": "Order management", "title": "DirectShelf WMS, or yours", "chips": ["No forced switch", "Inward, ageing, batch"], "highlight": true}, {"icon": "scan", "kicker": "Warehouse floor", "title": "Barcode-scanned picking"}, {"icon": "truck", "kicker": "Out the door", "title": "Packed on video and dispatched", "chips": ["Tracked"]}]}},
+    visual: { art: "wms" },
     whatTitle: "What the WMS does for your stock.",
     what: [
       "Every unit that enters a DirectShelf warehouse is recorded in the WMS: inward, ageing, batch and live stock level. Orders from Shopify, marketplaces and B2B channels sync in automatically, and pickers work from barcode scans.",
@@ -984,19 +982,7 @@ export const servicePages: ServicePage[] = [
     hideProof: true,
     h1: "Office space for teams that are growing, found and set up for you.",
     lede: "Beyond warehousing, DirectShelf helps startups, enterprises and Global Capability Centres with office setup: finding the right space, negotiating the lease, getting it ready and moving your people in, across multiple cities.",
-    visual: {
-      diagram: {
-        title: "From requirement to move-in",
-        layout: "flow",
-        nodes: [
-          { icon: "check", kicker: "Step 1", title: "Your requirement", chips: ["Team size", "Growth plan"] },
-          { icon: "building", kicker: "Step 2", title: "Space sourced", chips: ["Office parks", "Managed offices", "Coworking"] },
-          { icon: "handshake", kicker: "Step 3", title: "Lease negotiated", chips: ["Structuring", "Renewals", "Lock-in"] },
-          { icon: "briefcase", kicker: "Step 4", title: "Office set up", chips: ["Vendors", "Facilities", "Readiness"] },
-          { icon: "users", kicker: "Step 5", title: "Your team moves in", chips: ["Relocation support"], highlight: true },
-        ],
-      },
-    },
+    visual: { art: "office" },
     whatTitle: "What office setup means at DirectShelf.",
     what: [
       "Growing teams need offices before they have time to look for them. We take the office journey off your plate: we work out what space you need, source it, negotiate the lease, coordinate the setup and help your employees move in.",

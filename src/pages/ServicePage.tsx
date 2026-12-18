@@ -4,7 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Contact from "@/components/home/Contact";
 import OpsFlow from "@/components/home/OpsFlow";
-import Diagram from "@/components/service/Diagram";
+import Art from "@/components/service/Art";
 import { Card, Section } from "@/components/home/Section";
 import { company, proof, steps as deckSteps, testimonials } from "@/content/site";
 import { included, pageByPath, type LinkCard, type ServicePage as Page } from "@/content/pages";
@@ -104,7 +104,7 @@ const Hero = ({ page }: { page: Page }) => (
             <source src={deckSteps.video.src} type="video/mp4" />
           </video>
         ) : (
-          <Diagram data={page.visual.diagram} />
+          <Art name={page.visual.art} />
         )}
         {!page.hideProof && (
         <figcaption className="grid grid-cols-3 gap-4 border-t border-white/10 p-5">

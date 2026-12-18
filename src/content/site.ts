@@ -49,14 +49,15 @@ export const company = {
 };
 
 /*
- * Licences and certifications in the footer (Venky, 2026-12-11, after Prozo's footer: SOC 2 Type II, DPDP).
- * Only documents we hold go here. Add one only with its certificate in hand: never a guessed number or badge.
- * TO_CONFIRM with Santosh: CIN, Udyam/MSME, FSSAI (food clients), drug licence (pharma), ISO, any warehouse licence.
+ * Certifications (Venky, 2026-12-18): the GST and company-registration strip is off the public pages
+ * (GSTIN stays only in the legal pages, where the entity must be identified). Venky wants a
+ * "Data Security & Compliance" badge row like Prozo's (ISO 27001, ISO 9001, GDPR, SOC 1, SOC 2).
+ * DirectShelf's own certifications are NOT KNOWN. Add one here only with its certificate in hand:
+ * never a guessed badge. name = the standard ("ISO 9001"), kind = the word on the seal ("Certified"),
+ * body = one plain line. The homepage shows the row only when this list is not empty.
  */
-export const credentials = [
-  { label: "GST registered", value: `GSTIN ${company.gstin}` },
-  { label: "Registered company", value: `${company.legalName}, Karnataka` },
-];
+export type Certification = { name: string; kind: string; body: string };
+export const certifications: Certification[] = [];
 
 // Old site hero (Santosh, 2026-12-11): the line above the headline, the line under it, the badge and the two cards
 export const heroOld = {

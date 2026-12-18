@@ -26,7 +26,7 @@ const organization = {
   "@id": `${SITE_URL}/#organization`,
   name: company.name,
   legalName: company.legalName,
-  ...(company.gstin && { taxID: company.gstin }),
+  // No taxID here: Venky (2026-12-18) wants the GST number off the homepage. It stays in the legal pages only.
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/icon-512.png`,
   image: OG_IMAGE,
