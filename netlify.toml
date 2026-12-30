@@ -20,19 +20,7 @@
 # (Netlify UI: Site configuration > Build & deploy > Branches and deploy contexts
 #  -> Production branch: main; Branch deploys: develop; Deploy previews: any pull request.)
 
-# /office-setup was the old site's office page (May 2026). Its content is back at /office-spaces
-# (2026-12-18); the 301 keeps old links and Google results landing on it.
-[[redirects]]
-  from = "/office-setup"
-  to = "/office-spaces"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/office-setup/*"
-  to = "/office-spaces"
-  status = 301
-  force = true
+# Redirects live in public/_redirects (Netlify reads that file before this one).
 
 # Security headers on every response.
 [[headers]]
