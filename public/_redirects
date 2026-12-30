@@ -1,1 +1,6 @@
+# Netlify reads this file before netlify.toml, and the first match wins, so these stay above the catch-all.
+/office-setup    /office-spaces  301!
+/office-setup/*  /office-spaces  301!
+
+# Any path with no built page falls back to the app (existing files are always served first).
 /* /index.html 200

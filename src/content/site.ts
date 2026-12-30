@@ -49,14 +49,15 @@ export const company = {
 };
 
 /*
- * Licences and certifications in the footer (Venky, 2026-12-11, after Prozo's footer: SOC 2 Type II, DPDP).
- * Only documents we hold go here. Add one only with its certificate in hand: never a guessed number or badge.
- * TO_CONFIRM with Santosh: CIN, Udyam/MSME, FSSAI (food clients), drug licence (pharma), ISO, any warehouse licence.
+ * Certifications (Venky, 2026-12-18): the GST and company-registration strip is off the public pages
+ * (GSTIN stays only in the legal pages, where the entity must be identified). Venky wants a
+ * "Data Security & Compliance" badge row like Prozo's (ISO 27001, ISO 9001, GDPR, SOC 1, SOC 2).
+ * DirectShelf's own certifications are NOT KNOWN. Add one here only with its certificate in hand:
+ * never a guessed badge. name = the standard ("ISO 9001"), kind = the word on the seal ("Certified"),
+ * body = one plain line. The homepage shows the row only when this list is not empty.
  */
-export const credentials = [
-  { label: "GST registered", value: `GSTIN ${company.gstin}` },
-  { label: "Registered company", value: `${company.legalName}, Karnataka` },
-];
+export type Certification = { name: string; kind: string; body: string };
+export const certifications: Certification[] = [];
 
 // Old site hero (Santosh, 2026-12-11): the line above the headline, the line under it, the badge and the two cards
 export const heroOld = {
@@ -135,15 +136,16 @@ export const proof = [
 export const cities = ["Bangalore", "Mumbai", "Chennai", "Ahmedabad", "Hyderabad", "Tirupati", "Kolkata"];
 
 // Slide 8
+// Order: lead with broad D2C categories, beauty is one of many (Venky, 2026-12-18)
 export const industries = [
-  "Cosmetics",
   "Fashion",
-  "Footwear",
   "FMCG",
-  "Home & Living",
-  "Beauty & Care",
   "Electronics",
+  "Home & Living",
+  "Footwear",
   "Health & Wellness",
+  "Beauty & Care",
+  "Cosmetics",
 ];
 
 // Slide 10
@@ -249,16 +251,6 @@ export const testimonials = [
     logo: "/logos/testimonials/Renee Cosmetic.png",
   },
   {
-    metric: "Premium partner",
-    quote:
-      "DirectShelf has brought a level of precision and consistency to our operations that truly reflects the premium experience we promise our customers. From inventory accuracy to fast, error-free order processing, their team ensures every shipment meets our quality standards. They've become an integral part of our supply chain.",
-    brand: "Kimirica",
-    category: "Luxury Lifestyle",
-    person: "Hardik Gupta",
-    role: "Supply Chain Operations Manager",
-    logo: "/logos/testimonials/Kimirica.jpeg",
-  },
-  {
     metric: "20% faster fulfilment",
     quote:
       "Sustainability is at the core of what we do, and DirectShelf aligns well with our philosophy. Their organized warehousing, minimal wastage approach, and reliable fulfillment have made a noticeable difference. We now spend less time worrying about operations and more time building our brand.",
@@ -267,16 +259,6 @@ export const testimonials = [
     person: "Karan Modi",
     role: "Operations Manager",
     logo: "/logos/testimonials/ecoright_logo.jpeg",
-  },
-  {
-    metric: "Exceeded customer expectations",
-    quote:
-      "Partnering with DirectShelf has completely transformed our fulfillment operations. As a beauty and cosmetics brand, customer experience is everything for us, and their efficient warehouse management and faster last-mile deliveries have helped us exceed customer expectations consistently. We've seen quicker turnaround times, fewer delivery issues, and significant operational cost savings since moving to DirectShelf. Their professionalism, reliability, and tech-driven approach make them a valuable logistics partner for our growing business.",
-    brand: "Asa Beauty",
-    category: "Beauty & Cosmetics",
-    person: "Anudeep Chappa",
-    role: "Chief Operating Officer",
-    logo: "/logos/testimonials/Asa Beauty.jpeg",
   },
   {
     metric: "Fresh & on-time delivery",
@@ -289,6 +271,16 @@ export const testimonials = [
     logo: "/logos/testimonials/Bru&Bliss.svg",
   },
   {
+    metric: "Premium partner",
+    quote:
+      "DirectShelf has brought a level of precision and consistency to our operations that truly reflects the premium experience we promise our customers. From inventory accuracy to fast, error-free order processing, their team ensures every shipment meets our quality standards. They've become an integral part of our supply chain.",
+    brand: "Kimirica",
+    category: "Luxury Lifestyle",
+    person: "Hardik Gupta",
+    role: "Supply Chain Operations Manager",
+    logo: "/logos/testimonials/Kimirica.jpeg",
+  },
+  {
     metric: "Reduced delivery timelines",
     quote:
       "DirectShelf has been a game-changer for our corporate gifting operations. Timely deliveries and seamless order management are critical in our business, especially during festive and bulk corporate campaigns. Their efficient warehouse solutions and dependable last-mile delivery network have helped us enhance customer experience, reduce delivery timelines, and optimize operational costs significantly. With DirectShelf managing our logistics, we are able to focus more on creating memorable gifting experiences for our clients with complete peace of mind.",
@@ -297,6 +289,16 @@ export const testimonials = [
     person: "Srikanth Kokalla",
     role: "CEO",
     logo: "/logos/testimonials/Happywrap.jpeg",
+  },
+  {
+    metric: "Exceeded customer expectations",
+    quote:
+      "Partnering with DirectShelf has completely transformed our fulfillment operations. As a beauty and cosmetics brand, customer experience is everything for us, and their efficient warehouse management and faster last-mile deliveries have helped us exceed customer expectations consistently. We've seen quicker turnaround times, fewer delivery issues, and significant operational cost savings since moving to DirectShelf. Their professionalism, reliability, and tech-driven approach make them a valuable logistics partner for our growing business.",
+    brand: "Asa Beauty",
+    category: "Beauty & Cosmetics",
+    person: "Anudeep Chappa",
+    role: "Chief Operating Officer",
+    logo: "/logos/testimonials/Asa Beauty.jpeg",
   },
 ];
 

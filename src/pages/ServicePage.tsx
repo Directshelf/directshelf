@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Contact from "@/components/home/Contact";
 import OpsFlow from "@/components/home/OpsFlow";
+import Art from "@/components/service/Art";
 import { Card, Section } from "@/components/home/Section";
 import { company, proof, steps as deckSteps, testimonials } from "@/content/site";
 import { included, pageByPath, type LinkCard, type ServicePage as Page } from "@/content/pages";
@@ -103,15 +104,9 @@ const Hero = ({ page }: { page: Page }) => (
             <source src={deckSteps.video.src} type="video/mp4" />
           </video>
         ) : (
-          <img
-            src={page.visual.src}
-            width={page.visual.width}
-            height={page.visual.height}
-            alt=""
-            fetchPriority="high"
-            className="aspect-[4/3] w-full object-cover lg:aspect-[1/1]"
-          />
+          <Art name={page.visual.art} />
         )}
+        {!page.hideProof && (
         <figcaption className="grid grid-cols-3 gap-4 border-t border-white/10 p-5">
           {proof.map((p) => (
             <div key={p.label}>
@@ -120,6 +115,7 @@ const Hero = ({ page }: { page: Page }) => (
             </div>
           ))}
         </figcaption>
+        )}
       </figure>
     </div>
   </section>

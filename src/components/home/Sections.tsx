@@ -34,6 +34,7 @@ import {
   scaleStats,
   cities,
   clients,
+  certifications,
   faqs,
   industries,
   models,
@@ -404,3 +405,52 @@ export const Faq = () => (
     </div>
   </Section>
 );
+
+/*
+ * Certification row (Venky, 2026-12-18), placed like Prozo's "Data Security & Compliance": after the FAQ,
+ * before the contact form. Seals are drawn in code in our colours, so they match each other.
+ * Renders nothing until site.ts lists a certificate we hold.
+ */
+const Seal = ({ name, kind }: { name: string; kind: string }) => {
+  const [first, ...rest] = name.split(" ");
+  const second = rest.join(" ");
+  return (
+    <svg viewBox="0 0 120 120" aria-hidden="true" className="mx-auto h-32 w-32">
+      {/* Scalloped edge */}
+      {Array.from({ length: 24 }, (_, i) => {
+        const a = (i / 24) * Math.PI * 2;
+        return <circle key={i} cx={60 + Math.cos(a) * 52} cy={60 + Math.sin(a) * 52} r="7" fill="#14284B" />;
+      })}
+      <circle cx="60" cy="60" r="52" fill="#14284B" />
+      <circle cx="60" cy="60" r="44" fill="#fff" />
+      <circle cx="60" cy="60" r="40" fill="none" stroke="#14284B" strokeWidth="1" strokeDasharray="2 3" />
+      {second && (
+        <text x="60" y="48" textAnchor="middle" fontSize="13" fontWeight="700" fill="#4A5670">
+          {first}
+        </text>
+      )}
+      <text x="60" y={second ? 68 : 62} textAnchor="middle" fontSize={(second || first).length > 5 ? 15 : 20} fontWeight="800" fill="#14284B">
+        {second || first}
+      </text>
+      <rect x="24" y="77" width="72" height="15" rx="3" fill="#E8621A" />
+      <text x="60" y="87.5" textAnchor="middle" fontSize="8" fontWeight="700" letterSpacing="0.1em" fill="#0B1830" fontFamily="'IBM Plex Mono', monospace">
+        {kind.toUpperCase()}
+      </text>
+    </svg>
+  );
+};
+
+export const Certifications = () =>
+  certifications.length === 0 ? null : (
+    <Section id="compliance" label="Compliance" title="Data security and compliance" tone="light">
+      <ul data-reveal="stagger" className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
+        {certifications.map((c) => (
+          <li key={c.name} className="text-center">
+            <Seal name={c.name} kind={c.kind} />
+            <h3 className="mt-4 text-lg font-bold leading-7 text-ds-navy">{c.name}</h3>
+            <p className="mx-auto mt-1 max-w-[220px] text-sm leading-6 text-ds-slate">{c.body}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );

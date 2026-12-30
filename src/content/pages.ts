@@ -7,7 +7,8 @@
  *   - dedicated space has no lock-in fixed before the type of space is discussed
  *   - the WMS is in-house; DirectShelf also works with a brand's third-party WMS without disrupting its functions
  *   - control-centre footage is backed up for more than 45 days, with ample storage
- *   - DirectShelf specialises in beauty brands
+ *   - (2026-12-12 Santosh said beauty is the specialism; Venky 2026-12-18: position for any D2C brand instead.
+ *     Beauty clients stay as proof, never as the specialism.)
  * NOT KNOWN, so never written here: minimum term for on-demand space, which cities offer each model, whether
  * clients get a WMS login, whether clients get a copy of a packing video in a dispute, expiry (FEFO) rules.
  */
@@ -16,6 +17,12 @@ import { cities, steps as deckSteps } from "./site";
 export type Block = { title: string; body: string };
 export type LinkCard = Block & { href: string };
 export type Faq = { q: string; a: string };
+
+/** The picture in a page's hero: one per page, drawn in components/service/Art.tsx */
+export type ArtKey =
+  | "network" | "shared" | "dedicated" | "managed" | "onDemand"
+  | "fulfilment" | "webstore" | "marketplace" | "b2b"
+  | "valueAdded" | "conveyor" | "returns" | "wms" | "office";
 
 export type ServicePage = {
   path: string;
@@ -28,8 +35,10 @@ export type ServicePage = {
   eyebrow: string;
   h1: string;
   lede: string;
-  /** opsflow = the control-centre animation; video = the 1-minute explainer */
-  visual: "opsflow" | "video" | { src: string; width: number; height: number };
+  /** opsflow = the control-centre animation; video = the 1-minute explainer; art = the page's own picture */
+  visual: "opsflow" | "video" | { art: ArtKey };
+  /** Hide the warehouse proof strip (cities, sq ft) under the hero, for pages it does not describe */
+  hideProof?: boolean;
   whatTitle: string;
   what: string[];
   fit?: string[];
@@ -48,12 +57,6 @@ export type ServicePage = {
   faqs: Faq[];
   related: string[];
   cta: Block;
-};
-
-const img = {
-  aisle: { src: "/images/warehouse-aisle.webp", width: 936, height: 955 },
-  packing: { src: "/images/packing-station.webp", width: 519, height: 681 },
-  centre: { src: "/images/control-centre.webp", width: 731, height: 470 },
 };
 
 const cityList = cities.join(", ");
@@ -98,7 +101,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Multi-city warehousing",
     h1: "Warehouse space in 7 cities, on the terms your brand needs.",
     lede: "Four ways to store and ship with DirectShelf. Start in shared space, take an area of your own, or hand us the whole operation. Every model runs on the same team, WMS and control centre.",
-    visual: img.aisle,
+    visual: { art: "network" },
     whatTitle: "One network, four ways to use it.",
     what: [
       `DirectShelf runs 5L+ sq ft of warehouse space across ${cityList}. Your stock ships from one shared pool to your webstore, marketplace and B2B orders.`,
@@ -107,7 +110,7 @@ export const servicePages: ServicePage[] = [
     pointsTitle: "Why brands pick DirectShelf",
     points: [
       { title: "7 cities, one partner", body: `${cityList}. One team and one set of records across all of them.` },
-      { title: "Built for beauty brands", body: "Our specialism. Asa Beauty, Bare Anatomy, Chemist at Play, Kimirica and Renée Cosmetics ship with us." },
+      { title: "Built for D2C brands", body: "Fashion, beauty, FMCG, home, electronics and wellness brands store and ship with us, from one stock pool." },
       { title: "Every order accountable", body: "Packing on video, every move on record, and footage backed up for more than 45 days." },
     ],
     cards: {
@@ -150,7 +153,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Which categories does DirectShelf handle?",
-        a: "We specialise in beauty brands, and also work with fashion, footwear, FMCG, home and living, electronics, and health and wellness brands.",
+        a: "Any D2C category: fashion, footwear, beauty and personal care, FMCG, home and living, electronics, and health and wellness.",
       },
     ],
     related: ["/warehousing/shared", "/platform/wms", "/platform/control-centre"],
@@ -169,7 +172,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Shared warehousing",
     h1: "Shared space, priced on your SKUs, not a flat rate card.",
     lede: "Use DirectShelf's warehouses, team and tech alongside other brands, and pay for what your range needs. The cost-conscious way to test a new market or carry a seasonal spike.",
-    visual: img.packing,
+    visual: { art: "shared" },
     whatTitle: "What shared warehousing means at DirectShelf.",
     what: [
       "Your inventory sits in a DirectShelf warehouse that serves several brands. You get the same racks, trained pickers and packers, WMS and control centre as every other client, without paying for a floor of your own.",
@@ -225,7 +228,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Dedicated space",
     h1: "An area of the warehouse that holds only your stock.",
     lede: "Dedicated space gives your inventory its own section of a DirectShelf warehouse, run by our team on our tech. Full control and faster dispatch, without building a warehouse yourself.",
-    visual: img.aisle,
+    visual: { art: "dedicated" },
     whatTitle: "What dedicated space means at DirectShelf.",
     what: [
       "Your inventory gets an exclusive warehouse area that no other brand shares. That is what gives you full control over your stock and faster dispatch.",
@@ -233,7 +236,7 @@ export const servicePages: ServicePage[] = [
     ],
     fit: [
       "have steady volume and want space that is theirs alone",
-      "carry products that need careful handling, such as beauty and cosmetics",
+      "carry products that need careful handling, such as fragile, high-value or premium items",
       "want control without the cost of running a warehouse",
     ],
     pointsTitle: "Why brands take dedicated space",
@@ -280,7 +283,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Managed warehousing",
     h1: "Hand us the warehouse. Keep your focus on the brand.",
     lede: "With managed warehousing, DirectShelf runs it all: receiving, storage, picking, packing, dispatch and returns, on our WMS and under our control centre.",
-    visual: img.centre,
+    visual: { art: "managed" },
     whatTitle: "What managed warehousing means at DirectShelf.",
     what: [
       "Managed is for brands that do not want to run warehouse operations at all. Our team handles every step from inbound to dispatch, and your D2C and B2B stock and orders show in a single view.",
@@ -327,7 +330,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "On-demand space",
     h1: "Space when the orders come. Less when they don't.",
     lede: "On-demand warehousing lets you scale up and down without long-term contracts. Use it for a launch, a festive peak or a new market, on the same team and tech as every DirectShelf client.",
-    visual: img.packing,
+    visual: { art: "onDemand" },
     whatTitle: "What on-demand space means at DirectShelf.",
     what: [
       "Demand is uneven for most brands: a launch, a sale, a festive month. On-demand space follows that curve, so you are not locked into a size you need only a few weeks a year.",
@@ -378,7 +381,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Complete fulfilment",
     h1: "Webstore, marketplace and B2B orders, shipped from one stock pool.",
     lede: "DirectShelf picks, packs and dispatches orders from your Shopify store, from marketplaces such as Amazon, Flipkart, Myntra and Nykaa, and for your retail and distributor accounts. One team handles all of it, and every channel shows in one view.",
-    visual: img.packing,
+    visual: { art: "fulfilment" },
     whatTitle: "Three channels, one operation.",
     what: [
       "Most brands sell in three places at once: their own webstore, marketplaces, and B2B accounts such as retailers and distributors. Run separately, that means three stock counts and three sets of mistakes to chase.",
@@ -431,7 +434,7 @@ export const servicePages: ServicePage[] = [
       { q: "How are returns handled?", a: "Every return is received and logged, graded as per the agreed guidelines, and restocked accordingly. You get a returns report." },
       {
         q: "Which categories do you fulfil for?",
-        a: "We specialise in beauty brands, and also fulfil for fashion, footwear, FMCG, home and living, electronics, and health and wellness brands.",
+        a: "Any D2C category: fashion, footwear, beauty and personal care, FMCG, home and living, electronics, and health and wellness.",
       },
     ],
     related: ["/fulfilment/marketplaces", "/platform/wms", "/warehousing"],
@@ -450,7 +453,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Shopify and webstores",
     h1: "Your webstore takes the order. We take it from there.",
     lede: "Orders from your Shopify store or webstore sync to DirectShelf automatically. We pick, pack and ship branded parcels, on video, and track every one to your customer.",
-    visual: img.packing,
+    visual: { art: "webstore" },
     whatTitle: "What webstore fulfilment means at DirectShelf.",
     what: [
       "Your own store is where your brand experience lives, so the parcel has to match it. We pack and quality-check every order to your brand guidelines and ship it as a branded parcel, with the packing video-recorded.",
@@ -500,26 +503,26 @@ export const servicePages: ServicePage[] = [
     parent: fulfilment,
     title: "Marketplace Order Fulfilment for Brands | DirectShelf",
     description:
-      "Amazon, Flipkart, Myntra and Nykaa orders fulfilled from the same stock as your webstore. Beauty brands are our specialism. 7 cities, packing on video.",
+      "Amazon, Flipkart, Myntra and Nykaa orders fulfilled from the same stock as your webstore. For any D2C brand. 7 cities, packing on video.",
     eyebrow: "Marketplaces",
     h1: "Sell on every marketplace from one shelf of stock.",
-    lede: "Amazon, Flipkart, Myntra, Nykaa and more, fulfilled from the same stock pool as your webstore and B2B orders. Beauty brands are our specialism.",
-    visual: img.aisle,
+    lede: "Amazon, Flipkart, Myntra, Nykaa and more, fulfilled from the same stock pool as your webstore and B2B orders, for brands in any category.",
+    visual: { art: "marketplace" },
     whatTitle: "What marketplace fulfilment means at DirectShelf.",
     what: [
       "Marketplaces bring volume, and they are hard on mistakes. A wrong or missing item costs you a return, a rating and sometimes a claim. Barcode-scanned picking and video-recorded packing are how we keep those down, and how a claim gets checked.",
-      "Beauty is our specialism. Brands already shipping with us include Asa Beauty, Bare Anatomy, Chemist at Play, Kimirica and Renée Cosmetics.",
+      "Brands already shipping with us include Asa Beauty, Bare Anatomy, Chemist at Play, Kimirica, Renée Cosmetics and Ecoright, across beauty, personal care and lifestyle.",
     ],
     fit: [
       "sell on Amazon, Flipkart, Myntra or Nykaa",
-      "are beauty, cosmetics or personal care brands",
+      "run a D2C brand in any category, from fashion to FMCG",
       "also run a webstore and want one stock count",
     ],
     pointsTitle: "Why marketplace sellers pick DirectShelf",
     points: [
       { title: "One stock pool", body: "Marketplace, webstore and B2B orders from the same inventory, so you never oversell." },
       { title: "Proof on every order", body: "Every packing on video, with footage backed up for more than 45 days." },
-      { title: "Beauty specialists", body: "Our specialism, with brands such as Asa Beauty, Kimirica and Renée Cosmetics." },
+      { title: "Any D2C category", body: "Fashion, beauty, FMCG, home, electronics and wellness, all from the same setup." },
     ],
     included: "Behind every order",
     stepsTitle: "How a marketplace order moves.",
@@ -532,8 +535,8 @@ export const servicePages: ServicePage[] = [
     faqs: [
       { q: "Which marketplaces do you fulfil for?", a: "Amazon, Flipkart, Myntra, Nykaa and more, all from one shared stock pool." },
       {
-        q: "Do you specialise in any category?",
-        a: "Beauty brands. Asa Beauty, Bare Anatomy, Chemist at Play, Kimirica and Renée Cosmetics ship with us.",
+        q: "Which categories do you handle?",
+        a: "Any D2C category: fashion, footwear, beauty and personal care, FMCG, home and living, electronics, and health and wellness.",
       },
       {
         q: "How do you handle a missing-item claim?",
@@ -564,7 +567,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "B2B orders",
     h1: "Bulk orders for retail, from the same stock as your D2C.",
     lede: "DirectShelf ships B2B orders for retailers, distributors and modern trade, with bulk and appointment deliveries. They come out of the same stock pool as your webstore and marketplace orders.",
-    visual: img.aisle,
+    visual: { art: "b2b" },
     whatTitle: "What B2B fulfilment means at DirectShelf.",
     what: [
       "B2B orders are a different job from D2C parcels: larger quantities, and deliveries booked into a store's or distributor's receiving slot.",
@@ -683,7 +686,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Value-added services",
     h1: "The work around the order, done where your stock already sits.",
     lede: "Packing in your own packaging, returns graded and reported, and kitting and labelling on request, handled by the same DirectShelf team that picks and packs your orders, in the same warehouse.",
-    visual: img.packing,
+    visual: { art: "valueAdded" },
     whatTitle: "Why it happens in one place.",
     what: [
       "Sending stock to a second vendor for packing or returns adds a trip, a handover and one more place for things to go missing. At DirectShelf this work happens in the warehouse that already holds your inventory.",
@@ -754,7 +757,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Pick, pack and ship",
     h1: "Scanned when picked. Filmed when packed. Tracked once shipped.",
     lede: "Every order passes the same three checks: a barcode scan against the order at picking, a video recording at packing, and tracking after dispatch.",
-    visual: img.aisle,
+    visual: { art: "conveyor" },
     whatTitle: "Three checks on every order.",
     what: [
       "Fulfilment goes wrong in two familiar ways: the wrong item gets picked, or nobody can prove what went in the box. We close both. Pickers scan each item against the order, and every order is packed on video and quality-checked to your brand guidelines before it ships.",
@@ -799,7 +802,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Returns processing",
     h1: "Every return graded, restocked and reported back to you.",
     lede: "Returns come back for different reasons: a faulty item, or a customer who wanted a change. We receive each one, grade it as per the agreed guidelines, restock it accordingly and send you a returns report.",
-    visual: img.packing,
+    visual: { art: "returns" },
     whatTitle: "What happens to a return at DirectShelf.",
     what: [
       "A return is stock you have already paid to make and ship. Left unchecked in a corner, it is lost twice. At DirectShelf every return is received and logged, then graded as per the guidelines agreed with your brand.",
@@ -808,7 +811,7 @@ export const servicePages: ServicePage[] = [
     fit: [
       "sell on webstores and marketplaces, where returns are part of the business",
       "want to know what came back and what happened to it",
-      "sell products that need a careful check before going back on the shelf, such as beauty",
+      "sell products that need a careful check before going back on the shelf, such as apparel, electronics or personal care",
     ],
     pointsTitle: "Why brands hand us their returns",
     points: [
@@ -847,7 +850,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "DirectShelf WMS",
     h1: "Our own WMS, or yours. Your operation keeps running either way.",
     lede: "DirectShelf runs an in-house warehouse management system. If you already use a third-party one, we work with it, without disrupting what it does for you today.",
-    visual: img.aisle,
+    visual: { art: "wms" },
     whatTitle: "What the WMS does for your stock.",
     what: [
       "Every unit that enters a DirectShelf warehouse is recorded in the WMS: inward, ageing, batch and live stock level. Orders from Shopify, marketplaces and B2B channels sync in automatically, and pickers work from barcode scans.",
@@ -963,6 +966,60 @@ export const servicePages: ServicePage[] = [
     cta: {
       title: "Want to see it for your stock?",
       body: "Tell us what you sell and where. We will call you back and walk you through how your orders would be watched.",
+    },
+  },
+  {
+    // Office spaces (2026-12-18): brought back from the old site's /office-setup page (repo commit ad0d3f9),
+    // rewritten. Facts only from that page: who it serves, the six services, why-us lines, client Harbor IT.
+    // NOT KNOWN, so never written: cities, office locations, sizes, rates, lease terms. Old page phone
+    // +91 99027 53404 differs from the main number; main number used until Santosh confirms.
+    path: "/office-spaces",
+    name: "Office spaces",
+    title: "Office Setup for Startups, Enterprises and GCCs | DirectShelf",
+    description:
+      "DirectShelf helps startups, enterprises and GCCs find, negotiate and set up office space, and move their teams in, across multiple cities.",
+    eyebrow: "Office spaces",
+    hideProof: true,
+    h1: "Office space for teams that are growing, found and set up for you.",
+    lede: "Beyond warehousing, DirectShelf helps startups, enterprises and Global Capability Centres with office setup: finding the right space, negotiating the lease, getting it ready and moving your people in, across multiple cities.",
+    visual: { art: "office" },
+    whatTitle: "What office setup means at DirectShelf.",
+    what: [
+      "Growing teams need offices before they have time to look for them. We take the office journey off your plate: we work out what space you need, source it, negotiate the lease, coordinate the setup and help your employees move in.",
+      "Our team works between landlords, developers, facility teams, vendors and your own people, so the office is ready on the day you need it. Clients have included Harbor IT.",
+    ],
+    fit: [
+      "are a startup moving into a larger office",
+      "are an enterprise or GCC opening or expanding an office in India",
+      "want one team to handle offices in several cities",
+    ],
+    pointsTitle: "Why teams use DirectShelf for office space",
+    points: [
+      { title: "A network of spaces", body: "Strong connections across commercial office parks and managed workspaces." },
+      { title: "Requirement to handover", body: "One team from the first conversation to the day you get the keys." },
+      { title: "Startups to GCCs", body: "Experience with startups, enterprises and Global Capability Centres." },
+    ],
+    sections: {
+      title: "What we handle",
+      items: [
+        { id: "workspace-strategy", title: "Workspace strategy", body: "Office sourcing and infrastructure planning, sized for your operations and your headcount growth." },
+        { id: "managed-offices", title: "Managed offices and coworking", body: "Flexible workspace for startups and fast-moving teams that want to expand quickly at a controlled cost." },
+        { id: "enterprise-setup", title: "Enterprise office setup", body: "Large-format offices and multi-city expansion for enterprises and GCC operations." },
+        { id: "lease-negotiation", title: "Lease negotiation", body: "Commercial discussions, lease structuring, renewals, lock-in terms and the documentation around them." },
+        { id: "setup-execution", title: "Setup and execution", body: "Infrastructure readiness, vendor coordination, facility management and occupancy planning." },
+        { id: "relocation", title: "Employee relocation support", body: "Coordinating employee moves, workspace readiness and onboarding logistics." },
+      ],
+    },
+    faqs: [
+      { q: "Who is this for?", a: "Startups, enterprises and Global Capability Centres that need to open, expand or move an office." },
+      { q: "Do you negotiate the lease?", a: "Yes. We handle the commercial discussions, lease structuring, renewals, lock-in terms and documentation." },
+      { q: "Do you help our employees move?", a: "Yes. We coordinate employee relocation, workspace readiness and onboarding logistics." },
+      { q: "Is this part of your warehousing service?", a: "It is a separate DirectShelf service. You can use it with or without our warehousing." },
+    ],
+    related: ["/warehousing/dedicated", "/warehousing", "/fulfilment"],
+    cta: {
+      title: "Planning an office move or expansion?",
+      body: "Tell us your team size, the city and when you need to move in. We will call you back.",
     },
   },
 ];

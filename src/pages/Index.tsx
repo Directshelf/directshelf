@@ -5,6 +5,7 @@ import Hero from "@/components/home/Hero";
 import Contact from "@/components/home/Contact";
 import LeadPopup from "@/components/home/LeadPopup";
 import {
+  Certifications,
   Challenges,
   Channels,
   Clients,
@@ -43,6 +44,7 @@ const Index = () => {
       <Team />
       <Testimonials />
       <Faq />
+      <Certifications />
       <Contact />
     </main>
     <LeadPopup />
